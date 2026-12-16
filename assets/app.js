@@ -1,0 +1,318 @@
+/* قناص الدروب سيرفيس — منطق الواجهة */
+(function () {
+  const DATA = JSON.parse(document.getElementById('data').textContent);
+  const S = DATA.services;
+  const CATS = DATA.cats;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const FAV_KEY = 'qds-favs-v1';
+
+  const state = {
+    q: '', market: 'all', cat: 'all', type: 'all',
+    priceMax: 400, minDemand: 0, minMargin: 0, maxDelivery: 99,
+    favOnly: false, sort: 'score', view: 'grid',
+  };
+
+  const favs = new Set(JSON.parse(localStorage.getItem(FAV_KEY) || '[]'));
+  const saveFavs = () => localStorage.setItem(FAV_KEY, JSON.stringify([...favs]));
+
+  /* ---------- أدوات ---------- */
+  const AR_MAP = { 'أ': 'ا', 'إ': 'ا', 'آ': 'ا', 'ٱ': 'ا', 'ى': 'ي', 'ئ': 'ي', 'ؤ': 'و', 'ة': 'ه', 'ﻻ': 'لا' };
+  const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
+  function norm(s) {
+    return String(s || '')
+      .toLowerCase()
+      .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+      .replace(/[أإآٱىئؤة]/g, c => AR_MAP[c] || c)
+      .replace(/[٠-٩]/g, d => String(AR_DIGITS.indexOf(d)))
+      .replace(/[^\p{L}\p{N}\s]/gu, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+  const nf = n => Number(n || 0).toLocaleString('en-US');
+  const money = n => nf(Math.round(n)) + ' ريال';
+  const pct = n => Math.round(n) + '%';
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const num = n => `<span dir="ltr" class="num">${esc(n)}</span>`;
+
+  function toast(msg) {
+    let t = $('#toast');
+    if (!t) { t = document.createElement('div'); t.id = 'toast'; t.style.cssText = 'position:fixed;bottom:22px;inset-inline-start:50%;transform:translateX(-50%);background:#12202c;border:1px solid #2a3f52;color:#e8eff7;padding:10px 16px;border-radius:10px;z-index:99;font-size:13px;box-shadow:0 10px 30px -10px #000'; document.body.appendChild(t); }
+    t.textContent = msg; t.style.opacity = '1';
+    clearTimeout(t._h); t._h = setTimeout(() => { t.style.opacity = '0'; t.style.transition = 'opacity .3s'; }, 1800);
+  }
+
+  /* ---------- فلاتر ---------- */
+  function filtered() {
+    const q = norm(state.q);
+    const words = q ? q.split(' ').filter(Boolean) : [];
+    return S.filter(s => {
+      if (state.market !== 'all' && s.market !== state.market) return false;
+      if (state.cat !== 'all' && s.cat !== state.cat) return false;
+      if (state.type !== 'all' && s.type !== state.type) return false;
+      if (s.priceUSD > state.priceMax) return false;
+      if (s.demand < state.minDemand) return false;
+      if (s.marginPct < state.minMargin) return false;
+      if (s.days > state.maxDelivery) return false;
+      if (state.favOnly && !favs.has(s.id)) return false;
+      if (words.length) {
+        const hay = s.haystack;
+        if (!words.every(w => hay.includes(w))) return false;
+      }
+      return true;
+    });
+  }
+  const SORTS = {
+    score: (a, b) => b.demand - a.demand,
+    margin: (a, b) => b.marginSAR - a.marginSAR,
+    marginpct: (a, b) => b.marginPct - a.marginPct,
+    price: (a, b) => a.priceUSD - b.priceUSD,
+    reviews: (a, b) => b.reviews - a.reviews,
+    newest: (a, b) => b.capturedAt.localeCompare(a.capturedAt),
+  };
+
+  /* ---------- كارت ---------- */
+  function demandRing(score) {
+    const r = 22, c = 2 * Math.PI * r, off = c * (1 - score / 100);
+    const col = score >= 75 ? '#2FE3A4' : score >= 55 ? '#FFB53D' : '#7E93A7';
+    return `<div class="demand" title="درجة الطلب ${score}/100">
+      <svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="${r}" fill="none" stroke="#22303f" stroke-width="3.5"/>
+      <circle cx="26" cy="26" r="${r}" fill="none" stroke="${col}" stroke-width="3.5" stroke-linecap="round"
+        stroke-dasharray="${c}" stroke-dashoffset="${off}"/></svg>
+      <b>${score}</b><i>طلب</i></div>`;
+  }
+
+  function cardHTML(s, i) {
+    const fav = favs.has(s.id);
+    const typeLabel = { viral: 'فيروسي', value: 'قيمة', innovative: 'مبتكر' }[s.type];
+    const eager = i < 6;
+    return `<article class="card" data-id="${s.id}">
+      <div class="thumb">
+        <img src="${esc(s.img)}" alt="${esc(s.titleAr)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" width="800" height="500">
+        <div class="veil"></div>
+        <div class="badges">
+          <span class="badge mk ${s.market}">${s.market === 'fiverr' ? 'فيفرر' : 'خمسات'}</span>
+          <span class="badge t-${s.type}">${typeLabel}</span>
+          <span class="badge">${esc(s.catLabel)}</span>
+        </div>
+        ${demandRing(s.demand)}
+      </div>
+      <div class="body">
+        <h3>${esc(s.titleAr)}</h3>
+        <div class="provider">
+          <span class="avatar">${esc(s.seller.trim().charAt(0))}</span>
+          <b>${esc(s.seller)}</b>
+          <span class="sep"></span>
+          <span>${esc(s.level)}</span>
+          <span class="sep"></span>
+          <span><span class="star">★</span> ${num(s.rating.toFixed(1))} (${num(s.reviews)})</span>
+        </div>
+        <p class="whyline">${esc(s.whyShort)}</p>
+        <div class="money">
+          <div><span class="k">التكلفة</span><span class="v cost">${money(s.costSAR)}</span></div>
+          <div><span class="k">سعر البيع</span><span class="v">${money(s.resaleSAR)}</span></div>
+          <div><span class="k">الهامش</span><span class="v good">${pct(s.marginPct)}</span></div>
+        </div>
+      </div>
+      <div class="foot">
+        <button class="btn primary" data-open="${s.id}">التفاصيل والحاسبة</button>
+        <a class="iconbtn" href="${esc(s.url)}" target="_blank" rel="noopener nofollow" title="افتح صفحة الخدمة" aria-label="افتح صفحة الخدمة على ${s.market === 'fiverr' ? 'فيفرر' : 'خمسات'}">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4h6v6M20 4l-9 9M10 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-5"/></svg>
+        </a>
+        <button class="iconbtn" data-fav="${s.id}" aria-pressed="${fav}" title="أضف للمفضلة" aria-label="أضف للمفضلة">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="${fav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 17l-5.2 2.7 1-5.8L3.5 9.8l5.9-.9z"/></svg>
+        </button>
+      </div>
+    </article>`;
+  }
+
+  function render() {
+    const list = filtered().sort(SORTS[state.sort] || SORTS.score);
+    const grid = $('#grid');
+    grid.className = 'grid' + (state.view === 'list' ? ' list' : '');
+    grid.innerHTML = list.length
+      ? list.map(cardHTML).join('')
+      : `<div class="empty">مفيش فرصة مطابقة للفلاتر دي. جرّب توسيع نطاق السعر أو إلغاء بعض الشروط.</div>`;
+    $('#count').innerHTML = `<b>${num(list.length)}</b> فرصة من ${num(S.length)}`;
+    $('#stat-avg-margin').textContent = pct(list.length ? list.reduce((a, s) => a + s.marginPct, 0) / list.length : 0);
+    renderChips();
+  }
+
+  /* ---------- شرائح الفئات ---------- */
+  function renderChips() {
+    const base = S.filter(s => state.market === 'all' || s.market === state.market);
+    const counts = {};
+    base.forEach(s => counts[s.cat] = (counts[s.cat] || 0) + 1);
+    const catWrap = $('#catChips');
+    catWrap.innerHTML = [`<button class="chip" data-cat="all" aria-pressed="${state.cat === 'all'}">كل الفئات<span class="n">${num(base.length)}</span></button>`]
+      .concat(CATS.filter(c => counts[c.key]).map(c =>
+        `<button class="chip" data-cat="${c.key}" aria-pressed="${state.cat === c.key}">${esc(c.label)}<span class="n">${num(counts[c.key])}</span></button>`))
+      .join('');
+    $$('#catChips .chip').forEach(b => b.onclick = () => { state.cat = b.dataset.cat; render(); });
+  }
+
+  /* ---------- الدرج ---------- */
+  function openDrawer(id, push = true) {
+    const s = S.find(x => x.id === id);
+    if (!s) return;
+    const alts = S.filter(x => x.cat === s.cat && x.id !== s.id).sort((a, b) => b.marginSAR - a.marginSAR).slice(0, 4);
+    const body = $('#dbody');
+    body.innerHTML = `
+      <div class="dmeta">
+        <span class="badge mk ${s.market}">${s.market === 'fiverr' ? 'فيفرر' : 'خمسات'}</span>
+        <span class="badge t-${s.type}">${{ viral: 'فيروسي', value: 'قيمة', innovative: 'مبتكر' }[s.type]}</span>
+        <span class="badge">${esc(s.catLabel)}</span>
+        <span class="badge">رصد ${esc(s.capturedLabel)}</span>
+      </div>
+      <h2>${esc(s.titleAr)}</h2>
+      <div class="dgallery"><img src="${esc(s.img)}" alt="${esc(s.titleAr)}" width="800" height="500"></div>
+      <div class="facts">
+        <div class="fact"><div class="k">المقدم</div><div class="v">${esc(s.seller)}</div></div>
+        <div class="fact"><div class="k">المستوى</div><div class="v">${esc(s.level)}</div></div>
+        <div class="fact"><div class="k">التقييم</div><div class="v">${num(s.rating.toFixed(1))} (${num(s.reviews)})</div></div>
+        <div class="fact"><div class="k">سعر المنصة</div><div class="v">$${num(s.priceUSD)}</div></div>
+        <div class="fact"><div class="k">التسليم</div><div class="v">${esc(s.delivery)}</div></div>
+        <div class="fact"><div class="k">درجة الطلب</div><div class="v">${num(s.demand)}/100</div></div>
+      </div>
+
+      <div class="sect"><h4>ليه اخترتها</h4><p>${esc(s.why)}</p></div>
+
+      <div class="sect"><h4>أساس التسعير</h4>
+        <p>${esc(s.priceBasis)}</p>
+        <table class="tb" style="margin-top:10px">
+          <tr><th>سعر المنصة</th><th>رسوم تقديرية</th><th>التكلفة بالريال</th><th>سعر البيع</th><th>الهامش</th></tr>
+          <tr><td class="num">$${num(s.priceUSD)}</td><td class="num">${pct(s.feePct)}</td><td class="num">${money(s.costSAR)}</td><td class="num">${money(s.resaleSAR)}</td><td class="num" style="color:var(--radar)">${pct(s.marginPct)}</td></tr>
+        </table>
+        <p style="margin-top:8px;font-size:12px;color:var(--muted)">سعر الصرف المستخدم ١ دولار = ${num(DATA.usdSar)} ريال. الرسوم تقديرية (${pct(DATA.feePct)}): رسوم المشتري ودفع، وتتأكد عند الشراء.</p>
+      </div>
+
+      <div class="sect"><h4>حاسبة الهامش</h4>
+        <div class="calc">
+          <div class="row">
+            <label style="font-size:12px;color:var(--muted)">سعر بيعك (ريال)
+              <input type="number" id="calc-price" value="${s.resaleSAR}" min="0" step="10" dir="ltr">
+            </label>
+            <label style="font-size:12px;color:var(--muted)">رسوم المنصة %
+              <input type="number" id="calc-fee" value="${DATA.feePct}" min="0" max="30" step="0.5" dir="ltr">
+            </label>
+          </div>
+          <div class="out">
+            <div><span class="k">التكلفة</span><span class="v" id="calc-cost">${money(s.costSAR)}</span></div>
+            <div><span class="k">ربحك</span><span class="v good" id="calc-profit">${money(s.resaleSAR - s.costSAR)}</span></div>
+            <div><span class="k">نسبة الهامش</span><span class="v" id="calc-pct">${pct(s.marginPct)}</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sect"><h4>فكرة فيديو للترويج</h4><p>${esc(s.videoIdea)}</p></div>
+
+      <div class="sect"><h4>المخاطر</h4><ul class="risklist">${s.risks.map(r => `<li>${esc(r)}</li>`).join('')}</ul></div>
+
+      <div class="sect"><h4>خطة الوايت ليبل</h4>
+        <ol class="steps">
+          <li>اطلب الخدمة على ${s.market === 'fiverr' ? 'فيفرر' : 'خمسات'} باسم حسابك، مع كل الإضافات اللي تحتاجها (حقوق الملكية، عدم النشر، الملف المفتوح).</li>
+          <li>اكتب متطلباتك للعميل النهائي بنفسك: الهوية، النبرة، المقاسات، والمراجع — المقدم ينفذ ما تكتبه، لا ما يفهمه.</li>
+          <li>استلم العمل وراجعه قبل التسليم: الألوان، الخطوط، الحقوق، ودقة النص العربي.</li>
+          <li>سلّمه لعميلك باسمك ضمن عرضك، واحتفظ بملف الشراء والترخيص عندك كإثبات.</li>
+          <li>اتفق مع العميل على التعديلات قبل الطلب، لأن جولات التعديل الإضافية تُحسب عليك.</li>
+        </ol>
+        <div class="note" style="margin-top:10px">لا تتواصل مع المقدم خارج المنصة ولا تطلب منه تسليم عمل عبر قناة أخرى — هذا مخالف لشروط المنصتين ويُعرّض الحساب للتقييد.</div>
+      </div>
+
+      <div class="sect"><h4>مقارنة مقدمين في نفس الفئة</h4>
+        ${alts.length ? `<table class="tb">
+          <tr><th>المقدم</th><th>السعر</th><th>التقييم</th><th>التسليم</th><th>الهامش</th><th></th></tr>
+          ${alts.map(a => `<tr>
+            <td>${esc(a.seller)}<br><span style="font-size:11px;color:var(--muted)">${a.market === 'fiverr' ? 'فيفرر' : 'خمسات'} · ${esc(a.level)}</span></td>
+            <td class="num">$${num(a.priceUSD)}</td>
+            <td class="num">${num(a.rating.toFixed(1))} (${num(a.reviews)})</td>
+            <td>${esc(a.delivery)}</td>
+            <td class="num" style="color:var(--radar)">${pct(a.marginPct)}</td>
+            <td><button class="btn ghost" data-open="${a.id}" style="padding:4px 9px;font-size:11.5px">اعرض</button></td>
+          </tr>`).join('')}
+        </table>` : '<p>مفيش مقدم آخر في نفس الفئة في دفعة اليوم.</p>'}
+      </div>
+
+      <div class="sect"><h4>الوصف من صفحة الخدمة</h4><p style="font-size:13px;color:var(--muted)">${esc(s.desc)}</p>
+        ${s.extras.length ? `<div class="tagrow">${s.extras.map(e => `<span class="tag">${esc(e)}</span>`).join('')}</div>` : ''}
+        <div class="tagrow" style="margin-top:12px">
+          <a class="btn" href="${esc(s.url)}" target="_blank" rel="noopener nofollow">افتح صفحة الخدمة على ${s.market === 'fiverr' ? 'فيفرر' : 'خمسات'}</a>
+          <button class="btn ghost" data-fav="${s.id}" aria-pressed="${favs.has(s.id)}">${favs.has(s.id) ? 'في المفضلة' : 'أضف للمفضلة'}</button>
+        </div>
+      </div>`;
+
+    const calcPrice = $('#calc-price'), calcFee = $('#calc-fee');
+    const recalc = () => {
+      const price = Number(calcPrice.value || 0), fee = Number(calcFee.value || 0);
+      const cost = s.priceUSD * DATA.usdSar * (1 + fee / 100);
+      const profit = price - cost;
+      $('#calc-cost').textContent = money(cost);
+      $('#calc-profit').textContent = money(profit);
+      $('#calc-pct').textContent = price > 0 ? pct((profit / price) * 100) : '0%';
+    };
+    calcPrice.oninput = recalc; calcFee.oninput = recalc;
+
+    $$('#dbody [data-open]').forEach(b => b.onclick = () => openDrawer(b.dataset.open));
+    $$('#dbody [data-fav]').forEach(b => b.onclick = () => { toggleFav(b.dataset.fav); b.textContent = favs.has(b.dataset.fav) ? 'في المفضلة' : 'أضف للمفضلة'; b.setAttribute('aria-pressed', favs.has(b.dataset.fav)); });
+    $('#drawer').classList.add('open'); $('#scrim').classList.add('open');
+    document.body.style.overflow = 'hidden';
+    if (push && location.hash !== '#/s/' + id) history.pushState({ id }, '', '#/s/' + id);
+    $('#drawer').scrollTop = 0;
+  }
+  function closeDrawer() {
+    $('#drawer').classList.remove('open'); $('#scrim').classList.remove('open');
+    document.body.style.overflow = '';
+    if (location.hash.startsWith('#/s/')) history.pushState({}, '', location.pathname + location.search);
+  }
+
+  function toggleFav(id) {
+    if (favs.has(id)) favs.delete(id); else favs.add(id);
+    saveFavs(); render();
+    if ($('#drawer').classList.contains('open')) openDrawer(id, false);
+  }
+
+  /* ---------- CSV ---------- */
+  function exportCSV() {
+    const rows = filtered().sort(SORTS[state.sort] || SORTS.score);
+    const head = ['المعرّف', 'المنصة', 'الفئة', 'العنوان', 'المقدم', 'المستوى', 'التقييم', 'عدد التقييمات', 'سعر المنصة USD', 'التكلفة ريال', 'سعر البيع ريال', 'الهامش %', 'درجة الطلب', 'التسليم', 'الرابط'];
+    const body = rows.map(s => [s.id, s.market, s.catLabel, s.titleAr, s.seller, s.level, s.rating, s.reviews, s.priceUSD, Math.round(s.costSAR), s.resaleSAR, Math.round(s.marginPct), s.demand, s.delivery, s.url]);
+    const csv = '\ufeff' + [head, ...body].map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    a.download = `qannas-drop-${DATA.day}.csv`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+    toast('تم تنزيل ' + rows.length + ' فرصة');
+  }
+
+  /* ---------- ربط الأحداث ---------- */
+  function bind() {
+    $('#q').addEventListener('input', e => { state.q = e.target.value; render(); });
+    $$('[data-market]').forEach(b => b.onclick = () => { state.market = b.dataset.market; state.cat = 'all'; render(); });
+    $$('[data-type]').forEach(b => b.onclick = () => { state.type = b.dataset.type; render(); });
+    $('#priceMax').oninput = e => { state.priceMax = Number(e.target.value); $('#priceVal').textContent = '$' + state.priceMax; render(); };
+    $('#minDemand').onchange = e => { state.minDemand = Number(e.target.value); render(); };
+    $('#minMargin').onchange = e => { state.minMargin = Number(e.target.value); render(); };
+    $('#maxDelivery').onchange = e => { state.maxDelivery = Number(e.target.value); render(); };
+    $('#sort').onchange = e => { state.sort = e.target.value; render(); };
+    $('#favOnly').onclick = () => { state.favOnly = !state.favOnly; $('#favOnly').setAttribute('aria-pressed', state.favOnly); render(); };
+    $('#export').onclick = exportCSV;
+    $$('#viewSeg button').forEach(b => b.onclick = () => { state.view = b.dataset.view; $$('#viewSeg button').forEach(x => x.setAttribute('aria-pressed', x.dataset.view === state.view)); render(); });
+    $('#advToggle').onclick = () => { $('#adv').classList.toggle('open'); $('#advToggle').setAttribute('aria-pressed', $('#adv').classList.contains('open')); };
+    $('#reset').onclick = () => { Object.assign(state, { q: '', market: 'all', cat: 'all', type: 'all', priceMax: 400, minDemand: 0, minMargin: 0, maxDelivery: 99, favOnly: false }); $('#q').value = ''; $('#priceMax').value = 400; $('#priceVal').textContent = '$400'; $('#minDemand').value = 0; $('#minMargin').value = 0; $('#maxDelivery').value = 99; $$('[data-market]').forEach(b => b.setAttribute('aria-pressed', b.dataset.market === 'all')); $$('[data-type]').forEach(b => b.setAttribute('aria-pressed', b.dataset.type === 'all')); $('#favOnly').setAttribute('aria-pressed', false); render(); };
+    $('#grid').addEventListener('click', e => {
+      const open = e.target.closest('[data-open]'); if (open) { openDrawer(open.dataset.open); return; }
+      const fav = e.target.closest('[data-fav]'); if (fav) { toggleFav(fav.dataset.fav); return; }
+      const card = e.target.closest('.card'); if (card && !e.target.closest('a')) openDrawer(card.dataset.id);
+    });
+    $('#scrim').onclick = closeDrawer;
+    $('#dclose').onclick = closeDrawer;
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); if (e.key === '/' && document.activeElement.tagName !== 'INPUT') { e.preventDefault(); $('#q').focus(); } });
+    window.addEventListener('popstate', () => {
+      if (location.hash.startsWith('#/s/')) openDrawer(location.hash.slice(4), false); else closeDrawer();
+    });
+  }
+
+  render(); bind();
+  if (location.hash.startsWith('#/s/')) openDrawer(location.hash.slice(4), false);
+})();

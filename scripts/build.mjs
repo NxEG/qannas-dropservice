@@ -1,0 +1,372 @@
+// بناء index.html من المصادر + النصوص اليدوية
+import fs from 'node:fs/promises';
+
+const DAY = process.argv[2] || '2026-12-17';
+const USD_SAR = 3.75;
+const FEE = 6;
+
+const CATS = [
+  { key: 'design', label: 'تصميم سوشيال' },
+  { key: 'brand', label: 'هوية وشعار' },
+  { key: 'print', label: 'بروفايل وكتاب' },
+  { key: 'video', label: 'فيديو قصير' },
+  { key: 'ugc', label: 'UGC وذكاء اصطناعي' },
+  { key: 'motion', label: 'موشن جرافيك' },
+  { key: 'auto', label: 'أتمتة AI' },
+  { key: 'store', label: 'متاجر إلكترونية' },
+  { key: 'web', label: 'مواقع وصفحات هبوط' },
+  { key: 'ads', label: 'إعلانات وتتبع' },
+  { key: 'voice', label: 'تعليق صوتي' },
+  { key: 'content', label: 'محتوى وكتابة' },
+  { key: 'biz', label: 'دراسات وأعمال' },
+];
+const CATMAP = {
+  'social-design': 'design', 'logo': 'brand', 'brand': 'brand', 'profile': 'print',
+  'landing': 'web', 'short-video': 'video', 'ugc': 'ugc', 'ai-video': 'ugc',
+  'motion': 'motion', 'agents': 'auto', 'shopify': 'store', 'salla': 'store',
+  'ecom': 'store', 'webdev': 'web', 'ads': 'ads', 'voice': 'voice',
+  'content': 'content', 'feasibility': 'biz',
+};
+const mapCat = k => CATMAP[k] || k;
+const catLabel = k => (CATS.find(c => c.key === k) || { label: k }).label;
+
+const src = JSON.parse(await fs.readFile(`data/sources-${DAY}.json`, 'utf8'));
+const cur = JSON.parse(await fs.readFile(`data/curation.json`, 'utf8')).services;
+
+const norm = s => String(s || '').toLowerCase()
+  .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+  .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ئ/g, 'ي').replace(/ؤ/g, 'و').replace(/ة/g, 'ه')
+  .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+  .replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim();
+
+const AR_DAYS = { 'يوم واحد': 1, 'يومين': 2, 'ثلاثة أيام': 3, 'أربعة أيام': 4, 'خمسة أيام': 5, 'ستة أيام': 6, 'أسبوع': 7, 'أسبوعين': 14 };
+function daysOf(d) {
+  if (AR_DAYS[d]) return AR_DAYS[d];
+  const m = String(d).match(/(\d+)/);
+  if (m) return Number(m[1]);
+  if (/أسبوع/.test(d)) return 7;
+  if (/شهر/.test(d)) return 30;
+  return 5;
+}
+
+function demandOf(s) {
+  const reviews = Math.min(1, Math.log10(1 + s.reviews) / Math.log10(1000)) * 40;
+  const rating = Math.max(0, Math.min(1, (s.rating - 4.2) / 0.8)) * 20;
+  const queue = s.inProgress != null ? Math.min(1, s.inProgress / 3) * 10 : (s.ordersDone ? Math.min(1, s.ordersDone / 500) * 10 : 5);
+  const level = (s.levelNum / 3) * 15;
+  const d = daysOf(s.delivery);
+  const speed = (d <= 1 ? 1 : d <= 2 ? .8 : d <= 3 ? .6 : d <= 5 ? .4 : .2) * 15;
+  return Math.round(reviews + rating + queue + level + speed);
+}
+
+const services = [];
+for (const s of src.services) {
+  const c = cur[s.id];
+  if (!c) { console.error('no curation for', s.id); continue; }
+  const cost = s.priceFrom * USD_SAR * (1 + FEE / 100);
+  const marginSAR = c.resaleSAR - cost;
+  const whyShort = c.why.split(/[.،]/)[0].slice(0, 150);
+  services.push({
+    id: s.id,
+    market: s.market,
+    cat: mapCat(s.cat),
+    catLabel: catLabel(mapCat(s.cat)),
+    type: c.type,
+    titleAr: c.titleAr,
+    titleSrc: s.titleSrc,
+    seller: s.seller,
+    level: s.level,
+    country: s.country || '',
+    rating: s.rating,
+    reviews: s.reviews,
+    ordersDone: s.ordersDone,
+    inProgress: s.inProgress,
+    response: s.response,
+    priceUSD: s.priceFrom,
+    priceHighUSD: s.priceHigh,
+    delivery: s.delivery,
+    days: daysOf(s.delivery),
+    extras: s.extras || [],
+    url: s.url,
+    img: s.imgLocal,
+    desc: (s.desc || '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).slice(0, 700),
+    why: c.why,
+    whyShort,
+    priceBasis: c.priceBasis,
+    resaleSAR: c.resaleSAR,
+    videoIdea: c.videoIdea,
+    risks: c.risks || [],
+    tags: c.tags || [],
+    capturedAt: s.capturedAt,
+    capturedLabel: '17 ديسمبر 2026',
+    feePct: FEE,
+    costSAR: Math.round(cost),
+    marginSAR: Math.round(marginSAR),
+    marginPct: Math.round((marginSAR / c.resaleSAR) * 1000) / 10,
+    demand: demandOf(s),
+    haystack: norm([c.titleAr, s.titleSrc, s.seller, catLabel(mapCat(s.cat)), (c.tags || []).join(' '), c.why, s.delivery].join(' ')),
+  });
+}
+
+const avg = k => services.reduce((a, s) => a + s[k], 0) / services.length;
+const kpi = {
+  count: services.length,
+  avgMargin: Math.round(avg('marginPct')),
+  topMargin: Math.max(...services.map(s => s.marginPct)),
+  topDemand: Math.max(...services.map(s => s.demand)),
+  providers: services.filter(s => s.levelNum >= 3 || /Top Rated/.test(s.level) || s.reviews >= 100).length,
+  cats: new Set(services.map(s => s.cat)).size,
+  markets: new Set(services.map(s => s.market)).size,
+};
+
+const data = { day: DAY, usdSar: USD_SAR, feePct: FEE, cats: CATS, services };
+
+const html = `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>قناص الدروب سيرفيس — رادار فرص الخدمات المصغرة على فيفرر وخمسات</title>
+<meta name="description" content="رادار يومي يقتنص أفضل الخدمات القابلة لإعادة البيع كدروب سيرفس من خمسات وفيفرر: السعر، المقدم، درجة الطلب، الهامش المتوقع، وأساس التسعير — مع فلاتر ومحرك بحث عربي.">
+<meta name="theme-color" content="#070A0F">
+<link rel="canonical" href="https://nxeg.github.io/qannas-dropservice/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="قناص الدروب سيرفيس — رادار فرص الخدمات المصغرة">
+<meta property="og:description" content="${kpi.count} فرصة مرصودة من خمسات وفيفرر بدرجة طلب وهامش متوقع وأساس تسعير واضح.">
+<meta property="og:image" content="https://nxeg.github.io/qannas-dropservice/${services[0].img}">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='13' fill='none' stroke='%232FE3A4' stroke-width='2'/><circle cx='16' cy='16' r='4' fill='%232FE3A4'/><path d='M16 0v7M16 25v7M0 16h7M25 16h7' stroke='%232FE3A4' stroke-width='2'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"قناص الدروب سيرفيس","url":"https://nxeg.github.io/qannas-dropservice/","inLanguage":"ar","description":"رادار يومي لفرص الخدمات المصغرة القابلة لإعادة البيع كدروب سيرفس"}
+</script>
+</head>
+<body>
+
+<header class="topbar"><div class="wrap">
+  <a class="brand" href="./">
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <circle cx="16" cy="16" r="12.5" fill="none" stroke="#2FE3A4" stroke-width="1.6" opacity=".55"/>
+      <circle cx="16" cy="16" r="6.5" fill="none" stroke="#2FE3A4" stroke-width="1.2" opacity=".35"/>
+      <circle cx="16" cy="16" r="2.6" fill="#2FE3A4"/>
+      <path d="M16 0v8M16 24v8M0 16h8M24 16h8" stroke="#2FE3A4" stroke-width="1.6"/>
+    </svg>
+    <span>قناص الدروب سيرفيس<small>رادار الفرص · تحديث يومي</small></span>
+  </a>
+  <span class="spacer"></span>
+  <span class="stamp"><span class="pulse"></span>آخر رصد 17 ديسمبر 2026 · 01:35</span>
+  <a class="navlink" href="#method">المنهجية</a>
+  <a class="navlink" href="#rules">القواعد</a>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <span class="eyebrow">${kpi.count} فرصة مرصودة · ${kpi.cats} فئة · ${kpi.markets} منصتين</span>
+      <h1>اقتنص الخدمة قبل غيرك، <em>وبِعها باسمك</em></h1>
+      <p class="lede">رادار يومي يمر على خمسات وفيفرر ويختار الخدمات اللي تصلح فعلًا كدروب سيرفس: طلب حقيقي، مقدم موثوق، وسعر يترك لك هامشًا بعد كل التكاليف. كل رقم هنا من صفحة الخدمة نفسها، وكل سعر بيع مقترح مبني على أساس مكتوب.</p>
+      <div class="hero-notes">
+        <span class="chipnote">المعيار الأول: <b>هامش بعد التكلفة</b></span>
+        <span class="chipnote">لا سكرابينج ولا إعادة بيع بدون اتفاق</span>
+        <span class="chipnote">أرقام المنصة موثقة بتاريخ الرصد</span>
+      </div>
+    </div>
+    <div class="radar" aria-hidden="true">
+      <svg viewBox="0 0 300 300">
+        <defs>
+          <linearGradient id="sw" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#2FE3A4" stop-opacity=".45"/>
+            <stop offset="100%" stop-color="#2FE3A4" stop-opacity="0"/>
+          </linearGradient>
+          <radialGradient id="glow"><stop offset="0%" stop-color="#2FE3A4" stop-opacity=".22"/><stop offset="100%" stop-color="#2FE3A4" stop-opacity="0"/></radialGradient>
+        </defs>
+        <circle cx="150" cy="150" r="130" fill="url(#glow)"/>
+        <circle cx="150" cy="150" r="130" fill="none" stroke="#1D2A39"/>
+        <circle cx="150" cy="150" r="97" fill="none" stroke="#1D2A39"/>
+        <circle cx="150" cy="150" r="64" fill="none" stroke="#1D2A39"/>
+        <circle cx="150" cy="150" r="31" fill="none" stroke="#1D2A39"/>
+        <path d="M150 20v260M20 150h260" stroke="#16222F"/>
+        <g class="sweep"><path d="M150 150 L150 20 A130 130 0 0 1 242 58 Z" fill="url(#sw)"/></g>
+        <circle cx="196" cy="96" r="3.4" fill="#2FE3A4"><animate attributeName="opacity" values="1;.25;1" dur="2.6s" repeatCount="indefinite"/></circle>
+        <circle cx="98" cy="182" r="3" fill="#FFB53D"><animate attributeName="opacity" values=".3;1;.3" dur="3.4s" repeatCount="indefinite"/></circle>
+        <circle cx="212" cy="196" r="2.6" fill="#5AA9FF"><animate attributeName="opacity" values="1;.3;1" dur="4.1s" repeatCount="indefinite"/></circle>
+        <circle cx="120" cy="86" r="2.4" fill="#FF6B57"><animate attributeName="opacity" values=".4;1;.4" dur="3s" repeatCount="indefinite"/></circle>
+        <circle cx="150" cy="150" r="2.8" fill="#E8EFF7"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="kpis" aria-label="مؤشرات الدفعة">
+    <div class="kpi"><div class="k">فرص في الدفعة</div><div class="v">${kpi.count} <small>خدمة</small></div></div>
+    <div class="kpi"><div class="k">متوسط الهامش</div><div class="v">${kpi.avgMargin}%</div></div>
+    <div class="kpi"><div class="k">أعلى هامش</div><div class="v">${kpi.topMargin}%</div></div>
+    <div class="kpi"><div class="k">أعلى درجة طلب</div><div class="v">${kpi.topDemand}<small>/100</small></div></div>
+  </section>
+
+  <section class="filters" aria-label="فلاتر البحث">
+    <div class="searchrow">
+      <div class="searchbox">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="ابحث: شعار، ريلز، سلة، أتمتة، صوت… (اضغط / للتركيز)" autocomplete="off" aria-label="بحث في الفرص">
+      </div>
+      <button class="btn" id="advToggle" aria-pressed="false">فلاتر متقدمة</button>
+      <button class="btn" id="favOnly" aria-pressed="false">المفضلة</button>
+    </div>
+
+    <div class="chiprow">
+      <span class="lbl">السوق</span>
+      <button class="chip" data-market="all" aria-pressed="true">الكل</button>
+      <button class="chip" data-market="khamsat" aria-pressed="false">خمسات</button>
+      <button class="chip" data-market="fiverr" aria-pressed="false">فيفرر</button>
+      <span class="lbl" style="margin-inline-start:10px">النوع</span>
+      <button class="chip" data-type="all" aria-pressed="true">كل الأنواع</button>
+      <button class="chip" data-type="viral" aria-pressed="false">فيروسي</button>
+      <button class="chip" data-type="value" aria-pressed="false">قيمة</button>
+      <button class="chip" data-type="innovative" aria-pressed="false">مبتكر</button>
+    </div>
+    <div class="chiprow" id="catChips"></div>
+
+    <div class="adv" id="adv">
+      <div class="field">
+        <label for="priceMax">أقصى سعر على المنصة</label>
+        <div class="range"><input id="priceMax" type="range" min="5" max="400" step="5" value="400"><span class="val" id="priceVal">$400</span></div>
+      </div>
+      <div class="field">
+        <label for="minDemand">أقل درجة طلب</label>
+        <select id="minDemand"><option value="0">أي درجة</option><option value="50">50+</option><option value="65">65+</option><option value="75">75+</option><option value="85">85+</option></select>
+      </div>
+      <div class="field">
+        <label for="minMargin">أقل هامش</label>
+        <select id="minMargin"><option value="0">أي هامش</option><option value="50">50%+</option><option value="65">65%+</option><option value="75">75%+</option><option value="85">85%+</option></select>
+      </div>
+      <div class="field">
+        <label for="maxDelivery">أقصى مدة تسليم</label>
+        <select id="maxDelivery"><option value="99">أي مدة</option><option value="1">يوم واحد</option><option value="2">يومان</option><option value="3">3 أيام</option><option value="7">أسبوع</option></select>
+      </div>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <span class="count" id="count"></span>
+    <span class="spacer"></span>
+    <div class="seg" id="viewSeg" role="group" aria-label="طريقة العرض">
+      <button data-view="grid" aria-pressed="true">شبكة</button>
+      <button data-view="list" aria-pressed="false">قائمة</button>
+    </div>
+    <div class="selectwrap">
+      <select id="sort" aria-label="ترتيب النتائج">
+        <option value="score">الترتيب: درجة الطلب</option>
+        <option value="margin">الترتيب: أعلى ربح بالريال</option>
+        <option value="marginpct">الترتيب: أعلى نسبة هامش</option>
+        <option value="price">الترتيب: أرخص تكلفة</option>
+        <option value="reviews">الترتيب: أكثر تقييمات</option>
+        <option value="newest">الترتيب: الأحدث رصدًا</option>
+      </select>
+    </div>
+    <button class="btn" id="export">تصدير CSV</button>
+    <button class="btn ghost" id="reset">مسح الفلاتر</button>
+  </div>
+
+  <div class="grid" id="grid" aria-live="polite"></div>
+
+  <section class="block" id="method">
+    <h2>كيف بنختار الفرصة</h2>
+    <p class="sub">الاختيار مش ذوق شخصي. كل خدمة بتعدي على بوابات أولًا، وبعدين بتاخد درجة طلب محسوبة من أرقام المنصة نفسها، وسعر بيع مبني على أساس مكتوب. اللي مش بيعدّي البوابات مبيظهرش.</p>
+    <div class="cols">
+      <div class="panel">
+        <h5>بوابات القبول</h5>
+        <ul>
+          <li>تقييم 4.5 أو أعلى، و5 تقييمات على الأقل (إلا لو فيه طلبات جارية تدل على طلب حقيقي).</li>
+          <li>الخدمة قابلة للتسليم لعميل نهائي باسمك: تصميم، فيديو، متجر، أتمتة، صوت، محتوى، دراسة.</li>
+          <li>مفيش مخالفة شرعية أو قانونية: لا محتوى محرّم، لا أدوات اختراق، لا زيادة متابعين، لا خدمات مالية مشبوهة.</li>
+          <li>سعر المنصة يترك هامشًا معقولًا بعد الرسوم وتكلفة وقتك في التنسيق.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h5>درجة الطلب (0–100)</h5>
+        <ul>
+          <li><b>40</b> عدد التقييمات (لوغاريتمي حتى 1000)</li>
+          <li><b>20</b> التقييم نفسه فوق 4.2</li>
+          <li><b>10</b> طلبات جارية وقت الرصد (أو طلبات منجزة على فيفرر)</li>
+          <li><b>15</b> مستوى المقدم</li>
+          <li><b>15</b> سرعة التسليم</li>
+        </ul>
+        <p style="margin-top:8px;font-size:12px;color:var(--muted)">الدرجة تقديرية ومحسوبة من بيانات المنصة، مش رقم تصنيف رسمي.</p>
+      </div>
+      <div class="panel">
+        <h5>أساس سعر البيع</h5>
+        <p>السعر المقترح = تكلفة الخدمة بالريال + رسوم تقديرية 6% + قيمة وقتك في التنسيق والمراجعة، ثم مقارنة بسعر السوق الخليجي لنفس الخدمة عند الوكالات والأفراد.</p>
+        <p style="margin-top:8px;color:var(--amber)">السعر المقترح تقدير اجتهادي، مش رقم موثق من مصدر سوقي. الحاسبة في كل بطاقة تخليك تغيّره وتشوف هامشك فورًا.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="rules">
+    <h2>القواعد: إزاي تبيع بدون ما تخالف شروط المنصات</h2>
+    <p class="sub">القراءة دي من شروط استخدام المنصتين نفسها (آخر تحديث: ديسمبر 2026 لفيفرر). الملخص هنا للاسترشاد، والنص الرسمي هو المرجع.</p>
+    <div class="cols">
+      <div class="panel">
+        <h5>فيفرر</h5>
+        <ul>
+          <li>المشتري يحصل على كل حقوق الملكية الفكرية للعمل المسلَّم بعد الدفع، إلا لو البائع حدد غير ذلك في صفحته (بند Ownership).</li>
+          <li>بعض الخدمات تطلب شراء «Commercial Use License» كإضافة مدفوعة — راجعها قبل ما تسلّم لعميل تجاري.</li>
+          <li>الوصول الآلي للموقع مسموح فقط عبر تكاملات معتمدة من فيفرر، وغير ذلك يخضع لقيود بند Proprietary Restrictions.</li>
+          <li>ممنوع طلب التواصل أو تبادل بيانات الاتصال خارج المنصة للالتفاف على نظامها.</li>
+        </ul>
+        <p style="margin-top:8px;font-size:12px;color:var(--muted)">المصدر: fiverr.com/terms_of_service</p>
+      </div>
+      <div class="panel">
+        <h5>خمسات</h5>
+        <ul>
+          <li>عمولة الموقع 20% من أرباح البائع، والخدمة والوصف ونماذج الأعمال لازم تكون من إبداع البائع.</li>
+          <li>طلب التواصل الخارجي أو الموافقة عليه مخالف للشروط ويؤدي لتقييد الحساب.</li>
+          <li>ممنوع الخدمات اللي تنتهك حقوق الملكية أو شروط المواقع الأخرى أو تعاليم الإسلام.</li>
+          <li>الدفع لازم يكون داخل المنصة، والضمان 14 يومًا بعد الاستلام.</li>
+        </ul>
+        <p style="margin-top:8px;font-size:12px;color:var(--muted)">المصدر: khamsat.com/terms</p>
+      </div>
+      <div class="panel">
+        <h5>النموذج اللي بنشتغل بيه</h5>
+        <ol style="padding-inline-start:18px;margin:0;color:var(--ink2);font-size:13.5px">
+          <li>تشتري الخدمة على المنصة بحسابك لكل عميل — مفيش إعادة بيع قيج بدون علم صاحبه.</li>
+          <li>تشتري إضافات الحقوق وعدم النشر لما تكون متاحة.</li>
+          <li>تسلّم للعميل باسمك وأنت المسؤول عن الجودة والتعديلات.</li>
+          <li>مفيش سكرابينج: الرصد بيتم بقراءة صفحات محدودة يدويًا وبتسجيل رابط كل خدمة وتاريخ الرصد.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="note" style="margin-top:16px">لو حسّيت إن خدمة معينة على المنصة بتبيع عمل غيرها أو بتخالف الشروط، بلّغ عنها ولا تبني عليها. السمعة أهم من صفقة واحدة.</div>
+  </section>
+
+  <section class="block" id="log">
+    <h2>سجل الرصد</h2>
+    <p class="sub">كل دفعة بتتسجل بتاريخها وعدد المرشحين اللي اترصدوا. الصفحة بتتحدث يوميًا، والخدمات القديمة بتفضل ظاهرة بتاريخ رصدها.</p>
+    <table class="log">
+      <thead><tr><th>التاريخ</th><th>المنصات</th><th>مرشحون مرصودون</th><th>فرص معتمدة</th><th>ملاحظة</th></tr></thead>
+      <tbody>
+        <tr><td>17 ديسمبر 2026</td><td>خمسات، فيفرر</td><td>540 خدمة من 18 فئة + 7 صفحات فيفرر</td><td>${kpi.count}</td><td>أول دفعة. كل خدمة مقروءة من صفحتها، والصور محفوظة محليًا.</td></tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <span>قناص الدروب سيرفيس — رادار فرص الخدمات المصغرة. البيانات من صفحات المنصات وقت الرصد، والأسعار تتغير.</span>
+  <span>آخر تحديث: 17 ديسمبر 2026 · <a href="#method" style="color:var(--radar)">المنهجية</a></span>
+</div></footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="تفاصيل الفرصة">
+  <div class="dhead"><span class="t" id="dtitle">تفاصيل الفرصة</span><button class="dclose" id="dclose" aria-label="إغلاق">✕</button></div>
+  <div class="dbody" id="dbody"></div>
+</aside>
+
+<script id="data" type="application/json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
+<script src="assets/app.js" defer></script>
+</body>
+</html>`;
+
+await fs.writeFile('index.html', html);
+console.log('built index.html', kpi, 'services', services.length);
