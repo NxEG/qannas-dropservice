@@ -120,6 +120,12 @@ const kpi = {
 };
 
 const data = { day: DAY, usdSar: USD_SAR, feePct: FEE, cats: CATS, services };
+const crypto = await import('node:crypto');
+const ver = {};
+for (const f of ['assets/style.css', 'assets/app.js']) {
+  const buf = await fs.readFile(f);
+  ver[f] = crypto.createHash('sha1').update(buf).digest('hex').slice(0, 8);
+}
 
 const html = `<!DOCTYPE html>
 <html lang="ar" dir="rtl">
@@ -138,7 +144,7 @@ const html = `<!DOCTYPE html>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='13' fill='none' stroke='%232FE3A4' stroke-width='2'/><circle cx='16' cy='16' r='4' fill='%232FE3A4'/><path d='M16 0v7M16 25v7M0 16h7M25 16h7' stroke='%232FE3A4' stroke-width='2'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=${ver['assets/style.css']}">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"قناص الدروب سيرفيس","url":"https://nxeg.github.io/qannas-dropservice/","inLanguage":"ar","description":"رادار يومي لفرص الخدمات المصغرة القابلة لإعادة البيع كدروب سيرفس"}
 </script>
@@ -366,7 +372,7 @@ const html = `<!DOCTYPE html>
 </aside>
 
 <script id="data" type="application/json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
-<script src="assets/app.js" defer></script>
+<script src="assets/app.js?v=${ver['assets/app.js']}" defer></script>
 </body>
 </html>`;
 
