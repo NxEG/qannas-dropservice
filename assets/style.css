@@ -223,3 +223,27 @@ footer{padding:30px 0 50px;color:var(--muted);font-size:12.5px;border-top:1px so
 footer .wrap{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 :focus-visible{outline:2px solid var(--radar);outline-offset:2px}
+
+/* ---------- تعديلات الموبايل ---------- */
+.brand span{line-height:1.25}
+@media(max-width:560px){
+  .topbar .wrap{height:auto;min-height:56px;padding:9px 0;gap:8px;flex-wrap:wrap}
+  .brand{font-size:15px;gap:8px}
+  .brand svg{width:26px;height:26px}
+  .brand small{display:none}
+  .navlink{font-size:12px;padding:4px 8px}
+  .hero{padding-top:20px}
+  .kpi .v{font-size:22px}
+  .filters{top:56px;padding:11px;border-radius:12px}
+  .chiprow .lbl{min-width:auto}
+  .toolbar{gap:8px}
+  .toolbar .count{font-size:12.5px}
+  .card .body{padding:12px}
+  .card h3{font-size:15px}
+}
+@media(max-width:400px){
+  .kpis{grid-template-columns:1fr 1fr;gap:9px}
+  .kpi{padding:11px 12px}
+  .kpi .k{font-size:11px}
+  .kpi .v{font-size:20px}
+}

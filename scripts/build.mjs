@@ -153,7 +153,7 @@ const html = `<!DOCTYPE html>
       <circle cx="16" cy="16" r="2.6" fill="#2FE3A4"/>
       <path d="M16 0v8M16 24v8M0 16h8M24 16h8" stroke="#2FE3A4" stroke-width="1.6"/>
     </svg>
-    <span>قناص الدروب سيرفيس<small>رادار الفرص · تحديث يومي</small></span>
+    <span>قناص الدروب سيرفيس<small>رادار الفرص — تحديث يومي</small></span>
   </a>
   <span class="spacer"></span>
   <span class="stamp"><span class="pulse"></span>آخر رصد 17 ديسمبر 2026 · 01:35</span>
@@ -164,7 +164,7 @@ const html = `<!DOCTYPE html>
 <main class="wrap">
   <section class="hero">
     <div>
-      <span class="eyebrow">${kpi.count} فرصة مرصودة · ${kpi.cats} فئة · ${kpi.markets} منصتين</span>
+      <span class="eyebrow">${kpi.count} فرصة مرصودة، ${kpi.cats} فئة، ${kpi.markets} منصتان</span>
       <h1>اقتنص الخدمة قبل غيرك، <em>وبِعها باسمك</em></h1>
       <p class="lede">رادار يومي يمر على خمسات وفيفرر ويختار الخدمات اللي تصلح فعلًا كدروب سيرفس: طلب حقيقي، مقدم موثوق، وسعر يترك لك هامشًا بعد كل التكاليف. كل رقم هنا من صفحة الخدمة نفسها، وكل سعر بيع مقترح مبني على أساس مكتوب.</p>
       <div class="hero-notes">
