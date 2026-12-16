@@ -250,6 +250,7 @@ const html = `<!DOCTYPE html>
 
   <div class="toolbar">
     <span class="count" id="count"></span>
+    <span class="count" style="color:var(--muted)">· متوسط هامش المعروض: <b id="stat-avg-margin">—</b></span>
     <span class="spacer"></span>
     <div class="seg" id="viewSeg" role="group" aria-label="طريقة العرض">
       <button data-view="grid" aria-pressed="true">شبكة</button>

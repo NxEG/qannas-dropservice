@@ -134,7 +134,8 @@
       ? list.map(cardHTML).join('')
       : `<div class="empty">مفيش فرصة مطابقة للفلاتر دي. جرّب توسيع نطاق السعر أو إلغاء بعض الشروط.</div>`;
     $('#count').innerHTML = `<b>${num(list.length)}</b> فرصة من ${num(S.length)}`;
-    $('#stat-avg-margin').textContent = pct(list.length ? list.reduce((a, s) => a + s.marginPct, 0) / list.length : 0);
+    const avgEl = $('#stat-avg-margin');
+    if (avgEl) avgEl.textContent = pct(list.length ? list.reduce((a, s) => a + s.marginPct, 0) / list.length : 0);
     renderChips();
   }
 
@@ -313,6 +314,6 @@
     });
   }
 
-  render(); bind();
+  try { render(); bind(); } catch (e) { console.error('init failed', e); }
   if (location.hash.startsWith('#/s/')) openDrawer(location.hash.slice(4), false);
 })();
