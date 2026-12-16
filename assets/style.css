@@ -75,7 +75,7 @@ h1 em{font-style:normal;color:var(--radar)}
 .kpi .v small{font-size:12px;color:var(--muted);font-family:var(--font);font-weight:300}
 
 /* ---------- الفلاتر ---------- */
-.filters{position:sticky;top:60px;z-index:30;background:rgba(10,15,22,.94);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin:22px 0 18px;box-shadow:var(--shadow)}
+.filters{position:relative;z-index:30;background:rgba(10,15,22,.94);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin:22px 0 18px;box-shadow:var(--shadow)}
 .searchrow{display:flex;gap:10px;align-items:center}
 .searchbox{flex:1;position:relative;display:flex;align-items:center}
 .searchbox svg{position:absolute;inset-inline-start:13px;width:17px;height:17px;color:var(--muted)}
@@ -234,7 +234,7 @@ footer .wrap{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-con
   .navlink{font-size:12px;padding:4px 8px}
   .hero{padding-top:20px}
   .kpi .v{font-size:22px}
-  .filters{top:56px;padding:11px;border-radius:12px}
+  .filters{padding:11px;border-radius:12px}
   .chiprow .lbl{min-width:auto}
   .toolbar{gap:8px}
   .toolbar .count{font-size:12.5px}

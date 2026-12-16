@@ -105,7 +105,7 @@
           <span class="sep"></span>
           <span>${esc(s.level)}</span>
           <span class="sep"></span>
-          <span><span class="star">★</span> ${num(s.rating.toFixed(1))} (${num(s.reviews)})</span>
+          <span dir="ltr" style="unicode-bidi:isolate"><span class="star">★</span> ${num(s.rating.toFixed(1))} (${num(s.reviews)})</span>
         </div>
         <p class="whyline">${esc(s.whyShort)}</p>
         <div class="money">
@@ -170,10 +170,10 @@
       <div class="facts">
         <div class="fact"><div class="k">المقدم</div><div class="v">${esc(s.seller)}</div></div>
         <div class="fact"><div class="k">المستوى</div><div class="v">${esc(s.level)}</div></div>
-        <div class="fact"><div class="k">التقييم</div><div class="v">${num(s.rating.toFixed(1))} (${num(s.reviews)})</div></div>
+        <div class="fact"><div class="k">التقييم</div><div class="v" dir="ltr">${num(s.rating.toFixed(1))} (${num(s.reviews)})</div></div>
         <div class="fact"><div class="k">سعر المنصة</div><div class="v">$${num(s.priceUSD)}</div></div>
         <div class="fact"><div class="k">التسليم</div><div class="v">${esc(s.delivery)}</div></div>
-        <div class="fact"><div class="k">درجة الطلب</div><div class="v">${num(s.demand)}/100</div></div>
+        <div class="fact"><div class="k">درجة الطلب</div><div class="v" dir="ltr">${num(s.demand)}/100</div></div>
       </div>
 
       <div class="sect"><h4>ليه اخترتها</h4><p>${esc(s.why)}</p></div>

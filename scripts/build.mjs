@@ -157,6 +157,7 @@ const html = `<!DOCTYPE html>
   </a>
   <span class="spacer"></span>
   <span class="stamp"><span class="pulse"></span>آخر رصد 17 ديسمبر 2026 · 01:35</span>
+  <a class="navlink" href="#filters">الفلاتر</a>
   <a class="navlink" href="#method">المنهجية</a>
   <a class="navlink" href="#rules">القواعد</a>
 </header>
@@ -202,10 +203,10 @@ const html = `<!DOCTYPE html>
     <div class="kpi"><div class="k">فرص في الدفعة</div><div class="v">${kpi.count} <small>خدمة</small></div></div>
     <div class="kpi"><div class="k">متوسط الهامش</div><div class="v">${kpi.avgMargin}%</div></div>
     <div class="kpi"><div class="k">أعلى هامش</div><div class="v">${kpi.topMargin}%</div></div>
-    <div class="kpi"><div class="k">أعلى درجة طلب</div><div class="v">${kpi.topDemand}<small>/100</small></div></div>
+    <div class="kpi"><div class="k">أعلى درجة طلب</div><div class="v" dir="ltr">${kpi.topDemand}<small>/100</small></div></div>
   </section>
 
-  <section class="filters" aria-label="فلاتر البحث">
+  <section class="filters" id="filters" aria-label="فلاتر البحث">
     <div class="searchrow">
       <div class="searchbox">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
