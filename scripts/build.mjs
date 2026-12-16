@@ -171,11 +171,11 @@ const html = `<!DOCTYPE html>
 <main class="wrap">
   <section class="hero">
     <div>
-      <span class="eyebrow">${kpi.count} فرصة مرصودة، ${kpi.cats} فئة، ${kpi.markets} منصتان</span>
+      <span class="eyebrow">${kpi.count} فرصة مرصودة من خمسات وفيفرر، في ${kpi.cats} فئة</span>
       <h1>اقتنص الخدمة قبل غيرك، <em>وبِعها باسمك</em></h1>
       <p class="lede">رادار يومي يمر على خمسات وفيفرر ويختار الخدمات اللي تصلح فعلًا كدروب سيرفس: طلب حقيقي، مقدم موثوق، وسعر يترك لك هامشًا بعد كل التكاليف. كل رقم هنا من صفحة الخدمة نفسها، وكل سعر بيع مقترح مبني على أساس مكتوب.</p>
       <div class="hero-notes">
-        <span class="chipnote">المعيار الأول: <b>هامش بعد التكلفة</b></span>
+        <span class="chipnote">المعيار الأساسي: <b>هامش بعد التكلفة</b></span>
         <span class="chipnote">لا سكرابينج ولا إعادة بيع بدون اتفاق</span>
         <span class="chipnote">أرقام المنصة موثقة بتاريخ الرصد</span>
       </div>
@@ -206,9 +206,9 @@ const html = `<!DOCTYPE html>
   </section>
 
   <section class="kpis" aria-label="مؤشرات الدفعة">
-    <div class="kpi"><div class="k">فرص في الدفعة</div><div class="v">${kpi.count} <small>خدمة</small></div></div>
+    <div class="kpi"><div class="k">فرص معتمدة في الدفعة</div><div class="v">${kpi.count} <small>خدمة</small></div></div>
     <div class="kpi"><div class="k">متوسط الهامش</div><div class="v">${kpi.avgMargin}%</div></div>
-    <div class="kpi"><div class="k">أعلى هامش</div><div class="v">${kpi.topMargin}%</div></div>
+    <div class="kpi"><div class="k">أعلى هامش في الدفعة</div><div class="v">${kpi.topMargin}%</div></div>
     <div class="kpi"><div class="k">أعلى درجة طلب</div><div class="v" dir="ltr">${kpi.topDemand}<small>/100</small></div></div>
   </section>
 
@@ -257,7 +257,7 @@ const html = `<!DOCTYPE html>
 
   <div class="toolbar">
     <span class="count" id="count"></span>
-    <span class="count" style="color:var(--muted)">· متوسط هامش المعروض: <b id="stat-avg-margin">—</b></span>
+    <span class="count" style="color:var(--muted)">· متوسط هامش النتائج: <b id="stat-avg-margin">—</b></span>
     <span class="spacer"></span>
     <div class="seg" id="viewSeg" role="group" aria-label="طريقة العرض">
       <button data-view="grid" aria-pressed="true">شبكة</button>
@@ -346,6 +346,7 @@ const html = `<!DOCTYPE html>
       </div>
     </div>
     <div class="note" style="margin-top:16px">لو حسّيت إن خدمة معينة على المنصة بتبيع عمل غيرها أو بتخالف الشروط، بلّغ عنها ولا تبني عليها. السمعة أهم من صفقة واحدة.</div>
+    <p class="sub" style="margin:14px 0 0;font-size:13px">الملكية والإسناد: كل صورة هنا هي صورة الخدمة نفسها من صفحة مقدمها على خمسات أو فيفرر، محفوظة بتاريخ الرصد ومرتبطة برابطها الأصلي. الصور والعلامات التجارية ملك أصحابها، وتُعرض للتعريف بالخدمة فقط. أي طلب لصاحب الحق في إزالة صورة أو بيانات يُنفَّذ فورًا.</p>
   </section>
 
   <section class="block" id="log">
@@ -361,7 +362,8 @@ const html = `<!DOCTYPE html>
 </main>
 
 <footer><div class="wrap">
-  <span>قناص الدروب سيرفيس — رادار فرص الخدمات المصغرة. البيانات من صفحات المنصات وقت الرصد، والأسعار تتغير.</span>
+  <span>قناص الدروب سيرفيس — رادار فرص الخدمات المصغرة. البيانات والأسعار من صفحات المنصات وقت الرصد وتتغير.<br>
+  الصور والمعلومات مأخوذة من صفحات مقدمي الخدمة على خمسات وفيفرر بتاريخ الرصد (17 ديسمبر 2026)، والعلامات التجارية والصور ملك أصحابها وتُعرض هنا للتعريف بالخدمة وربطها بصفحتها الأصلية فقط.</span>
   <span>آخر تحديث: 17 ديسمبر 2026 · <a href="#method" style="color:var(--radar)">المنهجية</a></span>
 </div></footer>
 
