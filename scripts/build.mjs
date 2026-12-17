@@ -30,8 +30,17 @@ const CATMAP = {
 const mapCat = k => CATMAP[k] || k;
 const catLabel = k => (CATS.find(c => c.key === k) || { label: k }).label;
 
-const src = JSON.parse(await fs.readFile(`data/sources-${DAY}.json`, 'utf8'));
-const cur = JSON.parse(await fs.readFile(`data/curation.json`, 'utf8')).services;
+let src;
+try { src = JSON.parse(await fs.readFile('data/catalog.json', 'utf8')); }
+catch { src = JSON.parse(await fs.readFile(`data/sources-${DAY}.json`, 'utf8')); }
+const cur = {};
+for (const f of (await fs.readdir('data')).filter(n => /^curation.*\.json$/.test(n)).sort()) {
+  Object.assign(cur, JSON.parse(await fs.readFile('data/' + f, 'utf8')).services);
+}
+const LOG = JSON.parse(await fs.readFile('data/log.json', 'utf8'));
+const fmtStamp = iso => new Intl.DateTimeFormat('ar-EG-u-nu-latn', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Africa/Cairo' }).format(new Date(iso));
+const LATEST = src.services.map(s => s.capturedAt).sort().pop();
+const STAMP = fmtStamp(LATEST);
 
 const norm = s => String(s || '').toLowerCase()
   .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
@@ -98,7 +107,7 @@ for (const s of src.services) {
     risks: c.risks || [],
     tags: c.tags || [],
     capturedAt: s.capturedAt,
-    capturedLabel: '17 ديسمبر 2026',
+    capturedLabel: fmtStamp(s.capturedAt),
     feePct: FEE,
     costSAR: Math.round(cost),
     marginSAR: Math.round(marginSAR),
@@ -162,7 +171,7 @@ const html = `<!DOCTYPE html>
     <span>قناص الدروب سيرفيس<small>رادار الفرص — تحديث يومي</small></span>
   </a>
   <span class="spacer"></span>
-  <span class="stamp"><span class="pulse"></span>آخر رصد 17 ديسمبر 2026 · 01:35</span>
+  <span class="stamp"><span class="pulse"></span>آخر رصد ${STAMP}</span>
   <a class="navlink" href="#filters">الفلاتر</a>
   <a class="navlink" href="#method">المنهجية</a>
   <a class="navlink" href="#rules">القواعد</a>
@@ -355,7 +364,7 @@ const html = `<!DOCTYPE html>
     <table class="log">
       <thead><tr><th>التاريخ</th><th>المنصات</th><th>مرشحون مرصودون</th><th>فرص معتمدة</th><th>ملاحظة</th></tr></thead>
       <tbody>
-        <tr><td>17 ديسمبر 2026</td><td>خمسات، فيفرر</td><td>540 خدمة من 18 فئة + 7 صفحات فيفرر</td><td>${kpi.count}</td><td>أول دفعة. كل خدمة مقروءة من صفحتها، والصور محفوظة محليًا.</td></tr>
+        ${LOG.slice().reverse().map(r => `<tr><td>${r.date} · ${r.time}</td><td>${r.platforms}</td><td>${r.candidates}</td><td>${r.approved}</td><td>${r.note}</td></tr>`).join('\n        ')}
       </tbody>
     </table>
   </section>
@@ -364,7 +373,7 @@ const html = `<!DOCTYPE html>
 <footer><div class="wrap">
   <span>قناص الدروب سيرفيس — رادار فرص الخدمات المصغرة. البيانات والأسعار من صفحات المنصات وقت الرصد وتتغير.<br>
   الصور والمعلومات مأخوذة من صفحات مقدمي الخدمة على خمسات وفيفرر بتاريخ الرصد (17 ديسمبر 2026)، والعلامات التجارية والصور ملك أصحابها وتُعرض هنا للتعريف بالخدمة وربطها بصفحتها الأصلية فقط.</span>
-  <span>آخر تحديث: 17 ديسمبر 2026 · <a href="#method" style="color:var(--radar)">المنهجية</a></span>
+  <span>آخر تحديث: ${STAMP} · <a href="#method" style="color:var(--radar)">المنهجية</a></span>
 </div></footer>
 
 <div class="scrim" id="scrim"></div>
