@@ -94,6 +94,7 @@
           <span class="badge mk ${s.market}">${s.market === 'fiverr' ? 'فيفرر' : 'خمسات'}</span>
           <span class="badge t-${s.type}">${typeLabel}</span>
           <span class="badge">${esc(s.catLabel)}</span>
+          ${s.priceIsNew ? '<span class="badge price">سعر محدّث</span>' : ''}
         </div>
         ${demandRing(s.demand)}
       </div>
@@ -174,6 +175,7 @@
         <div class="fact"><div class="k">سعر المنصة</div><div class="v">$${num(s.priceUSD)}</div></div>
         <div class="fact"><div class="k">التسليم</div><div class="v">${esc(s.delivery)}</div></div>
         <div class="fact"><div class="k">درجة الطلب</div><div class="v" dir="ltr">${num(s.demand)}/100</div></div>
+        ${s.lastCheck ? `<div class="fact"><div class="k">آخر تحقق سعر</div><div class="v" style="font-size:12px">${esc(s.lastCheckLabel)}</div></div>` : ''}
       </div>
 
       <div class="sect"><h4>ليه اخترتها</h4><p>${esc(s.why)}</p></div>
@@ -184,6 +186,7 @@
           <tr><th>سعر المنصة</th><th>رسوم تقديرية</th><th>التكلفة بالريال</th><th>سعر البيع</th><th>الهامش</th></tr>
           <tr><td class="num">$${num(s.priceUSD)}</td><td class="num">${pct(s.feePct)}</td><td class="num">${money(s.costSAR)}</td><td class="num">${money(s.resaleSAR)}</td><td class="num" style="color:var(--radar)">${pct(s.marginPct)}</td></tr>
         </table>
+        ${s.priceChangedAt ? `<p style="margin-top:8px;font-size:12.5px;color:var(--amber)">تغيّر السعر من $${num(s.pricePrev)} إلى $${num(s.priceUSD)} بتاريخ ${esc(s.priceChangedLabel)} — الوصف والتحليل لم يُعاد كتابتهما.</p>` : ''}
         <p style="margin-top:8px;font-size:12px;color:var(--muted)">سعر الصرف المستخدم ١ دولار = ${num(DATA.usdSar)} ريال. الرسوم تقديرية (${pct(DATA.feePct)}): رسوم المشتري ودفع، وتتأكد عند الشراء.</p>
       </div>
 

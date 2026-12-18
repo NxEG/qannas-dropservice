@@ -49,10 +49,19 @@ for (const f of (await fs.readdir('data')).filter(n => /^curation.*\.json$/.test
   Object.assign(cur, JSON.parse(await fs.readFile('data/' + f, 'utf8')).services);
 }
 const LOG = JSON.parse(await fs.readFile('data/log.json', 'utf8'));
+let PRICE_HISTORY = [];
+try { PRICE_HISTORY = JSON.parse(await fs.readFile('data/price-history.json', 'utf8')); } catch {}
+const EXCLUSIONS = JSON.parse(await fs.readFile('data/exclusions.json', 'utf8'));
 const fmtStamp = iso => new Intl.DateTimeFormat('ar-EG-u-nu-latn', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Africa/Cairo' }).format(new Date(iso));
 const LATEST = src.services.map(s => s.capturedAt).sort().pop();
 const STAMP = fmtStamp(LATEST);
+const CHECKED = src.checkedAt || LATEST;
+const CHECKED_STAMP = fmtStamp(CHECKED);
+const CHECKED_COUNT = src.services.filter(s => s.market === 'khamsat').length;
+const SKIPPED_NOTE = src.services.some(s => s.market !== 'khamsat') ? ' · فيفرر مستثنى من التحقق الآلي (حماية بوت على صفحاته)' : '';
 
+const num = n => Number(n || 0).toLocaleString('en-US');
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const norm = s => String(s || '').toLowerCase()
   .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
   .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ئ/g, 'ي').replace(/ؤ/g, 'و').replace(/ة/g, 'ه')
@@ -118,7 +127,13 @@ for (const s of src.services) {
     risks: c.risks || [],
     tags: c.tags || [],
     capturedAt: s.capturedAt,
+    priceChangedAt: s.priceChangedAt || null,
+    pricePrev: s.pricePrev || null,
+    lastCheck: s.lastCheck || null,
+    priceIsNew: s.priceChangedAt ? (Date.now() - new Date(s.priceChangedAt).getTime()) < 7 * 864e5 : false,
     capturedLabel: fmtStamp(s.capturedAt),
+    lastCheckLabel: s.lastCheck ? fmtStamp(s.lastCheck) : '',
+    priceChangedLabel: s.priceChangedAt ? fmtStamp(s.priceChangedAt) : '',
     feePct: FEE,
     costSAR: Math.round(cost),
     marginSAR: Math.round(marginSAR),
@@ -367,6 +382,36 @@ const html = `<!DOCTYPE html>
     </div>
     <div class="note" style="margin-top:16px">لو حسّيت إن خدمة معينة على المنصة بتبيع عمل غيرها أو بتخالف الشروط، بلّغ عنها ولا تبني عليها. السمعة أهم من صفقة واحدة.</div>
     <p class="sub" style="margin:14px 0 0;font-size:13px">الملكية والإسناد: كل صورة هنا هي صورة الخدمة نفسها من صفحة مقدمها على خمسات أو فيفرر، محفوظة بتاريخ الرصد ومرتبطة برابطها الأصلي. الصور والعلامات التجارية ملك أصحابها، وتُعرض للتعريف بالخدمة فقط. أي طلب لصاحب الحق في إزالة صورة أو بيانات يُنفَّذ فورًا.</p>
+  </section>
+
+  <section class="block" id="excluded">
+    <h2>استبعدناها وليه</h2>
+    <p class="sub">الاستبعاد جزء من الشغل مش فشل فيه. كل فئة أو نوع خدمة رصدناه وقررنا مننشرش منه مسجّل هنا بسببه، عشان تعرف ليه مش موجود وتقدر تقرر بنفسك.</p>
+    <table class="log">
+      <thead><tr><th>التاريخ</th><th>النطاق</th><th>سبب الاستبعاد</th></tr></thead>
+      <tbody>
+        ${EXCLUSIONS.map(e => `<tr><td>${e.date}</td><td>${e.scope}</td><td>${e.reason}</td></tr>`).join('\n        ')}
+      </tbody>
+    </table>
+  </section>
+
+  <section class="block" id="prices">
+    <h2>تحقق الأسعار اليومي</h2>
+    <p class="sub">كل دورة بتمر على صفحات الخدمات القديمة وتقارن سعرها الحالي بسعر الرصد. اللي يتغيّر بياخد شارة «سعر محدّث» وتاريخ التغيير، والوصف والتحليل بيفضلوا زي ما هما.</p>
+    <div class="cols">
+      <div class="panel">
+        <h5>حالة آخر تحقق</h5>
+        <p>آخر تحقق: <b>${CHECKED_STAMP}</b><br>خدمات خُدت أسعارها: <b>${CHECKED_COUNT}</b> · تغيّرات: <b>${PRICE_HISTORY.length}</b>${SKIPPED_NOTE}</p>
+      </div>
+      <div class="panel">
+        <h5>سجل التغيّرات</h5>
+        ${PRICE_HISTORY.length ? `<table class="tb"><tr><th>الخدمة</th><th>من</th><th>إلى</th><th>التاريخ</th></tr>${PRICE_HISTORY.slice(-8).reverse().map(h => `<tr><td>${esc(h.id)}</td><td class="num">$${num(h.from)}</td><td class="num">$${num(h.to)}</td><td>${esc(fmtStamp(h.at))}</td></tr>`).join('')}</table>` : '<p>مفيش أي تغيّر في الأسعار المرصودة حتى آخر تحقق. لو ظهر تغيّر، هيتسجل هنا بتاريخه.</p>'}
+      </div>
+      <div class="panel">
+        <h5>ليه الخطوة دي موجودة</h5>
+        <p>سعر الخدمة على المنصة بيتغيّر من غير إعلان، والاعتماد على رقم قديم بيخلي الهامش اللي حسبته غلط. التحقق اليومي بيحافظ على دقة الأرقام من غير ما نعيد كتابة المحتوى كل مرة.</p>
+      </div>
+    </div>
   </section>
 
   <section class="block" id="log">
