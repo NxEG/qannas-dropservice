@@ -4,12 +4,13 @@ import fs from 'node:fs/promises';
 const DAY = process.argv[2] || '2026-12-17pm';
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 
-// [معرّف جديد, رقم الخدمة على خمسات]
-const PICKS = [
-  ['k2-soc1', 2501824], ['k2-logo1', 1615770], ['k2-prof1', 1576819], ['k2-video1', 1513500],
-  ['k2-motion1', 799998], ['k2-auto1', 3189363], ['k2-shop1', 2073423], ['k2-salla1', 2455982],
-  ['k2-ads1', 2685689], ['k2-voice1', 2349467], ['k2-content1', 1253332], ['k2-biz1', 1342876],
-];
+// قائمة الدفعة: data/batch-<DAY>.json  [{id, file?, index?, num?, cat?}]
+const BATCH = JSON.parse(await fs.readFile(`data/batch-${DAY}.json`, 'utf8'));
+const POOLS = {};
+async function pool(file) {
+  if (!POOLS[file]) POOLS[file] = JSON.parse(await fs.readFile(`data/raw/${file}`, 'utf8')).services;
+  return POOLS[file];
+}
 
 const CATMAP = {
   'social-design': 'design', 'logo': 'brand', 'brand': 'brand', 'profile': 'print',
@@ -24,17 +25,17 @@ async function loadCatalog() {
   catch { return JSON.parse(await fs.readFile('data/sources-2026-12-17.json', 'utf8')); }
 }
 
-const raw = JSON.parse(await fs.readFile(`data/raw/${DAY}.json`, 'utf8'));
 const catalog = await loadCatalog();
-const byNum = new Map(raw.services.map(s => [String(s.id), s]));
 const have = new Set(catalog.services.map(s => s.id));
 await fs.mkdir('assets/img', { recursive: true });
 
 let added = 0;
-for (const [newId, num] of PICKS) {
+for (const pick of BATCH) {
+  const newId = pick.id;
   if (have.has(newId)) { console.log('skip existing', newId); continue; }
-  const s = byNum.get(String(num));
-  if (!s) { console.log('missing source', newId, num); continue; }
+  const list = await pool(pick.file || `${DAY}.json`);
+  const s = pick.index != null ? list[pick.index] : list.find(x => String(x.id) === String(pick.num));
+  if (!s) { console.log('missing source', newId, pick.index ?? pick.num); continue; }
 
   let imgLocal = '';
   try {
@@ -53,7 +54,7 @@ for (const [newId, num] of PICKS) {
   catalog.services.push({
     id: newId,
     market: 'khamsat',
-    cat: CATMAP[s.cat] || s.cat,
+    cat: pick.cat || CATMAP[s.cat] || s.cat,
     titleSrc: s.title,
     seller: s.seller.replace(/^\./, ''),
     level: s.level === 3 ? 'المستوى 3' : `المستوى ${s.level}`,

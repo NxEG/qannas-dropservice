@@ -1,0 +1,14 @@
+[
+ {"id":"d3-interior1","file":"2026-12-18-extra.json","index":1,"cat":"interior"},
+ {"id":"d3-arch1","file":"2026-12-18-extra.json","index":4,"cat":"arch"},
+ {"id":"d3-resume1","file":"2026-12-18-extra.json","index":7,"cat":"resume"},
+ {"id":"d3-pack1","file":"2026-12-18-extra.json","index":9,"cat":"packaging"},
+ {"id":"d3-image1","file":"2026-12-18-extra.json","index":11,"cat":"image"},
+ {"id":"d3-ops1","file":"2026-12-18-extra.json","index":16,"cat":"ops"},
+ {"id":"d3-fin1","file":"2026-12-18-extra.json","index":20,"cat":"finance"},
+ {"id":"d3-audio1","file":"2026-12-18-extra.json","index":21,"cat":"audio"},
+ {"id":"d3-yt1","file":"2026-12-18-extra.json","index":24,"cat":"youtube"},
+ {"id":"d3-trans1","file":"2026-12-18-extra.json","index":27,"cat":"translation"},
+ {"id":"d3-webapp1","file":"2026-12-18-extra.json","index":30,"cat":"web"},
+ {"id":"d3-seo1","file":"2026-12-18-extra.json","index":34,"cat":"seo"}
+]

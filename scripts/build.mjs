@@ -19,6 +19,17 @@ const CATS = [
   { key: 'voice', label: 'تعليق صوتي' },
   { key: 'content', label: 'محتوى وكتابة' },
   { key: 'biz', label: 'دراسات وأعمال' },
+  { key: 'interior', label: 'تصميم داخلي' },
+  { key: 'arch', label: 'مخططات معمارية' },
+  { key: 'resume', label: 'سيرة ذاتية' },
+  { key: 'packaging', label: 'تغليف ومطبوعات' },
+  { key: 'image', label: 'تحرير صور' },
+  { key: 'ops', label: 'تشغيل متاجر' },
+  { key: 'finance', label: 'خدمات مالية' },
+  { key: 'audio', label: 'هندسة صوتية' },
+  { key: 'youtube', label: 'فيديو يوتيوب' },
+  { key: 'translation', label: 'ترجمة' },
+  { key: 'seo', label: 'سيو وروابط' },
 ];
 const CATMAP = {
   'social-design': 'design', 'logo': 'brand', 'brand': 'brand', 'profile': 'print',

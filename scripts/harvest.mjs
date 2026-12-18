@@ -26,6 +26,22 @@ const CATS = [
   { key: 'feasibility', label: 'دراسات جدوى', url: '/business/feasibility-study' },
 ];
 
+
+const EXTRA_CATS = [
+  { key: 'interior', label: 'تصميم داخلي', url: '/engineering/interior-design' },
+  { key: 'arch', label: 'مخططات معمارية', url: '/engineering/architectural-plans' },
+  { key: 'resume', label: 'سيرة ذاتية', url: '/designing/resume-design' },
+  { key: 'product-design', label: 'تصاميم منتجات', url: '/designing/product-designs' },
+  { key: 'influencer', label: 'تسويق مؤثرين', url: '/marketing/influencer-marketing' },
+  { key: 'ecom-mgmt', label: 'إدارة متاجر', url: '/business/ecommerce-services' },
+  { key: 'finance', label: 'خدمات مالية', url: '/business/finance-services' },
+  { key: 'audio-mix', label: 'هندسة صوتية', url: '/audio/mixing' },
+  { key: 'youtube', label: 'فيديوهات يوتيوب', url: '/video-design/youtube-videos' },
+  { key: 'translation', label: 'ترجمة وكتابة إبداعية', url: '/writing/creative-writing' },
+  { key: 'webapp', label: 'تطبيقات ويب', url: '/programming/web-application-development' },
+  { key: 'guest-posts', label: 'جيست بوست', url: '/marketing/guest-posts' },
+];
+
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 async function get(path) {
@@ -92,8 +108,10 @@ const score = c => c.reviews * Math.min(c.rating, 5) ** 2 / 25;
 
 async function main() {
   await fs.mkdir('data/raw', { recursive: true });
+  const LIST = process.env.EXTRA ? EXTRA_CATS : CATS;
+  const suffix = process.env.EXTRA ? '-extra' : '';
   const pool = [];
-  for (const cat of CATS) {
+  for (const cat of LIST) {
     try {
       const { status, text } = await get(cat.url);
       const cards = status === 200 ? parseCards(text, cat) : [];
@@ -122,9 +140,9 @@ async function main() {
     } catch (e) { console.log('detail ERR', p.id, e.message); }
     await sleep(DELAY);
   }
-  await fs.writeFile(`data/raw/${DAY}-cards.json`, JSON.stringify({ day: DAY, count: pool.length, cards: pool }, null, 1));
-  await fs.writeFile(`data/raw/${DAY}.json`, JSON.stringify({ day: DAY, source: 'khamsat', capturedAt: new Date().toISOString(), services }, null, 1));
-  console.log('saved', services.length, 'service details ->', `data/raw/${DAY}.json`);
+  await fs.writeFile(`data/raw/${DAY}${suffix}-cards.json`, JSON.stringify({ day: DAY, count: pool.length, cards: pool }, null, 1));
+  await fs.writeFile(`data/raw/${DAY}${suffix}.json`, JSON.stringify({ day: DAY, source: 'khamsat', capturedAt: new Date().toISOString(), services }, null, 1));
+  console.log('saved', services.length, 'service details ->', `data/raw/${DAY}${suffix}.json`);
 }
 
 main();
