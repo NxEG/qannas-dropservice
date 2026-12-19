@@ -42,6 +42,22 @@ const EXTRA_CATS = [
   { key: 'guest-posts', label: 'جيست بوست', url: '/marketing/guest-posts' },
 ];
 
+
+const EXTRA2_CATS = [
+  { key: 'ai-design', label: 'تصميم جرافيك AI', url: '/designing/ai-design' },
+  { key: 'product-designs', label: 'تصاميم منتجات', url: '/designing/product-designs' },
+  { key: 'video-editing', label: 'مونتاج فيديو', url: '/video-design/video-editing' },
+  { key: 'video-production', label: 'إنتاج فيديو', url: '/video-design/video-production' },
+  { key: 'smm', label: 'إدارة حسابات التواصل', url: '/marketing/social-media-management' },
+  { key: 'google-ads', label: 'إعلانات جوجل', url: '/marketing/google-ads' },
+  { key: 'biz-plan', label: 'خطط أعمال', url: '/business/business-planning' },
+  { key: 'web-maint', label: 'صيانة مواقع', url: '/programming/website-maintenance' },
+  { key: 'ai-dev', label: 'تطوير الذكاء الاصطناعي', url: '/programming/ai-development' },
+  { key: 'ai-audio', label: 'تعليق صوتي AI', url: '/audio/ai-audio' },
+  { key: 'ai-content', label: 'تدقيق محتوى AI', url: '/writing/ai-content' },
+  { key: 'exterior', label: 'تصميم خارجي', url: '/engineering/exterior-design' },
+];
+
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 async function get(path) {
@@ -108,8 +124,8 @@ const score = c => c.reviews * Math.min(c.rating, 5) ** 2 / 25;
 
 async function main() {
   await fs.mkdir('data/raw', { recursive: true });
-  const LIST = process.env.EXTRA ? EXTRA_CATS : CATS;
-  const suffix = process.env.EXTRA ? '-extra' : '';
+  const LIST = process.env.EXTRA2 ? EXTRA2_CATS : process.env.EXTRA ? EXTRA_CATS : CATS;
+  const suffix = process.env.EXTRA2 ? '-extra2' : process.env.EXTRA ? '-extra' : '';
   const pool = [];
   for (const cat of LIST) {
     try {

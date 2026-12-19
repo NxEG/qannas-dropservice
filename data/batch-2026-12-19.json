@@ -1,0 +1,12 @@
+[
+ {"id":"d4-video1","file":"2026-12-19-extra2.json","index":4,"cat":"video"},
+ {"id":"d4-intro1","file":"2026-12-19-extra2.json","index":7,"cat":"video"},
+ {"id":"d4-smm1","file":"2026-12-19-extra2.json","index":11,"cat":"smm"},
+ {"id":"d4-gads1","file":"2026-12-19-extra2.json","index":13,"cat":"ads"},
+ {"id":"d4-tender1","file":"2026-12-19-extra2.json","index":17,"cat":"biz"},
+ {"id":"d4-migrate1","file":"2026-12-19-extra2.json","index":19,"cat":"web"},
+ {"id":"d4-arabic1","file":"2026-12-19-extra2.json","index":21,"cat":"web"},
+ {"id":"d4-bot1","file":"2026-12-19-extra2.json","index":22,"cat":"auto"},
+ {"id":"d4-rewrite1","file":"2026-12-19-extra2.json","index":25,"cat":"content"},
+ {"id":"d4-exterior1","file":"2026-12-19-extra2.json","index":26,"cat":"arch"}
+]

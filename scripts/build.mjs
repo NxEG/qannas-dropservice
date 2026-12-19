@@ -30,6 +30,7 @@ const CATS = [
   { key: 'youtube', label: 'فيديو يوتيوب' },
   { key: 'translation', label: 'ترجمة' },
   { key: 'seo', label: 'سيو وروابط' },
+  { key: 'smm', label: 'إدارة سوشيال' },
 ];
 const CATMAP = {
   'social-design': 'design', 'logo': 'brand', 'brand': 'brand', 'profile': 'print',
