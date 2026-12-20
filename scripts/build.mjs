@@ -130,6 +130,8 @@ for (const s of src.services) {
     risks: c.risks || [],
     tags: c.tags || [],
     capturedAt: s.capturedAt,
+    recent30: s.recent30 ?? null,
+    recentSeen: s.recentSeen ?? null,
     priceChangedAt: s.priceChangedAt || null,
     pricePrev: s.pricePrev || null,
     lastCheck: s.lastCheck || null,
@@ -142,7 +144,7 @@ for (const s of src.services) {
     marginSAR: Math.round(marginSAR),
     marginPct: Math.round((marginSAR / c.resaleSAR) * 1000) / 10,
     demand: demandOf(s),
-    haystack: norm([c.titleAr, s.titleSrc, s.seller, catLabel(mapCat(s.cat)), (c.tags || []).join(' '), c.why, s.delivery].join(' ')),
+    tokens: norm([c.titleAr, s.titleSrc, s.seller, catLabel(mapCat(s.cat)), (c.tags || []).join(' '), c.why, s.delivery].join(' ')).split(' ').filter(Boolean),
   });
 }
 
@@ -309,6 +311,7 @@ const html = `<!DOCTYPE html>
         <option value="price">الترتيب: أرخص تكلفة</option>
         <option value="reviews">الترتيب: أكثر تقييمات</option>
         <option value="newest">الترتيب: الأحدث رصدًا</option>
+        <option value="demand30">الترتيب: أعلى طلب حقيقي (30 يومًا)</option>
       </select>
     </div>
     <button class="btn" id="export">تصدير CSV</button>

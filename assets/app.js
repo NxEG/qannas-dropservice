@@ -13,6 +13,13 @@
     favOnly: false, sort: 'score', view: 'grid',
   };
 
+  /* فهرسة الجذور لكل خدمة مرة واحدة عند التحميل */
+  S.forEach(s => {
+    const set = new Set(s.tokens || []);
+    [...set].forEach(t => set.add(stem(t)));
+    s.tokens = set;
+  });
+
   const favs = new Set(JSON.parse(localStorage.getItem(FAV_KEY) || '[]'));
   const saveFavs = () => localStorage.setItem(FAV_KEY, JSON.stringify([...favs]));
 
@@ -29,6 +36,29 @@
       .replace(/\s+/g, ' ')
       .trim();
   }
+  /* جذر عربي مبسّط: لاحقات شائعة + جمع تكسير للكلمات المتكررة في المجال */
+  const SUFFIXES = ['يات', 'ات', 'ون', 'ين', 'ان', 'ها', 'هم', 'كم', 'ية', 'ه', 'ي', 'و'];
+  const PREFIXES = ['وال', 'بال', 'كال', 'فال', 'لل', 'ال'];
+  const PLURAL = {
+    'عقود': 'عقد', 'اسعار': 'سعر', 'سعر': 'سعر', 'صور': 'صوره', 'منتجات': 'منتج', 'متاجر': 'متجر',
+    'تصاميم': 'تصميم', 'مواقع': 'موقع', 'شركات': 'شركه', 'فواتير': 'فاتوره', 'هويات': 'هويه',
+    'مقاطع': 'مقطع', 'اعلانات': 'اعلان', 'نماذج': 'نموذج', 'خطط': 'خطه', 'ابحاث': 'بحث',
+    'مشاريع': 'مشروع', 'برامج': 'برنامج', 'حسابات': 'حساب', 'ملفات': 'ملف', 'طلبات': 'طلب',
+    'اعمال': 'عمل', 'سير': 'سيره', 'مذكرات': 'مذكره', 'عقارات': 'عقار', 'مخططات': 'مخطط',
+    'هوياتهن': 'هويه', 'دراسات': 'دراسه', 'استشارات': 'استشاره', 'قوائم': 'قائمه', 'متاجرهن': 'متجر',
+  };
+  function stem(tok) {
+    if (!tok || tok.length < 3) return tok;
+    let t = tok;
+    if (PLURAL[t]) return PLURAL[t];
+    for (const p of PREFIXES) if (t.startsWith(p) && t.length - p.length >= 3) { t = t.slice(p.length); break; }
+    if (PLURAL[t]) return PLURAL[t];
+    for (const suf of SUFFIXES) {
+      if (t.endsWith(suf) && t.length - suf.length >= 3) { t = t.slice(0, -suf.length); break; }
+    }
+    return PLURAL[t] || t;
+  }
+  const relOf = (s, words) => { if (!words.length) return 0; let n = 0; for (const w of words) if (s.titleTokens.has(w) || s.titleTokens.has(stem(w))) n++; return n; };
   const nf = n => Number(n || 0).toLocaleString('en-US');
   const money = n => nf(Math.round(n)) + ' ريال';
   const pct = n => Math.round(n) + '%';
@@ -56,8 +86,8 @@
       if (s.days > state.maxDelivery) return false;
       if (state.favOnly && !favs.has(s.id)) return false;
       if (words.length) {
-        const hay = s.haystack;
-        if (!words.every(w => hay.includes(w))) return false;
+        const toks = s.tokens;
+        if (!words.every(w => toks.has(w) || toks.has(stem(w)))) return false;
       }
       return true;
     });
@@ -69,6 +99,7 @@
     price: (a, b) => a.priceUSD - b.priceUSD,
     reviews: (a, b) => b.reviews - a.reviews,
     newest: (a, b) => b.capturedAt.localeCompare(a.capturedAt),
+    demand30: (a, b) => (b.recent30 ?? -1) - (a.recent30 ?? -1),
   };
 
   /* ---------- كارت ---------- */
@@ -109,6 +140,7 @@
           <span dir="ltr" style="unicode-bidi:isolate"><span class="star">★</span> ${num(s.rating.toFixed(1))} (${num(s.reviews)})</span>
         </div>
         <p class="whyline">${esc(s.whyShort)}</p>
+        ${s.recent30 != null ? `<div class="demandline"><span class="flame">▲</span> الطلب الحقيقي: <b dir="ltr">${num(s.recent30)}</b> تقييمًا في آخر 30 يومًا <span class="muted">(من أحدث ${num(s.recentSeen)} تقييمًا معروضًا)</span></div>` : ''}
         <div class="money">
           <div><span class="k">التكلفة</span><span class="v cost">${money(s.costSAR)}</span></div>
           <div><span class="k">سعر البيع</span><span class="v">${money(s.resaleSAR)}</span></div>
@@ -128,7 +160,9 @@
   }
 
   function render() {
-    const list = filtered().sort(SORTS[state.sort] || SORTS.score);
+    const words = norm(state.q).split(' ').filter(Boolean);
+    const base = SORTS[state.sort] || SORTS.score;
+    const list = filtered().sort((a, b) => { if (words.length) { const d = relOf(b, words) - relOf(a, words); if (d) return d; } return base(a, b); });
     const grid = $('#grid');
     grid.className = 'grid' + (state.view === 'list' ? ' list' : '');
     grid.innerHTML = list.length
@@ -175,6 +209,7 @@
         <div class="fact"><div class="k">سعر المنصة</div><div class="v">$${num(s.priceUSD)}</div></div>
         <div class="fact"><div class="k">التسليم</div><div class="v">${esc(s.delivery)}</div></div>
         <div class="fact"><div class="k">درجة الطلب</div><div class="v" dir="ltr">${num(s.demand)}/100</div></div>
+        ${s.recent30 != null ? `<div class="fact"><div class="k">الطلب الحقيقي (30 يومًا)</div><div class="v" dir="ltr">${num(s.recent30)} / ${num(s.recentSeen)}</div></div>` : ''}
         ${s.lastCheck ? `<div class="fact"><div class="k">آخر تحقق سعر</div><div class="v" style="font-size:12px">${esc(s.lastCheckLabel)}</div></div>` : ''}
       </div>
 

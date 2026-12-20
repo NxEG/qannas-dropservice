@@ -22,6 +22,27 @@ for (const s of catalog.services) {
     const price = Number((html.match(/property="product:price:amount" content="([\d.]+)"/) || [])[1] || 0);
     const reviews = Number(((html.match(/rating-count">\((\d+)\)/) || [])[1] || 0));
     const rating = Number(((html.match(/class="service-rating"[\s\S]{0,300}?<b class="num">([\d.]+)</) || [])[1] || 0));
+    // الطلب الحقيقي: كم تقييمًا خلال آخر 30 يومًا في التقييمات المعروضة
+    const rvIdx = html.indexOf('reviews-body');
+    if (rvIdx > 0) {
+      const seg = html.slice(rvIdx, rvIdx + 9000);
+      const dates = [...seg.matchAll(/منذ\s*([^<]{1,25})/g)].map(m => m[1].trim());
+      const toDays = t => {
+        if (/يومين/.test(t)) return 2;
+        if (/أسبوعين/.test(t)) return 14;
+        if (/شهرين/.test(t)) return 60;
+        const n = Number((t.match(/(\d+)/) || [])[1] || 0);
+        if (/يوم/.test(t)) return n || 1;
+        if (/أسبوع/.test(t)) return (n || 1) * 7;
+        if (/أشهر/.test(t)) return (n || 1) * 30;
+        if (/شهر/.test(t)) return 30;
+        if (/سنة|سنوات/.test(t)) return 365;
+        return 999;
+      };
+      s.recentSeen = dates.length;
+      s.recent30 = dates.filter(d => toDays(d) <= 30).length;
+      s.recentAt = now;
+    }
     s.lastCheck = now;
     s.lastCheckStatus = 200;
     checked++;
@@ -36,6 +57,27 @@ for (const s of catalog.services) {
     if (rating && Math.abs(rating - s.rating) > 0.05) { s.rating = rating; s.ratingChangedAt = now; }
   } catch (e) {
     failed++;
+    // الطلب الحقيقي: كم تقييمًا خلال آخر 30 يومًا في التقييمات المعروضة
+    const rvIdx = html.indexOf('reviews-body');
+    if (rvIdx > 0) {
+      const seg = html.slice(rvIdx, rvIdx + 9000);
+      const dates = [...seg.matchAll(/منذ\s*([^<]{1,25})/g)].map(m => m[1].trim());
+      const toDays = t => {
+        if (/يومين/.test(t)) return 2;
+        if (/أسبوعين/.test(t)) return 14;
+        if (/شهرين/.test(t)) return 60;
+        const n = Number((t.match(/(\d+)/) || [])[1] || 0);
+        if (/يوم/.test(t)) return n || 1;
+        if (/أسبوع/.test(t)) return (n || 1) * 7;
+        if (/أشهر/.test(t)) return (n || 1) * 30;
+        if (/شهر/.test(t)) return 30;
+        if (/سنة|سنوات/.test(t)) return 365;
+        return 999;
+      };
+      s.recentSeen = dates.length;
+      s.recent30 = dates.filter(d => toDays(d) <= 30).length;
+      s.recentAt = now;
+    }
     s.lastCheck = now;
     s.lastCheckStatus = 'ERR';
   }
