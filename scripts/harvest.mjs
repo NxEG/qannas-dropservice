@@ -124,8 +124,12 @@ const score = c => c.reviews * Math.min(c.rating, 5) ** 2 / 25;
 
 async function main() {
   await fs.mkdir('data/raw', { recursive: true });
-  const LIST = process.env.EXTRA2 ? EXTRA2_CATS : process.env.EXTRA ? EXTRA_CATS : CATS;
-  const suffix = process.env.EXTRA2 ? '-extra2' : process.env.EXTRA ? '-extra' : '';
+  let LIST = process.env.EXTRA2 ? EXTRA2_CATS : process.env.EXTRA ? EXTRA_CATS : CATS;
+  let suffix = process.env.EXTRA2 ? '-extra2' : process.env.EXTRA ? '-extra' : '';
+  if (process.env.CATS_FILE) {
+    LIST = JSON.parse(await fs.readFile(process.env.CATS_FILE, 'utf8'));
+    suffix = process.env.SUFFIX || '-x';
+  }
   const pool = [];
   for (const cat of LIST) {
     try {

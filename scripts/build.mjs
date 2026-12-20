@@ -31,6 +31,8 @@ const CATS = [
   { key: 'translation', label: 'ترجمة' },
   { key: 'seo', label: 'سيو وروابط' },
   { key: 'smm', label: 'إدارة سوشيال' },
+  { key: 'legal', label: 'خدمات قانونية' },
+  { key: 'erp', label: 'أنظمة إدارة' },
 ];
 const CATMAP = {
   'social-design': 'design', 'logo': 'brand', 'brand': 'brand', 'profile': 'print',
