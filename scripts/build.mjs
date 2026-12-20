@@ -159,6 +159,55 @@ const kpi = {
   markets: new Set(services.map(s => s.market)).size,
 };
 
+
+const money = n => num(Math.round(n)) + ' ريال';
+const pct = n => Math.round(n) + '%';
+function demandRing(score) {
+  const r = 22, c = 2 * Math.PI * r, off = c * (1 - score / 100);
+  const col = score >= 75 ? '#2FE3A4' : score >= 55 ? '#FFB53D' : '#7E93A7';
+  return `<div class="demand" title="درجة الطلب ${score}/100"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="${r}" fill="none" stroke="#22303f" stroke-width="3.5"/><circle cx="26" cy="26" r="${r}" fill="none" stroke="${col}" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${off}"/></svg><b>${score}</b><i>طلب</i></div>`;
+}
+const TYPE_LABEL = { viral: 'فيروسي', value: 'قيمة', innovative: 'مبتكر' };
+function cardHTML(s, i) {
+  const eager = i < 6;
+  return `<article class="card" data-id="${s.id}">
+      <div class="thumb">
+        <img src="${esc(s.img)}" alt="${esc(s.titleAr)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" width="800" height="500">
+        <div class="veil"></div>
+        <div class="badges">
+          <span class="badge mk ${s.market}">${s.market === 'fiverr' ? 'فيفرر' : 'خمسات'}</span>
+          <span class="badge t-${s.type}">${TYPE_LABEL[s.type]}</span>
+          <span class="badge">${esc(s.catLabel)}</span>
+          ${s.priceIsNew ? '<span class="badge price">سعر محدّث</span>' : ''}
+        </div>
+        ${demandRing(s.demand)}
+      </div>
+      <div class="body">
+        <h3>${esc(s.titleAr)}</h3>
+        <div class="provider">
+          <span class="avatar">${esc(String(s.seller).trim().charAt(0))}</span>
+          <b>${esc(s.seller)}</b>
+          <span class="sep"></span>
+          <span>${esc(s.level)}</span>
+          <span class="sep"></span>
+          <span dir="ltr" style="unicode-bidi:isolate"><span class="star">★</span> ${num(s.rating.toFixed(1))} (${num(s.reviews)})</span>
+        </div>
+        <p class="whyline">${esc(s.whyShort)}</p>
+        ${s.recent30 != null ? `<div class="demandline"><span class="flame">▲</span> الطلب الحقيقي: <b dir="ltr">${num(s.recent30)}</b> تقييمًا في آخر 30 يومًا <span class="muted">(من أحدث ${num(s.recentSeen)} تقييمًا معروضًا)</span></div>` : ''}
+        <div class="money">
+          <div><span class="k">التكلفة</span><span class="v cost">${money(s.costSAR)}</span></div>
+          <div><span class="k">سعر البيع</span><span class="v">${money(s.resaleSAR)}</span></div>
+          <div><span class="k">الهامش</span><span class="v good">${pct(s.marginPct)}</span></div>
+        </div>
+      </div>
+      <div class="foot">
+        <button class="btn primary" data-open="${s.id}">التفاصيل والحاسبة</button>
+        <a class="iconbtn" href="${esc(s.url)}" target="_blank" rel="noopener nofollow" title="افتح صفحة الخدمة" aria-label="افتح صفحة الخدمة على ${s.market === 'fiverr' ? 'فيفرر' : 'خمسات'}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4h6v6M20 4l-9 9M10 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-5"/></svg></a>
+        <button class="iconbtn" data-fav="${s.id}" aria-pressed="false" title="أضف للمفضلة" aria-label="أضف للمفضلة"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 17l-5.2 2.7 1-5.8L3.5 9.8l5.9-.9z"/></svg></button>
+      </div>
+    </article>`;
+}
+
 const data = { day: DAY, usdSar: USD_SAR, feePct: FEE, cats: CATS, services };
 const crypto = await import('node:crypto');
 const ver = {};
@@ -296,7 +345,7 @@ const html = `<!DOCTYPE html>
   </section>
 
   <div class="toolbar">
-    <span class="count" id="count"></span>
+    <span class="count" id="count"><b>${num(kpi.count)}</b> فرصة من ${num(kpi.count)}</span>
     <span class="count" style="color:var(--muted)">· متوسط هامش النتائج: <b id="stat-avg-margin">—</b></span>
     <span class="spacer"></span>
     <div class="seg" id="viewSeg" role="group" aria-label="طريقة العرض">
@@ -318,7 +367,7 @@ const html = `<!DOCTYPE html>
     <button class="btn ghost" id="reset">مسح الفلاتر</button>
   </div>
 
-  <div class="grid" id="grid" aria-live="polite"></div>
+  <div class="grid" id="grid" aria-live="polite">${services.slice().sort((a, b) => b.demand - a.demand).map(cardHTML).join('')}</div>
 
   <section class="block" id="method">
     <h2>كيف بنختار الفرصة</h2>
@@ -348,6 +397,11 @@ const html = `<!DOCTYPE html>
         <h5>أساس سعر البيع</h5>
         <p>السعر المقترح = تكلفة الخدمة بالريال + رسوم تقديرية 6% + قيمة وقتك في التنسيق والمراجعة، ثم مقارنة بسعر السوق الخليجي لنفس الخدمة عند الوكالات والأفراد.</p>
         <p style="margin-top:8px;color:var(--amber)">السعر المقترح تقدير اجتهادي، مش رقم موثق من مصدر سوقي. الحاسبة في كل بطاقة تخليك تغيّره وتشوف هامشك فورًا.</p>
+      </div>
+      <div class="panel">
+        <h5>الصور: من أين جاءت</h5>
+        <p>كل صورة في الصفحة هي <b>صورة الخدمة نفسها</b> من صفحة مقدمها على خمسات أو فيفرر، منزّلة عند الرصد ومحفوظة محليًا حتى لا تختفي لو غيّرها صاحبها. الصورة مرتبطة دائمًا برابط الخدمة الأصلي، والعلامات التجارية والتصاميم ملك أصحابها.</p>
+        <p style="margin-top:8px">لا نستخدم صور البائعين الشخصية، ولا نعيد نشر التصميم كأنه عملنا. الصورة وظيفتها التعريف بالخدمة وربطها بصفحتها.</p>
       </div>
     </div>
   </section>
