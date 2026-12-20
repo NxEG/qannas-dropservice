@@ -13,13 +13,6 @@
     favOnly: false, sort: 'score', view: 'grid',
   };
 
-  /* فهرسة الجذور لكل خدمة مرة واحدة عند التحميل */
-  S.forEach(s => {
-    const set = new Set(s.tokens || []);
-    [...set].forEach(t => set.add(stem(t)));
-    s.tokens = set;
-  });
-
   const favs = new Set(JSON.parse(localStorage.getItem(FAV_KEY) || '[]'));
   const saveFavs = () => localStorage.setItem(FAV_KEY, JSON.stringify([...favs]));
 
@@ -60,6 +53,16 @@
   }
   const relOf = (s, words) => { if (!words.length) return 0; let n = 0; for (const w of words) if (s.titleTokens.has(w) || s.titleTokens.has(stem(w))) n++; return n; };
   const nf = n => Number(n || 0).toLocaleString('en-US');
+
+  /* فهرسة الجذور لكل خدمة مرة واحدة عند التحميل */
+  S.forEach(s => {
+    const set = new Set(s.tokens || []);
+    [...set].forEach(t => set.add(stem(t)));
+    s.tokens = set;
+    const tt = new Set(norm(s.titleAr).split(' ').filter(Boolean));
+    [...tt].forEach(t => tt.add(stem(t)));
+    s.titleTokens = tt;
+  });
   const money = n => nf(Math.round(n)) + ' ريال';
   const pct = n => Math.round(n) + '%';
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
