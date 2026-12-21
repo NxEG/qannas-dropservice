@@ -33,6 +33,11 @@ const CATS = [
   { key: 'smm', label: 'إدارة سوشيال' },
   { key: 'legal', label: 'خدمات قانونية' },
   { key: 'erp', label: 'أنظمة إدارة' },
+  { key: '3d', label: 'نمذجة ثلاثية الأبعاد' },
+  { key: 'pm', label: 'إدارة مشاريع' },
+  { key: 'hr', label: 'موارد بشرية' },
+  { key: 'health', label: 'تغذية ولياقة' },
+  { key: 'career', label: 'مسار مهني' },
 ];
 const CATMAP = {
   'social-design': 'design', 'logo': 'brand', 'brand': 'brand', 'profile': 'print',

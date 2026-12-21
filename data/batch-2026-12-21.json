@@ -1,0 +1,14 @@
+[
+ {"id":"d6-3d1","file":"2026-12-21-extra4.json","index":6,"cat":"3d"},
+ {"id":"d6-cad1","file":"2026-12-21-extra4.json","index":7,"cat":"3d"},
+ {"id":"d6-plan1","file":"2026-12-21-extra4.json","index":15,"cat":"pm"},
+ {"id":"d6-org1","file":"2026-12-21-extra4.json","index":25,"cat":"hr"},
+ {"id":"d6-jd1","file":"2026-12-21-extra4.json","index":26,"cat":"hr"},
+ {"id":"d6-name1","file":"2026-12-21-extra4.json","index":18,"cat":"brand"},
+ {"id":"d6-mail1","file":"2026-12-21-extra4.json","index":12,"cat":"web"},
+ {"id":"d6-rag1","file":"2026-12-21-extra4.json","index":5,"cat":"auto"},
+ {"id":"d6-pod1","file":"2026-12-21-extra4.json","index":34,"cat":"audio"},
+ {"id":"d6-fit1","file":"2026-12-21-extra4.json","index":30,"cat":"health"},
+ {"id":"d6-nut1","file":"2026-12-21-extra4.json","index":27,"cat":"health"},
+ {"id":"d6-li1","file":"2026-12-21-extra4.json","index":24,"cat":"career"}
+]
