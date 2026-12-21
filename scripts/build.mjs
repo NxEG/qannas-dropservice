@@ -126,6 +126,8 @@ for (const s of src.services) {
     extras: s.extras || [],
     url: s.url,
     img: s.imgLocal,
+    imgW: s.imgW || 800,
+    imgH: s.imgH || 500,
     desc: (s.desc || '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).slice(0, 700),
     why: c.why,
     whyShort,

@@ -122,7 +122,7 @@
     const eager = i < 6;
     return `<article class="card" data-id="${s.id}">
       <div class="thumb">
-        <img src="${esc(s.img)}" alt="${esc(s.titleAr)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" width="800" height="500">
+        <img src="${esc(s.img)}" alt="${esc(s.titleAr)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" width="${s.imgW || 800}" height="${s.imgH || 500}">
         <div class="veil"></div>
         <div class="badges">
           <span class="badge mk ${s.market}">${s.market === 'fiverr' ? 'فيفرر' : 'خمسات'}</span>
@@ -204,7 +204,7 @@
         <span class="badge">رصد ${esc(s.capturedLabel)}</span>
       </div>
       <h2>${esc(s.titleAr)}</h2>
-      <div class="dgallery"><img src="${esc(s.img)}" alt="${esc(s.titleAr)}" width="800" height="500"></div>
+      <div class="dgallery"><img src="${esc(s.img)}" alt="${esc(s.titleAr)}" width="${s.imgW || 800}" height="${s.imgH || 500}"></div>
       <div class="facts">
         <div class="fact"><div class="k">المقدم</div><div class="v">${esc(s.seller)}</div></div>
         <div class="fact"><div class="k">المستوى</div><div class="v">${esc(s.level)}</div></div>
