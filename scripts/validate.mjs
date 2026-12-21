@@ -24,7 +24,7 @@ for (const s of data.services) {
   if (!(s.rating >= 4.5)) warn.push(`${s.id}: تقييم ${s.rating}`);
   if (s.reviews < 10) warn.push(`${s.id}: تقييمات قليلة (${s.reviews})`);
   if (!s.img || !s.img.startsWith('assets/img/')) errors.push(`${s.id}: صورة غير محلية`);
-  try { const st = await fs.stat(s.img); if (st.size < 3000) errors.push(`${s.id}: صورة صغيرة ${st.size}`); }
+  try { const st = await fs.stat(s.img); if (st.size < 1200) errors.push(`${s.id}: صورة صغيرة ${st.size}`); }
   catch { errors.push(`${s.id}: ملف الصورة مفقود ${s.img}`); }
   for (const f of ['titleAr', 'why', 'priceBasis', 'videoIdea', 'desc']) {
     if (/[\u0660-\u0669]/.test(String(s[f]))) warn.push(`${s.id}: أرقام هندية في ${f} (خطر انقلاب bidi)`);

@@ -177,7 +177,7 @@ function cardHTML(s, i) {
   const eager = i < 6;
   return `<article class="card" data-id="${s.id}">
       <div class="thumb">
-        <img src="${esc(s.img)}" alt="${esc(s.titleAr)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" width="800" height="500">
+        <img src="${esc(s.img)}" alt="${esc(s.titleAr)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" width="${s.imgW || 800}" height="${s.imgH || 500}">
         <div class="veil"></div>
         <div class="badges">
           <span class="badge mk ${s.market}">${s.market === 'fiverr' ? 'فيفرر' : 'خمسات'}</span>
