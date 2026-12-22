@@ -38,6 +38,12 @@ const CATS = [
   { key: 'hr', label: 'موارد بشرية' },
   { key: 'health', label: 'تغذية ولياقة' },
   { key: 'career', label: 'مسار مهني' },
+  { key: 'qs', label: 'حساب كميات' },
+  { key: 'viz', label: 'إظهار معماري' },
+  { key: 'data', label: 'تحليل بيانات' },
+  { key: 'va', label: 'مساعد افتراضي' },
+  { key: 'app', label: 'تطبيقات جوال' },
+  { key: 'quran', label: 'دروس قرآن' },
 ];
 const CATMAP = {
   'social-design': 'design', 'logo': 'brand', 'brand': 'brand', 'profile': 'print',

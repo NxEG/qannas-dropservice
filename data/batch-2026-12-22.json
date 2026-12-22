@@ -1,0 +1,14 @@
+[
+ {"id":"d7-qs1","file":"2026-12-22-extra5.json","index":0,"cat":"qs"},
+ {"id":"d7-qs2","file":"2026-12-22-extra5.json","index":1,"cat":"qs"},
+ {"id":"d7-viz1","file":"2026-12-22-extra5.json","index":5,"cat":"viz"},
+ {"id":"d7-dash1","file":"2026-12-22-extra5.json","index":9,"cat":"data"},
+ {"id":"d7-stat1","file":"2026-12-22-extra5.json","index":11,"cat":"data"},
+ {"id":"d7-books1","file":"2026-12-22-extra5.json","index":8,"cat":"finance"},
+ {"id":"d7-va1","file":"2026-12-22-extra5.json","index":12,"cat":"va"},
+ {"id":"d7-copy1","file":"2026-12-22-extra5.json","index":16,"cat":"content"},
+ {"id":"d7-proof1","file":"2026-12-22-extra5.json","index":19,"cat":"content"},
+ {"id":"d7-ios1","file":"2026-12-22-extra5.json","index":24,"cat":"app"},
+ {"id":"d7-audio1","file":"2026-12-22-extra5.json","index":21,"cat":"audio"},
+ {"id":"d7-quran1","file":"2026-12-22-extra5.json","index":30,"cat":"quran"}
+]
