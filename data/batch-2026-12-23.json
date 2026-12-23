@@ -1,0 +1,14 @@
+[
+ {"id":"d8-ytads1","file":"2026-12-23-extra7.json","index":1,"cat":"ads"},
+ {"id":"d8-ytads2","file":"2026-12-23-extra7.json","index":2,"cat":"ads"},
+ {"id":"d8-gatrack1","file":"2026-12-23-extra7.json","index":14,"cat":"ads"},
+ {"id":"d8-strategy1","file":"2026-12-23-extra7.json","index":5,"cat":"biz"},
+ {"id":"d8-wpmaint1","file":"2026-12-23-extra7.json","index":7,"cat":"web"},
+ {"id":"d8-logoanim1","file":"2026-12-23-extra7.json","index":11,"cat":"motion"},
+ {"id":"d8-legalresearch1","file":"2026-12-23-extra7.json","index":17,"cat":"legal"},
+ {"id":"d8-video1","file":"2026-12-23-extra6.json","index":1,"cat":"video"},
+ {"id":"d8-medcontent1","file":"2026-12-23-extra6.json","index":8,"cat":"content"},
+ {"id":"d8-cad1","file":"2026-12-23-extra6.json","index":18,"cat":"arch"},
+ {"id":"d8-eng1","file":"2026-12-23-extra6.json","index":30,"cat":"lang"},
+ {"id":"d8-kids1","file":"2026-12-23-extra6.json","index":31,"cat":"lang"}
+]
