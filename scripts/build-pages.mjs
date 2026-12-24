@@ -41,14 +41,14 @@ const OFFER_TITLE_SHAPES = [
   (s) => `${s.titleAr}: ${clause(s.whyShort || s.why, 34)}`,
 ];
 const OFFER_DESC_SHAPES = [
-  (s) => clause(s.desc, 150),
+  (s) => clause(s.whyShort || s.why, 150),
   (s) => clause(s.why, 150),
   (s) => clause(s.priceBasis, 150),
   (s) => `${s.titleAr} — ${clause(s.whyShort || s.why, 90)}`,
   (s) => `${clause(s.videoIdea, 110)} (${s.titleAr})`,
   (s) => `${clause(s.whyShort || s.why, 95)} · تسليم ${s.delivery || 'حسب الصفحة'} · ${s.rating} من ${s.reviews} تقييماً`,
   (s) => `${s.titleAr}: ${clause(s.priceBasis, 95)}`,
-  (s) => `${clause(s.desc, 90)} — ${clause(s.whyShort || s.why, 55)}`,
+  (s) => `${clause(s.priceBasis, 60)} · ${clause(s.whyShort || s.why, 60)}`,
 ];
 const CAT_TITLE_SHAPES = [
   (l, c) => `${l}: ${clause(c, 46)}`,
@@ -144,11 +144,24 @@ function offerPage(s, rec, live, related) {
   const url = `${SITE}offer/${s.id}/`;
   const title = clip(pick(OFFER_TITLE_SHAPES, s.id)(s), 20, 70);
   let desc = clip(pick(OFFER_DESC_SHAPES, s.id + s.cat)(s), 90, 165);
-  if (desc.length < 90) desc = clip(`${desc} — ${clause(s.whyShort || s.why, 70)}`, 90, 165);
-  if (desc.length < 90) desc = clip(`${desc} · ${s.catLabel} على ${plat(s.market)}`, 90, 165);
-  if (desc.length < 90) desc = clip(`${desc} · التكلفة ${money(s.costSAR)} وسعر البيع ${money(s.resaleSAR)}`, 90, 165);
-  if (desc.length < 90) desc = clip(`${desc} · تسليم ${s.delivery || 'حسب الصفحة'} وتقييم ${s.rating} من ${s.reviews}`, 90, 165);
-  if (seenDesc.has(desc)) desc = clip(`${desc} (${s.seller || s.id} · تسليم ${s.delivery || '—'})`, 90, 168);
+  // الحشو بحقائق مش موجودة في النص أصلاً، وإلا الوصف بيقول نفس الجملة مرتين
+  const extras = [
+    `${s.catLabel} على ${plat(s.market)}`,
+    `التكلفة ${money(s.costSAR)}`,
+    `سعر البيع المقترح ${money(s.resaleSAR)}`,
+    `تسليم ${s.delivery || 'حسب الصفحة'}`,
+    `${s.rating} من ${s.reviews} تقييماً`,
+  ];
+  if (desc.length < 90) {
+    // حشو واحد مختار بالهاش؛ ولو لسه قصير جداً نضيف تاني مختلف عنه
+    const seed = [...String(s.id)].reduce((a, ch) => a + ch.charCodeAt(0), 0);
+    for (const k of [0, 1]) {
+      if (desc.length >= (k === 0 ? 90 : 70)) break;
+      const e = extras[(seed + k) % extras.length];
+      if (!desc.includes(e)) desc = clip(`${desc} · ${e}`, 70, 165);
+    }
+  }
+  if (seenDesc.has(desc)) desc = clip(`${desc} (${s.seller || s.id})`, 90, 168);
   seenDesc.add(desc);
   const risks = Array.isArray(s.risks) ? s.risks : [];
   const jsonld = {
