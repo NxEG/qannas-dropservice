@@ -10,12 +10,14 @@ const SITE = 'https://nxeg.github.io/qannas-dropservice/';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SKIP_DIRS = new Set(['.git', 'node_modules', 'assets', 'scripts', 'data']);
 
-async function walk(dir, out = []) {
+async function walk(dir, out = [], depth = 0) {
   const entries = await fs.readdir(dir, { withFileTypes: true });
   for (const e of entries) {
     if (e.isDirectory()) {
-      if (SKIP_DIRS.has(e.name)) continue;
-      await walk(path.join(dir, e.name), out);
+      // skip build/tooling directories only at the repo root: a category page can
+      // legitimately live at cat/data/, and that is not the data/ folder
+      if (depth === 0 && SKIP_DIRS.has(e.name)) continue;
+      await walk(path.join(dir, e.name), out, depth + 1);
     } else if (e.name === 'index.html') {
       out.push(path.join(dir, e.name));
     }
