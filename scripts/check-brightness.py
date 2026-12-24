@@ -2,7 +2,7 @@
 import json, os, sys
 from PIL import Image, ImageStat
 
-THRESH = float(os.environ.get('THRESH', 50))
+THRESH = float(os.environ.get('THRESH', 58))
 cat = json.load(open(os.environ.get('CATALOG', 'data/catalog.json')))
 rows = []
 for s in cat['services']:
