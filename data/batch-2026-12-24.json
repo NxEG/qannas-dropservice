@@ -1,0 +1,12 @@
+[
+ {"id":"d9-etabs1","file":"2026-12-24-extra8.json","index":1,"cat":"struct"},
+ {"id":"d9-struct1","file":"2026-12-24-extra8.json","index":2,"cat":"struct"},
+ {"id":"d9-interior2","file":"2026-12-24-extra8.json","index":5,"cat":"interior"},
+ {"id":"d9-labels1","file":"2026-12-24-extra8.json","index":17,"cat":"packaging"},
+ {"id":"d9-sallaprod1","file":"2026-12-24-extra8.json","index":20,"cat":"store"},
+ {"id":"d9-products1","file":"2026-12-24-extra8.json","index":18,"cat":"ops"},
+ {"id":"d9-aivideo2","file":"2026-12-24-extra8.json","index":29,"cat":"ugc"},
+ {"id":"d9-ugcapp1","file":"2026-12-24-extra8.json","index":31,"cat":"ugc"},
+ {"id":"d9-edit1","file":"2026-12-24-extra8.json","index":8,"cat":"video"},
+ {"id":"d9-webdesign1","file":"2026-12-24-extra8.json","index":25,"cat":"web"}
+]

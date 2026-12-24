@@ -45,6 +45,7 @@ const CATS = [
   { key: 'app', label: 'تطبيقات جوال' },
   { key: 'quran', label: 'دروس قرآن' },
   { key: 'lang', label: 'دروس لغات' },
+  { key: 'struct', label: 'تحليل إنشائي' },
 ];
 const CATMAP = {
   'social-design': 'design', 'logo': 'brand', 'brand': 'brand', 'profile': 'print',
