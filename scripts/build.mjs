@@ -1,5 +1,6 @@
 // بناء index.html من المصادر + النصوص اليدوية
 import fs from 'node:fs/promises';
+import { buildSeo } from './build-seo.mjs';
 
 const DAY = process.argv[2] || '2026-12-17';
 const USD_SAR = 3.75;
@@ -520,3 +521,5 @@ const html = `<!DOCTYPE html>
 
 await fs.writeFile('index.html', html);
 console.log('built index.html', kpi, 'services', services.length);
+// sitemap.xml + robots.txt from the pages that actually exist, every build
+await buildSeo();
