@@ -25,6 +25,11 @@ const sitemap = await fs.readFile(path.join(ROOT, 'sitemap.xml'), 'utf8');
 const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
 if (!locs.length) errors.push('sitemap has no <loc>');
 
+// كلمة وظيفية معلّقة في آخر العنوان = جملة اتقطعت في نصها
+const DANGLING = new Set(('في التي الذي مع من على و أو عن إلى ثم قد لا ما أن إن كان كانت بين بعد قبل حتى ' +
+  'كل هذا هذه ذلك وهي وهو لكن كما عند لدى ضمن حول خلال دون سوى أي أيضاً إذ إذا لأن كي هل').split(/\s+/).filter(Boolean));
+let catTitlesOk = 0, offerTitlesOk = 0, descSentencesOk = 0;
+
 const pages = [];
 for (const loc of locs) {
   const file = locToFile(loc);
@@ -45,7 +50,23 @@ for (const loc of locs) {
   if (desc.length < 70 || desc.length > 175) warns.push(`${loc}: description ${desc.length} chars`);
   if (canon !== loc) errors.push(`${loc}: canonical is ${canon || 'missing'}`);
   if (!h1) errors.push(`${loc}: no <h1>`);
-  pages.push({ loc, html, title, desc, body, kind: loc.includes('/offer/') ? 'offer' : loc.includes('/cat/') ? 'cat' : 'home' });
+  const before = errors.length;
+  const tw = title.split(/\s+/).filter(Boolean);
+  const lastTok = tw[tw.length - 1] || '';
+  if (DANGLING.has(lastTok)) errors.push(`${loc}: title ends on a dangling word «${lastTok}»`);
+  if (/^[\d.,٫]+$/.test(lastTok) && tw[tw.length - 2] !== 'من') {
+    errors.push(`${loc}: title ends on a truncated number «${lastTok}»`);
+  }
+  if (loc.includes('/cat/') && h1 && title.split(h1).length - 1 >= 2) {
+    errors.push(`${loc}: category name appears twice in its own title`);
+  }
+  const titleOk = errors.length === before;
+  if (!/[.!؟]$/.test(desc)) errors.push(`${loc}: description does not end as a sentence: …${desc.slice(-30)}`);
+  else descSentencesOk++;
+  const kind = loc.includes('/offer/') ? 'offer' : loc.includes('/cat/') ? 'cat' : 'home';
+  if (titleOk && kind === 'cat') catTitlesOk++;
+  if (titleOk && kind === 'offer') offerTitlesOk++;
+  pages.push({ loc, html, title, desc, body, kind });
 }
 
 // --- content each page type must actually carry ---
@@ -156,6 +177,7 @@ similarityReport(offers.map(p => p.title), 'عناوين الفرص', 0.30);
 similarityReport(offers.map(p => p.desc), 'أوصاف الفرص', 0.30);
 similarityReport(cats.map(p => p.title), 'عناوين الفئات', 0.30);
 
+console.log(`عناوين عدّت البوابة: الفئات ${catTitlesOk}/40 · الفرص ${offerTitlesOk}/116 · أوصاف تنتهي بجملة: ${descSentencesOk}/${pages.length}`);
 console.log(`صفحات: ${pages.length} (رئيسية ${pages.filter(p => p.kind === 'home').length} · فئات ${cats.length} · فرص ${offers.length})`);
 for (const w of warns.slice(0, 8)) console.log('  تحذير:', w);
 if (warns.length > 8) console.log(`  … و${warns.length - 8} تحذيراً آخر`);

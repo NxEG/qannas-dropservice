@@ -34,12 +34,24 @@ const clip = (t, min = 90, max = 165) => {
   if (x.length > max) x = x.slice(0, max).replace(/\s+\S*$/, '');
   return x;
 };
-const OFFER_TITLE_SHAPES = [
-  (s) => s.titleAr,
-  (s) => `${s.titleAr} — ${s.catLabel}`,
-  (s) => `${s.titleAr} على ${plat(s.market)}`,
-  (s) => `${s.titleAr}: ${clause(s.whyShort || s.why, 34)}`,
-];
+// عنوان الفرصة: النص المكتوب للإيد هو الأساس. اللاحقة (الفئة أو المنصة) تُضاف
+// فقط لو فيه مساحة تحت ٧٠ حرف، ولو النص مش بيذكرها أصلاً — عشان مفيش «ترجمة … — ترجمة».
+const offerTitle = (s) => {
+  const t = String(s.titleAr || '').trim();
+  const platName = plat(s.market);
+  const labelWords = s.catLabel.split(' ').filter(w => w.length > 3);
+  const mentionsLabel = t.includes(s.catLabel) || labelWords.some(w => t.includes(w));
+  const mentionsPlat = t.includes(platName);
+  // العنوان المكتوب للإيد هو العنوان. اللاحقة تُستخدم فقط لو العنوان قصير جداً
+  // (< ٣٠ حرفاً) فمحتاج سياق، ووقتها لازم تكون الفئة أو المنصة مش مذكورة فيه.
+  if (t.length >= 30) return t;
+  const cands = [];
+  if (!mentionsLabel && `${t} — ${s.catLabel}`.length <= 70) cands.push(`${t} — ${s.catLabel}`);
+  if (!mentionsPlat && `${t} على ${platName}`.length <= 70) cands.push(`${t} على ${platName}`);
+  if (!mentionsLabel && `${s.catLabel}: ${t}`.length <= 70) cands.push(`${s.catLabel}: ${t}`);
+  if (!cands.length) return t;
+  return pick(cands, s.id);
+};
 const OFFER_DESC_SHAPES = [
   (s) => clause(s.whyShort || s.why, 150),
   (s) => clause(s.why, 150),
@@ -142,7 +154,7 @@ const seenDesc = new Set();
 function offerPage(s, rec, live, related) {
   const rel = '../../';
   const url = `${SITE}offer/${s.id}/`;
-  const title = clip(pick(OFFER_TITLE_SHAPES, s.id)(s), 20, 70);
+  const title = offerTitle(s);
   let desc = clip(pick(OFFER_DESC_SHAPES, s.id + s.cat)(s), 90, 165);
   // الحشو بحقائق مش موجودة في النص أصلاً، وإلا الوصف بيقول نفس الجملة مرتين
   const extras = [
@@ -161,7 +173,8 @@ function offerPage(s, rec, live, related) {
       if (!desc.includes(e)) desc = clip(`${desc} · ${e}`, 70, 165);
     }
   }
-  if (seenDesc.has(desc)) desc = clip(`${desc} (${s.seller || s.id})`, 90, 168);
+  if (!/[.!؟]$/.test(desc)) desc = `${desc}.`;
+  if (seenDesc.has(desc)) desc = `${desc} (${s.seller || s.id})`;
   seenDesc.add(desc);
   const risks = Array.isArray(s.risks) ? s.risks : [];
   const jsonld = {
@@ -231,13 +244,14 @@ function offerPage(s, rec, live, related) {
 ` + footer(rel);
 }
 
-function catPage(cat, copy, liveList, closedList) {
+function catPage(cat, copyObj, liveList, closedList) {
+  const copy = copyObj.desc;
+  if (!copyObj.title || !copyObj.meta) throw new Error(`build-pages: category ${cat.key} needs a hand-written title and meta`);
   const rel = '../../';
   const url = `${SITE}cat/${cat.key}/`;
   const avgPct = liveList.length ? liveList.reduce((a, s2) => a + Number(s2.marginPct || 0), 0) / liveList.length : 0;
-  const title = clip(pick(CAT_TITLE_SHAPES, cat.key)(cat.label, copy), 20, 70);
-  let desc = clip(pick(CAT_DESC_SHAPES, cat.key)(cat.label, copy, liveList.length, pct(avgPct)), 90, 165);
-  if (desc.length < 90) desc = clip(`${desc} — كل فرصة بصورتها وسعرها وهامشها وسبب اختيارها في صفحتها.`, 90, 165);
+  const title = copyObj.title;
+  const desc = copyObj.meta;
   const jsonld = {
     '@context': 'https://schema.org',
     '@graph': [
