@@ -1,0 +1,12 @@
+[
+ {"id":"d10-sallaprod2","file":"2026-12-25-extra9.json","index":2,"cat":"store"},
+ {"id":"d10-aihumanize","file":"2026-12-25-extra9.json","index":5,"cat":"content"},
+ {"id":"d10-aiimage","file":"2026-12-25-extra9.json","index":6,"cat":"image"},
+ {"id":"d10-discord","file":"2026-12-25-extra9.json","index":7,"cat":"platform"},
+ {"id":"d10-explainer","file":"2026-12-25-extra9.json","index":11,"cat":"video"},
+ {"id":"d10-voicefem","file":"2026-12-25-extra9.json","index":15,"cat":"voice"},
+ {"id":"d10-brandkit","file":"2026-12-25-extra10.json","index":7,"cat":"brand"},
+ {"id":"d10-debug","file":"2026-12-25-extra10.json","index":19,"cat":"web"},
+ {"id":"d10-ext3d","file":"2026-12-25-extra10.json","index":16,"cat":"arch"},
+ {"id":"d10-edit2","file":"2026-12-25-extra10.json","index":8,"cat":"video"}
+]

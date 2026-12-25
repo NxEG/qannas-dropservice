@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://nxeg.github.io/qannas-dropservice/sitemap.xml

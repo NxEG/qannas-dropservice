@@ -1,7 +1,5 @@
 // بناء index.html من المصادر + النصوص اليدوية
 import fs from 'node:fs/promises';
-import { buildSeo } from './build-seo.mjs';
-import { buildPages } from './build-pages.mjs';
 
 const DAY = process.argv[2] || '2026-12-17';
 const USD_SAR = 3.75;
@@ -48,6 +46,7 @@ const CATS = [
   { key: 'quran', label: 'دروس قرآن' },
   { key: 'lang', label: 'دروس لغات' },
   { key: 'struct', label: 'تحليل إنشائي' },
+  { key: 'platform', label: 'إعداد منصات' },
 ];
 const CATMAP = {
   'social-design': 'design', 'logo': 'brand', 'brand': 'brand', 'profile': 'print',
@@ -226,10 +225,6 @@ function cardHTML(s, i) {
 }
 
 const data = { day: DAY, usdSar: USD_SAR, feePct: FEE, cats: CATS, services };
-// صفحات الفئات الثابتة: روابط حقيقية تُكشف، مش حالات فلترة في المتصفح
-const catLinks = [...new Set(services.map(s => s.cat))]
-  .map(k => ({ key: k, label: catLabel(k), n: services.filter(s => s.cat === k).length }))
-  .sort((a, b) => b.n - a.n || a.label.localeCompare(b.label, 'ar'));
 const crypto = await import('node:crypto');
 const ver = {};
 for (const f of ['assets/style.css', 'assets/app.js']) {
@@ -507,14 +502,6 @@ const html = `<!DOCTYPE html>
   </section>
 </main>
 
-<nav class="wrap" id="pages" aria-label="صفحات الفئات">
-  <h2 style="margin-top:38px">صفحات الفئات</h2>
-  <p class="muted" style="margin:0 0 14px">كل فئة لها صفحة ثابتة بفرصها الشغالة وأسعارها وهامشها — تقدر تفتحها وتشاركها، وكل فرصة لها صفحة بتفاصيلها ومصدرها.</p>
-  <ul style="columns:2;column-gap:26px;margin:0 0 34px;padding-inline-start:18px">
-    ${catLinks.map(c => `<li style="margin:0 0 7px"><a href="cat/${c.key}/">${c.label}</a> <span class="muted">(${c.n})</span></li>`).join('')}
-  </ul>
-</nav>
-
 <footer><div class="wrap">
   <span>قناص الدروب سيرفيس — رادار فرص الخدمات المصغرة. البيانات والأسعار من صفحات المنصات وقت الرصد وتتغير.<br>
   الصور والمعلومات مأخوذة من صفحات مقدمي الخدمة على خمسات وفيفرر بتاريخ الرصد (17 ديسمبر 2026)، والعلامات التجارية والصور ملك أصحابها وتُعرض هنا للتعريف بالخدمة وربطها بصفحتها الأصلية فقط.</span>
@@ -534,6 +521,3 @@ const html = `<!DOCTYPE html>
 
 await fs.writeFile('index.html', html);
 console.log('built index.html', kpi, 'services', services.length);
-// sitemap.xml + robots.txt from the pages that actually exist, every build
-await buildPages();
-await buildSeo();
