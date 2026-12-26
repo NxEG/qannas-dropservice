@@ -118,7 +118,7 @@ const footer = rel => `
 <footer><div class="wrap">
   <span>قناص الدروب سيرفيس — رادار فرص الخدمات المصغرة. البيانات والأسعار من صفحات المنصات وقت الرصد وتتغير.<br>
   الصور والمعلومات مأخوذة من صفحات مقدمي الخدمة على خمسات وفيفرر، والعلامات التجارية والصور ملك أصحابها وتُعرض هنا للتعريف بالخدمة وربطها بصفحتها الأصلية فقط.</span>
-  <span>آخر تحديث: ${STAMP} · <a href="${rel}" style="color:var(--radar)">الرئيسية</a></span>
+  <span>آخر تحديث: ${STAMP} · <a href="${rel}" style="color:var(--radar)">الرئيسية</a> · <a href="${rel}offer/" style="color:var(--radar)">كل الفرص</a> · <a href="${rel}#pages">كل الفئات</a></span>
 </div></footer>
 </body>
 </html>
