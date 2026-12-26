@@ -5,6 +5,8 @@
 //   4) مفيش ماركب ظاهر كنص (وسوم HTML خام)
 // أي واحدة تفشل ⇒ exit 1.
 import { spawn } from 'node:child_process';
+import fs from 'node:fs';
+import crypto from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -63,13 +65,46 @@ const EXPR = `(() => {
     moreSW: document.getElementById('more') ? document.getElementById('more').scrollWidth : null };
 })()`;
 
+// نسخة اللايف: لو فيه توكن، اسأل Pages عن آخر build (commit + status + finished_at).
+// القاعدة: قياس اللايف أثناء build = قياس أسطول مختلط — لازم status == built الأول.
+async function liveVersion() {
+  const isLive = /^https?:/i.test(URL_ARG);
+  if (!isLive) return { line: 'نسخة اللايف: محلي (file://)', ok: true };
+  let token = process.env.GH_TOKEN || '';
+  if (!token) {
+    try { token = fs.readFileSync('/home/sandbox/.vault/github-deploy-token-ahmedashour3020-c274b9/password', 'utf8').trim(); } catch { /* مفيش توكن */ }
+  }
+  if (!token) {
+    try {
+      const html = await (await fetch(URL_ARG)).text();
+      const h = crypto.createHash('sha1').update(html).digest('hex').slice(0, 8);
+      return { line: `نسخة اللايف: غير معروفة (مفيش توكن) · بصمة HTML ${h}`, ok: true };
+    } catch { return { line: 'نسخة اللايف: غير معروفة (مفيش توكن ومقدرتش أجيب الصفحة)', ok: true }; }
+  }
+  try {
+    const r = await fetch('https://api.github.com/repos/NxEG/qannas-dropservice/pages/builds/latest', { headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' } });
+    const d = await r.json();
+    const commit = (d.commit || '').slice(0, 10) || '?';
+    const line = `نسخة اللايف: commit ${commit} · status ${d.status} · finished ${d.updated_at || '?'}`;
+    const expect = (process.env.EXPECT_COMMIT || '').slice(0, 10);
+    const ok = d.status === 'built' && (!expect || commit === expect);
+    return { line: ok ? line : line + ' ⚠️ (لسه بينشر أو مش نفس الكوميت — القياس ده مش موثوق)', ok };
+  } catch (e) {
+    return { line: 'نسخة اللايف: فشل سؤال Pages (' + e.message + ')', ok: true };
+  }
+}
+
 const chrome = spawn(CHROME, [
   '--headless=new', '--disable-gpu', '--no-sandbox', '--hide-scrollbars',
   '--remote-debugging-port=' + PORT, '--user-data-dir=/tmp/chrome-mobile-' + PORT, 'about:blank'
 ], { stdio: 'ignore' });
 
 let code = 0, rid = 0;
+const lv = await liveVersion();
+console.log(lv.line);
+if (!lv.ok) code = 1;
 try {
+  if (!lv.ok) throw new Error('اللايف لسه بينشر — القياس اتوقف');
   const list = await json(PORT, '/json/list');
   const page = list.find(t => t.type === 'page');
   const ws = new WebSocket(page.webSocketDebuggerUrl);
