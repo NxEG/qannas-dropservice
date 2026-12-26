@@ -65,7 +65,8 @@ for (const loc of locs) {
   else descSentencesOk++;
   // فهرس /offer/ صفحة تجميع مش صفحة فرصة — يتفحص كصفحة فهرس
   const isOfferIndex = /\/offer\/?$/.test(loc);
-  const kind = isOfferIndex ? 'index' : loc.includes('/offer/') ? 'offer' : loc.includes('/cat/') ? 'cat' : 'home';
+  const isExcluded = /\/excluded\/?$/.test(loc);
+  const kind = isExcluded ? 'excluded' : isOfferIndex ? 'index' : loc.includes('/offer/') ? 'offer' : loc.includes('/cat/') ? 'cat' : 'home';
   if (titleOk && kind === 'cat') catTitlesOk++;
   if (titleOk && kind === 'offer') offerTitlesOk++;
   pages.push({ loc, html, title, desc, body, kind });

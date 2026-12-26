@@ -118,7 +118,7 @@ const footer = rel => `
 <footer><div class="wrap">
   <span>قناص الدروب سيرفيس — رادار فرص الخدمات المصغرة. البيانات والأسعار من صفحات المنصات وقت الرصد وتتغير.<br>
   الصور والمعلومات مأخوذة من صفحات مقدمي الخدمة على خمسات وفيفرر، والعلامات التجارية والصور ملك أصحابها وتُعرض هنا للتعريف بالخدمة وربطها بصفحتها الأصلية فقط.</span>
-  <span>آخر تحديث: ${STAMP} · <a href="${rel}" style="color:var(--radar)">الرئيسية</a> · <a href="${rel}offer/" style="color:var(--radar)">كل الفرص</a> · <a href="${rel}#pages">كل الفئات</a> · <a href="${rel}#excluded" style="color:var(--radar)">المستبعدات وأسبابها</a></span>
+  <span>آخر تحديث: ${STAMP} · <a href="${rel}" style="color:var(--radar)">الرئيسية</a> · <a href="${rel}offer/" style="color:var(--radar)">كل الفرص</a> · <a href="${rel}#pages">كل الفئات</a> · <a href="${rel}excluded/" style="color:var(--radar)">المستبعدات وأسبابها</a></span>
 </div></footer>
 </body>
 </html>
@@ -344,6 +344,66 @@ function offerIndexPage(services, cats) {
 ` + footer(rel);
 }
 
+
+function excludedPage(rows) {
+  const rel = '../';
+  const url = `${SITE}excluded/`;
+  const exc = rows.filter(r => r.status !== 'deferred');
+  const def = rows.filter(r => r.status === 'deferred');
+  const title = 'إيه اللي استبعدناه وليه — سجل قرارات قناص الدروب سيرفيس';
+  const desc = `سجل كامل للخدمات والفئات اللي رصدناها واستبعدناها (${exc.length}) أو أجّلناها (${def.length})، وسبب كل قرار والأساس اللي بنى عليه: فلتر الحلال، الغش الأكاديمي، شروط المنصات، وإرشادات جوجل.`;
+  const jsonld = {
+    '@context': 'https://schema.org',
+    '@graph': [{
+      '@type': 'WebPage',
+      name: title,
+      description: desc,
+      url,
+      inLanguage: 'ar',
+    }, {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'الرئيسية', item: SITE },
+        { '@type': 'ListItem', position: 2, name: 'المستبعدات وأسبابها', item: url },
+      ],
+    }],
+  };
+  const table = list => `
+    <table class="log">
+      <thead><tr><th>التاريخ</th><th>النطاق</th><th>السبب</th><th>الأساس اللي بنى عليه القرار</th></tr></thead>
+      <tbody>
+        ${list.slice().reverse().map(r => `<tr><td>${esc(r.date)}</td><td>${esc(r.scope)}</td><td>${esc(r.reason)}</td><td>${esc(r.source || '')}</td></tr>`).join('\n        ')}
+      </tbody>
+    </table>`;
+  return head({ title, desc, canonical: url, rel, ogImage: '', jsonld }) + `
+  <p class="muted" style="margin:18px 0 6px"><a href="${rel}">الرئيسية</a> › المستبعدات وأسبابها</p>
+  <h1>إيه اللي استبعدناه وليه</h1>
+  <p class="lede">الفئات اللي فوق في الصفحة مش كل السوق. دي كل الخدمات والفئات اللي رصدناها وقررنا مننشرش منها، ومعاها السبب والأساس اللي بنى عليه القرار — عشان أي حد يقرا يعرف إن القرار واعي مش سهو. الخدمات دي مش متلينكة هنا عن قصد: بنشرح السبب من غير ما نبعت لها زيارة.</p>
+  <div class="hero-notes">
+    <span class="chipnote">مستبعدة نهائيًا: <b>${num(exc.length)}</b></span>
+    <span class="chipnote">مؤجّلة (تحت المراجعة): <b>${num(def.length)}</b></span>
+    <span class="chipnote">آخر تحديث للسجل: <b>${esc(rows.length ? rows[rows.length - 1].date : '')}</b></span>
+  </div>
+
+  <h2>مستبعدة</h2>
+  ${table(exc)}
+
+  <h2>مؤجّلة — مش حكم نهائي</h2>
+  <p class="sub">خدمات الخدمة نفسها مش محل شك، لكن ظروف استخدامها مش واضحة كفاية. بنسيبها برة لحد ما يبان دليل واضح على إن الاستخدام التجاري هو الأغلب.</p>
+  ${def.length ? table(def) : '<p class="muted">مفيش حاليًا.</p>'}
+
+  <h2>الأساس اللي بنحكم بيه</h2>
+  <ul>
+    <li><b>فلتر الحلال</b> — مفيش وسطاء في ربا أو غرر أو غناء، حتى لو الهامش عالي.</li>
+    <li><b>لا غش أكاديمي</b> — مفيش خدمة بتؤدي عن طالب عملًا يُقيَّم باسمه.</li>
+    <li><b>شروط المنصات</b> — مفيش سكرابينج مخالف ولا إعادة بيع جيج من غير علم صاحبه؛ التعامل وايت ليبل بالاتفاق مع المقدم.</li>
+    <li><b>إرشادات جوجل</b> — مفيش بيع روابط أو مخططات باكلينكات تضر موقع العميل.</li>
+    <li><b>مسؤولية الرعاية</b> — مفيش وساطة في خدمة نفسية أو إكلينيكية.</li>
+  </ul>
+  <p><a href="${rel}offer/">كل الفرص</a> · <a href="${rel}#pages">كل الفئات</a> · <a href="${rel}">الرئيسية</a></p>
+` + footer(rel);
+}
+
 export async function buildPages() {
   const html = await fs.readFile(path.join(ROOT, 'index.html'), 'utf8');
   const m = html.match(/<script id="data" type="application\/json">([\s\S]*?)<\/script>/);
@@ -428,6 +488,13 @@ export async function buildPages() {
   }
 
   // فهرس كل العروض: يجعل أي فرصة على عمق نقرتين من الجذر
+  // سجل الاستبعاد كصفحة مستقلة
+  let EXCLUSIONS = [];
+  try { EXCLUSIONS = JSON.parse(await fs.readFile(path.join(ROOT, 'data', 'exclusions.json'), 'utf8')); } catch { /* لا يوجد سجل */ }
+  const exDir = path.join(ROOT, 'excluded');
+  await fs.mkdir(exDir, { recursive: true });
+  await fs.writeFile(path.join(exDir, 'index.html'), excludedPage(EXCLUSIONS));
+
   const idxDir = path.join(ROOT, 'offer');
   await fs.mkdir(idxDir, { recursive: true });
   await fs.writeFile(path.join(idxDir, 'index.html'), offerIndexPage(data.services, cats));

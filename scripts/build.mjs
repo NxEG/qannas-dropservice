@@ -469,14 +469,11 @@ const html = `<!DOCTYPE html>
 
   <section class="block" id="excluded">
     <h2>استبعدناها وليه</h2>
-    <p class="sub">الاستبعاد جزء من الشغل مش فشل فيه. كل فئة أو نوع خدمة رصدناه وقررنا مننشرش منه مسجّل هنا بسببه وبالأساس اللي بنى عليه القرار. السجل ده مش توثيق للزائر — ده اللي بيخلّي اللي بيقرا يعرف إن الـ${num(EXCLUSIONS.length)} فئة اللي فوق مش كل السوق. الخدمات المستبعدة مش متلينكة هنا عن قصد: بنشرح السبب من غير ما نبعت لها زيارة.</p>
-    <p class="sub" style="font-size:13px">السجل: <b>${num(EXCLUSIONS.filter(e => e.status !== 'deferred').length)}</b> مستبعدة · <b>${num(EXCLUSIONS.filter(e => e.status === 'deferred').length)}</b> مؤجّلة (لسه تحت المراجعة، مش حكم نهائي).</p>
-    <table class="log">
-      <thead><tr><th>التاريخ</th><th>النطاق</th><th>سبب الاستبعاد</th><th>الأساس اللي بنى عليه القرار</th><th>الحالة</th></tr></thead>
-      <tbody>
-        ${EXCLUSIONS.slice().reverse().map(e => `<tr><td>${e.date}</td><td>${e.scope}</td><td>${e.reason}</td><td>${e.source || ''}</td><td>${e.status === 'deferred' ? 'مؤجّلة' : 'مستبعدة'}</td></tr>`).join('\n        ')}
-      </tbody>
-    </table>
+    <p class="sub">الفئات اللي فوق مش كل السوق. رصدنا خدمات وقررنا مننشرش منها، وكل قرار مسجّل بسببه وبالأساس اللي بنى عليه: فلتر الحلال، الغش الأكاديمي، شروط المنصات، وإرشادات جوجل.</p>
+    <p class="sub" style="font-size:14px"><b>${num(EXCLUSIONS.filter(e => e.status !== 'deferred').length)}</b> مستبعدة · <b>${num(EXCLUSIONS.filter(e => e.status === 'deferred').length)}</b> مؤجّلة (تحت المراجعة، مش حكم نهائي) · <a href="excluded/"><b>السجل الكامل بأسبابه وأساس كل قرار</b></a></p>
+    <ul style="margin:6px 0 0;padding-inline-start:18px">
+      ${EXCLUSIONS.slice(-3).reverse().map(e => `<li>${esc(e.scope)} — <span class="muted">${esc((e.reason || '').split('.').slice(0, 1).join('.'))}</span></li>`).join('\n      ')}
+    </ul>
   </section>
 
   <section class="block" id="prices">
