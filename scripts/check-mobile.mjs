@@ -67,6 +67,19 @@ const EXPR = `(() => {
 
 // نسخة اللايف: لو فيه توكن، اسأل Pages عن آخر build (commit + status + finished_at).
 // القاعدة: قياس اللايف أثناء build = قياس أسطول مختلط — لازم status == built الأول.
+// بصمة الأصول: app.js?v=… و style.css?v=… — الدليل العلني الوحيد على نسخة اللايف
+// (api.github.com بيرجع Not Found لأي حد بره الريبو، فالبصمة دي هى اللي أي حد يقدر يشوفها)
+async function assetFingerprint() {
+  try {
+    let html;
+    if (/^https?:/i.test(URL_ARG)) html = await (await fetch(URL_ARG)).text();
+    else html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+    const app = (html.match(/app\.js\?v=([0-9a-f]+)/) || [])[1];
+    const css = (html.match(/style\.css\?v=([0-9a-f]+)/) || [])[1];
+    return `بصمة الأصول: app.js?v=${app || '?'} · style.css?v=${css || '?'}`;
+  } catch { return 'بصمة الأصول: غير متاحة'; }
+}
+
 async function liveVersion() {
   const isLive = /^https?:/i.test(URL_ARG);
   if (!isLive) return { line: 'نسخة اللايف: محلي (file://)', ok: true };
@@ -102,6 +115,7 @@ const chrome = spawn(CHROME, [
 let code = 0, rid = 0;
 const lv = await liveVersion();
 console.log(lv.line);
+console.log(await assetFingerprint());
 if (!lv.ok) code = 1;
 try {
   if (!lv.ok) throw new Error('اللايف لسه بينشر — القياس اتوقف');
