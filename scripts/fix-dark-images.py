@@ -11,6 +11,7 @@ UA = {'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.3
 cat = json.load(open('data/catalog.json'))
 fixed = []
 for s in cat['services']:
+    if s.get('imgNote'): continue  # صورة بديلة: متولّدة محليًا، متعاد توليدهاش من المصدر
     p = s.get('imgLocal')
     if not p or not os.path.exists(p): continue
     forced = os.environ.get('IDS', '').split(',') if os.environ.get('IDS') else None

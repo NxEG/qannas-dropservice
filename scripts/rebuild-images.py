@@ -9,6 +9,8 @@ Q = int(os.environ.get('QUALITY', 68))
 cat = json.load(open('data/catalog.json'))
 
 def work(s):
+    if s.get('imgNote'):
+        return s['id'], None, 0, True
     try:
         buf = urllib.request.urlopen(urllib.request.Request(s['img'], headers=UA), timeout=30).read()
         im = Image.open(io.BytesIO(buf)).convert('RGB')

@@ -943,11 +943,12 @@
    "inProgress": null,
    "response": "",
    "capturedAt": "2026-12-16T22:35:00Z",
-   "imgLocal": "assets/img/f-shop1.webp",
+   "imgLocal": "assets/img/f-shop1-alt.webp",
    "imgType": "image/jpeg",
    "imgBytes": 66996,
-   "imgW": 612,
-   "imgH": 383
+   "imgW": 760,
+   "imgH": 475,
+   "imgNote": "بديلة"
   },
   {
    "id": "f-logo1",
@@ -1877,7 +1878,7 @@
    "extras": [],
    "url": "https://khamsat.com/marketing/social-media-management/2359820-%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9-%D8%B5%D9%81%D8%AD%D8%AA%D9%83-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%A5%D9%86%D8%B3%D8%AA%D8%AC%D8%B1%D8%A7%D9%85",
    "img": "https://khamsat.hsoubcdn.com/images/services/2821878/b39e83a4f044cdcdbe729f4af951adc0.jpg",
-   "imgLocal": "assets/img/d4-smm1.webp",
+   "imgLocal": "assets/img/d4-smm1-alt.webp",
    "desc": "هل تحتاج إلى من يدير حسابك على إنستجرام باحترافية ويهتم بالتفاصيل؟ أقدّم لك خدمة مُتكاملة لإدارة صفحتك ومساعدتك على التفاعل الفعّال مع جمهورك. تفاصيل الخدمة: • إدارة الحساب بشكل يومي لمدة يومين • الرد على 10 رسائل بأسلوب احترافي • عدد ساعات العمل بالحساب ساعتين كل يوم • نشر منشور واحد يوميًا بتصميم جذاب ومحتوى مناسب • كتابة محتوى مخصص لكل منشور بما يتوافق مع هوية الحساب وأهدافه أضمن لك متابعة دقيقة واهتمام بالتفاصيل لخلق تجربة تواصل فعالة تعكس احترافية حسابك.",
    "capturedAt": "2026-12-19T11:03:31.321Z",
    "lastCheck": "2026-12-26T11:25:53.877Z",
@@ -1885,8 +1886,9 @@
    "recentSeen": 9,
    "recent30": 2,
    "recentAt": "2026-12-26T11:25:53.877Z",
-   "imgW": 660,
-   "imgH": 412
+   "imgW": 760,
+   "imgH": 475,
+   "imgNote": "بديلة"
   },
   {
    "id": "d4-gads1",
@@ -3828,17 +3830,18 @@
    "delivery": "يوم واحد",
    "extras": [],
    "url": "https://khamsat.com/designing/ai-design/2806240-%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D8%B5%D9%88%D8%B1-%D8%A8%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%84%D8%AC%D9%85%D9%8A%D8%B9-%D8%A7%D9%84%D8%A5%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85%D8%A7%D8%AA",
-   "img": "https://khamsat.hsoubcdn.com/images/services/1528682/ebda482a304dcd72154a4f90138a0c2b_thumb.jpg",
-   "imgLocal": "assets/img/d10-aiimage.webp",
+   "img": "https://khamsat.hsoubcdn.com/images/services/1528682/ebda482a304dcd72154a4f90138a0c2b.jpg",
+   "imgLocal": "assets/img/d10-aiimage-alt.webp",
    "desc": "استطيع تقديم خدمة تصميم صور بالذكاء الاصطناعي لجميع للاغراض الدعائية وغير الدعائية, مهما كان احتياجك للصورة سوف استطيع بامر الله انجازه. اذا كان لديك منتج و تريد تسويقه بطريقة جديدة و مميزة على منصات التواصل الاجتماعي، استخدمك للصور المنتجة للذكاء الاصطناعي سوف يجلب لك عملاء كثر. اذا كان لديك صفحة على الانستجرام و تريد رفع صور احترافيه من وحي خيالك منتجة بالذكاء الاصطناعي. اذا كان لديك قناه على اليوتيوب و تريد صور بالذكاء الاصطناعي لادخالها في الفيديوهات. استطيع انشاء 5 صور مقابل سعر الخدمة. تستطيع ان تشاهد جذء من تصميماتي في معرض الصور لتاخذ فكرة عن عملي.",
    "capturedAt": "2026-12-25T11:04:21.878Z",
-   "imgW": 585,
-   "imgH": 366,
+   "imgW": 760,
+   "imgH": 475,
    "recentSeen": 10,
    "recent30": 0,
    "recentAt": "2026-12-26T11:25:53.877Z",
    "lastCheck": "2026-12-26T11:25:53.877Z",
-   "lastCheckStatus": 200
+   "lastCheckStatus": 200,
+   "imgNote": "بديلة"
   },
   {
    "id": "d10-discord",

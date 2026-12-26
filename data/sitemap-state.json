@@ -49,7 +49,7 @@
    "hash": "daee79efe2b3cb6615f53204b2fc1fdf9113aa5a"
   },
   "https://nxeg.github.io/qannas-dropservice/cat/image/": {
-   "hash": "7fe6e6121f6ac91cd38c944bc77df8d0c388a59d"
+   "hash": "6b02348fa3497fece9d504431c52baa37268b1aa"
   },
   "https://nxeg.github.io/qannas-dropservice/cat/interior/": {
    "hash": "f5a5a11c250d930dc3fd11ff5bcefb82483e2f0d"
@@ -94,10 +94,10 @@
    "hash": "d018921550717f8ad826dbdf2e7c1c90fb0a733f"
   },
   "https://nxeg.github.io/qannas-dropservice/cat/smm/": {
-   "hash": "72e0e3511125bf675045ce427901dfe499e9b64d"
+   "hash": "de81a67c570ac27d1d9152ac7a5de27de87640bd"
   },
   "https://nxeg.github.io/qannas-dropservice/cat/store/": {
-   "hash": "c0d2f65c0290839ed4aa4a382da1423387c8e324"
+   "hash": "823cf70f20cc26a7f92b50421ec23f9d5522024a"
   },
   "https://nxeg.github.io/qannas-dropservice/cat/struct/": {
    "hash": "eddc7877face90dba211f9943480b27c512ff24e"
@@ -133,7 +133,7 @@
    "hash": "ab3f0690ee2947a7a0f64e15ff52e75cb296d5a8"
   },
   "https://nxeg.github.io/qannas-dropservice/offer/d10-aiimage/": {
-   "hash": "bec1fd0add489a6edb28bf21d99d67035efe2237"
+   "hash": "81b9f39b103dec72a53de871e60f0319a38d3104"
   },
   "https://nxeg.github.io/qannas-dropservice/offer/d10-brandkit/": {
    "hash": "3265a801ef4de8340ccb5da36763c79cdb5cc558"
@@ -238,7 +238,7 @@
    "hash": "f9c1a7206f3babc3b988ff03302dd965ad08ae73"
   },
   "https://nxeg.github.io/qannas-dropservice/offer/d4-smm1/": {
-   "hash": "a83edb8813e709cc7ffd07f04a03c3d3b838f73b"
+   "hash": "b2888ece5710cee75649ecbd45aa15e180c28868"
   },
   "https://nxeg.github.io/qannas-dropservice/offer/d4-tender1/": {
    "hash": "9d112db912109556f3b49d24657cab3063a61700"
@@ -421,7 +421,7 @@
    "hash": "19c38ad07e695ca394fe65cb0fe4f152eadf892c"
   },
   "https://nxeg.github.io/qannas-dropservice/offer/f-shop1/": {
-   "hash": "baa59bca2e1b4d1fcdb529e517dcfd9656e32ba2"
+   "hash": "7e876791efc9396085885fd41de47d4c931713b3"
   },
   "https://nxeg.github.io/qannas-dropservice/offer/f-short1/": {
    "hash": "047e8e94018cf6c427f3024c8f487adcffe46226"
@@ -535,5 +535,5 @@
    "hash": "3d651527a863d0d849ac35a62bd9b622980ec147"
   }
  },
- "updatedAt": "2026-12-26T13:38:28.250Z"
+ "updatedAt": "2026-12-26T13:42:48.090Z"
 }

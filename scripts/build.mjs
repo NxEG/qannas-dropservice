@@ -138,6 +138,7 @@ for (const s of src.services) {
     extras: s.extras || [],
     url: s.url,
     img: s.imgLocal,
+    imgNote: s.imgNote || '',
     imgW: s.imgW || 800,
     imgH: s.imgH || 500,
     desc: (s.desc || '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).slice(0, 700),
@@ -198,6 +199,7 @@ function cardHTML(s, i) {
           <span class="badge t-${s.type}">${TYPE_LABEL[s.type]}</span>
           <span class="badge">${esc(s.catLabel)}</span>
           ${s.priceIsNew ? '<span class="badge price">سعر محدّث</span>' : ''}
+          ${s.imgNote ? '<span class="badge">صورة بديلة</span>' : ''}
         </div>
         ${demandRing(s.demand)}
       </div>
@@ -430,6 +432,7 @@ const html = `<!DOCTYPE html>
         <h5>الصور: من أين جاءت</h5>
         <p>كل صورة في الصفحة هي <b>صورة الخدمة نفسها</b> من صفحة مقدمها على خمسات أو فيفرر، منزّلة عند الرصد ومحفوظة محليًا حتى لا تختفي لو غيّرها صاحبها. الصورة مرتبطة دائمًا برابط الخدمة الأصلي، والعلامات التجارية والتصاميم ملك أصحابها.</p>
         <p style="margin-top:8px">لا نستخدم صور البائعين الشخصية، ولا نعيد نشر التصميم كأنه عملنا. الصورة وظيفتها التعريف بالخدمة وربطها بصفحتها.</p>
+        <p style="margin-top:8px"><b>صور بديلة:</b> لو صورة الخدمة الأصلية مش مناسبة للعرض (لبس غير محتشم أو صورة فيها عُرى)، بنستبدلها بصورة من تصميمنا عليها شارة «صورة بديلة» — الخدمة تفضل موجودة بمعلوماتها ورابطها، والصورة الأصلية مش بتتنشر.</p>
       </div>
     </div>
   </section>

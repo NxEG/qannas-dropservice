@@ -129,6 +129,7 @@
           <span class="badge t-${s.type}">${typeLabel}</span>
           <span class="badge">${esc(s.catLabel)}</span>
           ${s.priceIsNew ? '<span class="badge price">سعر محدّث</span>' : ''}
+          ${s.imgNote ? '<span class="badge">صورة بديلة</span>' : ''}
         </div>
         ${demandRing(s.demand)}
       </div>

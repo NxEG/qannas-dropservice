@@ -30,6 +30,7 @@ for f in files:
 cat = json.load(open('data/catalog.json'))
 n = 0
 for s in cat['services']:
+    if s.get('imgNote'): continue
     if s['id'] in dims:
         w, h, path = dims[s['id']]
         s['imgLocal'] = path; s['imgW'] = w; s['imgH'] = h
