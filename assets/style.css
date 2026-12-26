@@ -258,3 +258,11 @@ footer .wrap{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-con
 .drawer{transition:transform .26s cubic-bezier(.4,0,.2,1),visibility 0s linear 0s}
 .drawer[aria-hidden="true"]{visibility:hidden;transition:transform .26s cubic-bezier(.4,0,.2,1),visibility 0s linear .26s}
 .drawer.open{visibility:visible}
+
+/* على الشاشات الضيقة: جدول المقارنة جوه الدرج يتلف بدل ما يتقص */
+@media(max-width:420px){
+  #dbody{padding-inline:12px}
+  #dbody table.tb{table-layout:fixed;width:100%}
+  #dbody table.tb th,#dbody table.tb td{padding:6px 5px;font-size:12px;overflow-wrap:anywhere}
+  #dbody table.tb .btn{padding:6px 7px;font-size:11px;white-space:normal}
+}

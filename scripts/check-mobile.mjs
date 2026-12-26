@@ -159,7 +159,38 @@ try {
       else if (t.right > W + 1 || t.left < -1) errs.push(`Shift+Tab من أول الصفحة وقع على ${t.id} بره الشاشة [${t.left}..${t.right}]`);
     }
 
-    console.log(`موبايل ${W}px · innerWidth ${m.iw} · scrollWidth ${m.sw} · عناصر بره الشاشة ${m.outCount} · عناصر مسموحة جوه درج محمي ${m.allowedCount} · درج مقفول ${m.drawerClosed ? (m.drawerProtected ? 'ومحمي' : 'وغير محمي') : 'مفتوح'} · فوكس مسرّب ${m.focusLeak ? 'نعم' : 'لا'} · ماركب ${m.leaked.length} · Shift+Tab → ${t ? (t.none ? 'مفيش فوكس' : t.id) : '؟'}` + (m.moreW != null ? ` · #more ${m.moreW}/${m.moreSW}` : ''));
+    // (ج) الدرج مفتوح: المحتوى ما يتقصّش + التاب ما يخرجش منه + Esc بيرجّع الفوكس للزرار اللي فتحه
+    await call('Runtime.evaluate', { expression: "window.__trig = document.querySelector('.card .foot .btn'); if (window.__trig) { window.__trig.focus(); window.__trig.click(); }", returnByValue: true });
+    await sleep(600);
+    const dOpen = await call('Runtime.evaluate', {
+      expression: `(() => { const d = document.getElementById('drawer'), b = document.getElementById('dbody');
+        const bad = [...b.querySelectorAll('*')].filter(el => { const r = el.getBoundingClientRect(); return r.width > 0 && (r.left < -1 || r.right > innerWidth + 1); }).length;
+        return { open: d.classList.contains('open'), cw: b.clientWidth, sw: b.scrollWidth, bad }; })()`,
+      returnByValue: true
+    });
+    const d1 = dOpen.result && dOpen.result.value;
+    let tabOut = 0, tabPath = [];
+    for (let k = 0; k < 20; k++) {
+      for (const type of ['rawKeyDown', 'keyUp']) await call('Input.dispatchKeyEvent', { type, key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9, nativeVirtualKeyCode: 9 });
+      await sleep(60);
+      const st = await call('Runtime.evaluate', { expression: "(() => { const d = document.getElementById('drawer'), a = document.activeElement; return { inside: !!a && d.contains(a), id: a ? (a.id || a.tagName.toLowerCase()) : null }; })()", returnByValue: true });
+      const v = st.result && st.result.value;
+      if (v) { tabPath.push(v.id); if (!v.inside) tabOut++; }
+    }
+    for (const type of ['rawKeyDown', 'keyUp']) await call('Input.dispatchKeyEvent', { type, key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27, nativeVirtualKeyCode: 27 });
+    await sleep(350);
+    const dClosed = await call('Runtime.evaluate', { expression: "(() => { const d = document.getElementById('drawer'); return { open: d.classList.contains('open'), back: document.activeElement === window.__trig }; })()", returnByValue: true });
+    const d2 = dClosed.result && dClosed.result.value;
+
+    if (d1) {
+      if (!d1.open) errs.push('الدرج ما اتفتحش من الكارت');
+      if (d1.sw !== d1.cw) errs.push(`محتوى الدرج بيتقصّ: #dbody scrollWidth ${d1.sw} ≠ clientWidth ${d1.cw}`);
+      if (d1.bad > 0) errs.push(`${d1.bad} عنصر جوه الدرج بره الشاشة`);
+    }
+    if (tabOut > 0) errs.push(`Tab خرج بره الدرج ${tabOut} مرة من 20 (مفيش focus trap)`);
+    if (d2 && (d2.open || !d2.back)) errs.push(`Esc ما قفلش الدرج أو ما رجّعش الفوكس للزرار اللي فتحه (open=${d2.open}, back=${d2.back})`);
+    console.log(`موبايل ${W}px · innerWidth ${m.iw} · scrollWidth ${m.sw} · عناصر بره الشاشة ${m.outCount} · عناصر مسموحة جوه درج محمي ${m.allowedCount} · درج مقفول ${m.drawerClosed ? (m.drawerProtected ? 'ومحمي' : 'وغير محمي') : 'مفتوح'} · فوكس مسرّب ${m.focusLeak ? 'نعم' : 'لا'} · ماركب ${m.leaked.length} · Shift+Tab → ${t ? (t.none ? 'مفيش فوكس' : t.id) : '؟'}` +
+      ` · درج مفتوح: #dbody ${d1 ? d1.cw + '/' + d1.sw : '?'} · Tab بره ${tabOut}/20 · Esc رجّع الفوكس ${d2 && d2.back ? 'أيوه' : 'لأ'}` + (m.moreW != null ? ` · #more ${m.moreW}/${m.moreSW}` : ''));
     for (const o of m.out) console.log(`  ✗ بره الشاشة: ${o.tag}${o.id ? '#' + o.id : ''} [${o.left}..${o.right}] «${o.text}»`);
     if (m.leaked && m.leaked.length) m.leaked.forEach(l => console.log('  ✗ ماركب ظاهر: ' + l));
     if (errs.length) { errs.forEach(e => console.log('  ✗ ' + e)); code = 1; }

@@ -214,7 +214,7 @@
   }
 
   /* ---------- الدرج ---------- */
-  function openDrawer(id, push = true) {
+  function openDrawer(id, push = true, trigger = null) {
     const s = S.find(x => x.id === id);
     if (!s) return;
     const alts = S.filter(x => x.cat === s.cat && x.id !== s.id).sort((a, b) => b.marginSAR - a.marginSAR).slice(0, 4);
@@ -317,11 +317,12 @@
     };
     calcPrice.oninput = recalc; calcFee.oninput = recalc;
 
-    $$('#dbody [data-open]').forEach(b => b.onclick = () => openDrawer(b.dataset.open));
+    $$('#dbody [data-open]').forEach(b => b.onclick = () => openDrawer(b.dataset.open, true, b));
     $$('#dbody [data-fav]').forEach(b => b.onclick = () => { toggleFav(b.dataset.fav); b.textContent = favs.has(b.dataset.fav) ? 'في المفضلة' : 'أضف للمفضلة'; b.setAttribute('aria-pressed', favs.has(b.dataset.fav)); });
     $('#drawer').classList.add('open'); $('#scrim').classList.add('open');
     $('#drawer').inert = false; $('#drawer').removeAttribute('aria-hidden');
-    lastTrigger = document.activeElement; // نرجّع الفوكس لمكانه عند القفل
+    // نرجّع الفوكس للزرار اللي فتح الدرج (مش للعنصر اللي كان متفوکس قبله)
+    lastTrigger = trigger || (document.activeElement && document.activeElement !== document.body ? document.activeElement : null);
     const dc = $('#dclose'); if (dc) dc.focus({ preventScroll: true });
     document.body.style.overflow = 'hidden';
     if (push && location.hash !== '#/s/' + id) history.pushState({ id }, '', '#/s/' + id);
@@ -375,13 +376,28 @@
     $('#advToggle').onclick = () => { $('#adv').classList.toggle('open'); $('#advToggle').setAttribute('aria-pressed', $('#adv').classList.contains('open')); };
     $('#reset').onclick = () => { Object.assign(state, { q: '', market: 'all', cat: 'all', type: 'all', priceMax: 400, minDemand: 0, minMargin: 0, maxDelivery: 99, favOnly: false }); $('#q').value = ''; $('#priceMax').value = 400; $('#priceVal').textContent = '$400'; $('#minDemand').value = 0; $('#minMargin').value = 0; $('#maxDelivery').value = 99; $$('[data-market]').forEach(b => b.setAttribute('aria-pressed', b.dataset.market === 'all')); $$('[data-type]').forEach(b => b.setAttribute('aria-pressed', b.dataset.type === 'all')); $('#favOnly').setAttribute('aria-pressed', false); render(); };
     $('#grid').addEventListener('click', e => {
-      const open = e.target.closest('[data-open]'); if (open) { openDrawer(open.dataset.open); return; }
+      const open = e.target.closest('[data-open]'); if (open) { openDrawer(open.dataset.open, true, open); return; }
       const fav = e.target.closest('[data-fav]'); if (fav) { toggleFav(fav.dataset.fav); return; }
-      const card = e.target.closest('.card'); if (card && !e.target.closest('a')) openDrawer(card.dataset.id);
+      const card = e.target.closest('.card'); if (card && !e.target.closest('a')) openDrawer(card.dataset.id, true, e.target.closest('button, [tabindex]') || card.querySelector('a, button'));
     });
     $('#scrim').onclick = closeDrawer;
     $('#dclose').onclick = closeDrawer;
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); if (e.key === '/' && document.activeElement.tagName !== 'INPUT') { e.preventDefault(); $('#q').focus(); } });
+    // focus trap: Tab/Shift+Tab بيلفّوا جوه الدرج وهو مفتوح، ومش بيطلعوا برّه
+    const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
+    document.addEventListener('keydown', e => {
+      const d = $('#drawer');
+      if (d.classList.contains('open') && e.key === 'Tab') {
+        const items = [...d.querySelectorAll(FOCUSABLE)].filter(el => el.offsetParent !== null);
+        if (items.length) {
+          const first = items[0], last = items[items.length - 1];
+          const inside = d.contains(document.activeElement);
+          if (e.shiftKey && (!inside || document.activeElement === first)) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && (!inside || document.activeElement === last)) { e.preventDefault(); first.focus(); }
+        }
+      }
+      if (e.key === 'Escape') closeDrawer();
+      if (e.key === '/' && document.activeElement.tagName !== 'INPUT') { e.preventDefault(); $('#q').focus(); }
+    });
     window.addEventListener('popstate', () => {
       if (location.hash.startsWith('#/s/')) openDrawer(location.hash.slice(4), false); else closeDrawer();
     });
