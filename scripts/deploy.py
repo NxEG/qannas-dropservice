@@ -1,6 +1,6 @@
 # نشر آمن: يبني الشجرة فوق شجرة الريموت (base_tree) ويرفض النشر لو هيمسح ملفات مش موجودة محليًا
 # استخدام: python3 scripts/deploy.py "رسالة الكوميت"     |     DRY=1 للفحص بدون نشر
-import base64, json, os, sys, time, urllib.request, urllib.error
+import base64, hashlib, json, os, sys, time, urllib.request, urllib.error
 
 TOKEN_PATH = os.environ.get('GH_TOKEN_FILE', '/home/sandbox/.vault/github-deploy-token-ahmedashour3020-c274b9/password')
 TOKEN = open(TOKEN_PATH).read().strip()
@@ -10,6 +10,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKIP_DIRS = {'.git', 'node_modules', '__pycache__', os.path.join('data', 'raw')}
 ALLOW_FILE = os.path.join(ROOT, '.deploy-allow-delete')
 
+
+
+def git_blob_sha(raw):
+    """SHA-1 اللي GitHub بيستخدمه للملف — بيخلينا نرفع الملفات المتغيرة بس."""
+    h = hashlib.sha1()
+    h.update(b'blob %d\x00' % len(raw))
+    h.update(raw)
+    return h.hexdigest()
 
 def api(method, path, body=None):
     data = json.dumps(body).encode() if body is not None else None
@@ -77,12 +85,17 @@ if os.environ.get('DRY') == '1':
     sys.exit(0)
 
 entries = []
+same = 0
 for rel, p in sorted(local.items()):
     raw = open(p, 'rb').read()
     if len(raw) > 8 * 1024 * 1024:
         print('skip large', rel); continue
+    if remote.get(rel) == git_blob_sha(raw):
+        same += 1
+        continue  # الملف نفسه على الريموت، base_tree بيحتفظ بيه
     blob = api('POST', f'/repos/{OWNER}/{REPO}/git/blobs', {'content': base64.b64encode(raw).decode(), 'encoding': 'base64'})
     entries.append({'path': rel, 'mode': '100644', 'type': 'blob', 'sha': blob['sha']})
+print('ملفات مرفوعة', len(entries), '· بدون تغيير', same)
 for p in remote_only:  # المسح المسموح فقط
     entries.append({'path': p, 'mode': '100644', 'type': 'blob', 'sha': None})
 tree = api('POST', f'/repos/{OWNER}/{REPO}/git/trees', {'tree': entries, 'base_tree': remote_tree['sha']})

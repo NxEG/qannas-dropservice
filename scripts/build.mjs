@@ -49,6 +49,7 @@ const CATS = [
   { key: 'lang', label: 'دروس لغات' },
   { key: 'struct', label: 'تحليل إنشائي' },
   { key: 'platform', label: 'إعداد منصات' },
+  { key: 'slides', label: 'عروض تقديمية' },
 ];
 const CATMAP = {
   'social-design': 'design', 'logo': 'brand', 'brand': 'brand', 'profile': 'print',

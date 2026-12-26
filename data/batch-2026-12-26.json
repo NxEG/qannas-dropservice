@@ -1,0 +1,10 @@
+[
+ {"id":"d11-fbads","file":"2026-12-26-extra11.json","index":13,"cat":"ads"},
+ {"id":"d11-dropship","file":"2026-12-26-extra11.json","index":23,"cat":"store"},
+ {"id":"d11-pdfword","file":"2026-12-26-latest.json","index":4,"cat":"ops"},
+ {"id":"d11-slides","file":"2026-12-26-latest.json","index":8,"cat":"slides"},
+ {"id":"d11-pdfform","file":"2026-12-26-latest.json","index":10,"cat":"print"},
+ {"id":"d11-game","file":"2026-12-26-latest.json","index":11,"cat":"app"},
+ {"id":"d11-legalcontent","file":"2026-12-26-latest.json","index":12,"cat":"content"},
+ {"id":"d11-goldbrand","file":"2026-12-26-latest.json","index":13,"cat":"brand"}
+]
