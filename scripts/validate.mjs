@@ -36,6 +36,14 @@ if (markets.size < 2) errors.push('منصة واحدة فقط');
 if (data.services.length < 20) errors.push('أقل من 20 فرصة');
 if (!html.includes('assets/style.css') || !html.includes('assets/app.js')) errors.push('ملفات الواجهة غير مربوطة');
 
+// بوابة الصور البديلة: أي خدمة عليها شارة «صورة بديلة» لازم صورتها الفعلية تكون ملف alt موجود،
+// مش الصورة الأصلية — عشان ما ينفعش تتنشر شارة على صورة أصلية.
+for (const s of data.services) {
+  if (!s.imgNote) continue;
+  const local = String(s.img || '');
+  if (!/-alt\.webp$/.test(local)) errors.push(`${s.id}: عليها شارة «صورة بديلة» بس الصورة المستخدمة ${local || '(فاضية)'} — لازم تنتهي بـ-alt.webp`);
+  else { try { await fs.stat(local); } catch { errors.push(`${s.id}: ملف الصورة البديلة مش موجود: ${local}`); } }
+}
 console.log(`فرص: ${data.services.length} · فئات: ${new Set(data.services.map(s => s.cat)).size} · منصات: ${[...markets].join(',')}`);
 console.log(`تحذيرات: ${warn.length}`); warn.forEach(w => console.log('  ! ' + w));
 console.log(`أخطاء: ${errors.length}`); errors.forEach(e => console.log('  ✗ ' + e));
