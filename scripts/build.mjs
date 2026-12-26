@@ -511,7 +511,7 @@ const html = `<!DOCTYPE html>
 
 <nav class="wrap" id="pages" aria-label="صفحات الفئات">
   <h2 style="margin-top:38px">صفحات الفئات</h2>
-  <p class="muted" style="margin:0 0 14px">كل فئة لها صفحة ثابتة بفرصها الشغالة وأسعارها وهامشها — تقدر تفتحها وتشاركها، وكل فرصة لها صفحة بتفاصيلها ومصدرها.</p>
+  <p class="muted" style="margin:0 0 14px">كل فئة لها صفحة ثابتة بفرصها الشغالة وأسعارها وهامشها — تقدر تفتحها وتشاركها، وكل فرصة لها صفحة بتفاصيلها ومصدرها. <a href="offer/"><b>الفهرس الكامل لكل الفرص (${services.length})</b></a></p>
   <ul style="columns:2;column-gap:26px;margin:0 0 34px;padding-inline-start:18px">
     ${catLinks.map(c => `<li style="margin:0 0 7px"><a href="cat/${c.key}/">${c.label}</a> <span class="muted">(${c.n})</span></li>`).join('')}
   </ul>

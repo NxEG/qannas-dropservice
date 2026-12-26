@@ -63,7 +63,9 @@ for (const loc of locs) {
   const titleOk = errors.length === before;
   if (!/[.!؟]$/.test(desc)) errors.push(`${loc}: description does not end as a sentence: …${desc.slice(-30)}`);
   else descSentencesOk++;
-  const kind = loc.includes('/offer/') ? 'offer' : loc.includes('/cat/') ? 'cat' : 'home';
+  // فهرس /offer/ صفحة تجميع مش صفحة فرصة — يتفحص كصفحة فهرس
+  const isOfferIndex = /\/offer\/?$/.test(loc);
+  const kind = isOfferIndex ? 'index' : loc.includes('/offer/') ? 'offer' : loc.includes('/cat/') ? 'cat' : 'home';
   if (titleOk && kind === 'cat') catTitlesOk++;
   if (titleOk && kind === 'offer') offerTitlesOk++;
   pages.push({ loc, html, title, desc, body, kind });
@@ -172,6 +174,17 @@ function similarityReport(list, label, floor) {
 }
 
 const offers = pages.filter(p => p.kind === 'offer');
+// فهرس /offer/ لازم يوصل لكل فرصة برابط <a href> حقيقي
+const idx = pages.find(p => p.kind === 'index');
+if (idx) {
+  const linked = new Set([...idx.html.matchAll(/<a\s[^>]*href="([a-z0-9-]+)\//g)].map(m => m[1]));
+  const missing = offers.map(o => o.loc.split('/offer/')[1].replace(/\/$/, '')).filter(id => !linked.has(id));
+  if (missing.length) errors.push(`فهرس /offer/ لا يوصل لـ${missing.length} فرصة: ${missing.slice(0, 5).join(', ')}`);
+  else console.log(`فهرس /offer/: يوصل لكل ${offers.length} فرصة`);
+} else {
+  errors.push('لا توجد صفحة فهرس /offer/');
+}
+
 const cats = pages.filter(p => p.kind === 'cat');
 similarityReport(offers.map(p => p.title), 'عناوين الفرص', 0.30);
 similarityReport(offers.map(p => p.desc), 'أوصاف الفرص', 0.30);

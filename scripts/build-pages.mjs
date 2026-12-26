@@ -291,6 +291,55 @@ function catPage(cat, copyObj, liveList, closedList) {
   ${closedList.length ? `<h2>فرص كانت في الفئة واتقفلت</h2>
   <p class="muted">الصفحات دي باقية كسجل، ومش بنشيلها لما الفرصة تختفي من البايبلاين.</p>
   <ul>${closedList.map(r => `<li><a href="${rel}offer/${esc(r.id)}/">${esc(r.titleAr)}</a> <span class="muted">(آخر رصد ${esc(arDate(r.lastSeen))})</span></li>`).join('')}</ul>` : ''}
+  <p><a href="${rel}offer/">كل الفرص (${liveList.length ? '' : ''}بالفهرس الكامل)</a> · <a href="${rel}#pages">كل الفئات</a> · <a href="${rel}">الرئيسية</a></p>
+` + footer(rel);
+}
+
+
+function offerIndexPage(services, cats) {
+  const rel = '../';
+  const url = `${SITE}offer/`;
+  const title = 'كل فرص الدروب سيرفيس في صفحة واحدة — أسعار البيع والهامش';
+  const desc = `فهرس كامل لكل الفرص المرصودة (${services.length} فرصة) مرتبة بالفئات: التكلفة، سعر البيع المقترح، والهامش المتوقع لكل فرصة، مع رابط صفحتها.`;
+  const byCat = new Map();
+  for (const s of services) {
+    if (!byCat.has(s.cat)) byCat.set(s.cat, []);
+    byCat.get(s.cat).push(s);
+  }
+  const groups = [...byCat.entries()]
+    .map(([key, list]) => ({ key, label: list[0].catLabel || key, list }))
+    .sort((a, b) => b.list.length - a.list.length || a.label.localeCompare(b.label, 'ar'));
+  const jsonld = {
+    '@context': 'https://schema.org',
+    '@graph': [{
+      '@type': 'CollectionPage',
+      name: title,
+      description: desc,
+      url,
+      inLanguage: 'ar',
+      mainEntity: {
+        '@type': 'ItemList',
+        numberOfItems: services.length,
+        itemListElement: services.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.titleAr, url: `${SITE}offer/${s.id}/` })),
+      },
+    }, {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'الرئيسية', item: SITE },
+        { '@type': 'ListItem', position: 2, name: 'كل الفرص', item: url },
+      ],
+    }],
+  };
+  return head({ title, desc, canonical: url, rel, ogImage: services[0] ? `${SITE}${services[0].img}` : '', jsonld }) + `
+  <p class="muted" style="margin:18px 0 6px"><a href="${rel}">الرئيسية</a> › كل الفرص</p>
+  <h1>كل الفرص (${services.length})</h1>
+  <p class="lede">الفهرس الكامل لكل الفرص المرصودة، مرتبة بالفئة. كل فرصة لها صفحة فيها التسعير وأساسه والمخاطر والمصدر الأصلي. الأرقام المرصودة بتاريخ ${esc(arDate(STAMP))}.</p>
+  <p class="muted">انتقل مباشرة: ${groups.map(g => `<a href="#c-${esc(g.key)}">${esc(g.label)}</a> <span class="muted">(${g.list.length})</span>`).join(' · ')}</p>
+  ${groups.map(g => `
+  <h2 id="c-${esc(g.key)}">${esc(g.label)} <span class="muted">(${g.list.length})</span></h2>
+  <ul>
+    ${g.list.sort((a, b) => b.marginPct - a.marginPct).map(s => `<li><a href="${esc(s.id)}/">${esc(s.titleAr)}</a> <span class="muted">— تكلفة ${money(s.costSAR)} · بيع ${money(s.resaleSAR)} · هامش ${pct(s.marginPct)}</span></li>`).join('\n    ')}
+  </ul>`).join('\n')}
   <p><a href="${rel}#pages">كل الفئات</a> · <a href="${rel}">الرئيسية</a></p>
 ` + footer(rel);
 }
@@ -378,9 +427,14 @@ export async function buildPages() {
     catWritten++;
   }
 
+  // فهرس كل العروض: يجعل أي فرصة على عمق نقرتين من الجذر
+  const idxDir = path.join(ROOT, 'offer');
+  await fs.mkdir(idxDir, { recursive: true });
+  await fs.writeFile(path.join(idxDir, 'index.html'), offerIndexPage(data.services, cats));
+
   await fs.writeFile(REGISTRY, JSON.stringify(reg, null, 1));
-  console.log(`pages: ${written} offer (${closedWritten} closed) + ${catWritten} category`);
-  return { offers: written, closed: closedWritten, cats: catWritten };
+  console.log(`pages: ${written} offer (${closedWritten} closed) + ${catWritten} category + 1 index`);
+  return { offers: written, closed: closedWritten, cats: catWritten, index: 1 };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
