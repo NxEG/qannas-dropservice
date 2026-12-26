@@ -394,7 +394,7 @@ const html = `<!DOCTYPE html>
 
   <div class="grid" id="grid" aria-live="polite">${services.slice().sort((a, b) => b.demand - a.demand).map(cardHTML).join('')}</div>
 
-  <div class="more" id="more" style="display:flex;gap:10px;justify-content:center;margin:22px 0 8px">
+  <div class="more" id="more" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:22px 0 8px">
     <button class="btn" id="loadMore" hidden>حمّل المزيد</button>
     <button class="btn ghost" id="showAll" hidden>عرض الكل</button>
   </div>

@@ -249,3 +249,7 @@ footer .wrap{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-con
 }
 
 [hidden]{display:none !important}
+
+/* أزرار «حمّل المزيد / عرض الكل»: تلف على الموبايل بدل ما تمدّ الصفحة */
+#more{flex-wrap:wrap}
+#more .btn{max-width:100%;white-space:normal}

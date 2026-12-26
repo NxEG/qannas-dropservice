@@ -47,5 +47,10 @@ for (const s of data.services) {
 console.log(`فرص: ${data.services.length} · فئات: ${new Set(data.services.map(s => s.cat)).size} · منصات: ${[...markets].join(',')}`);
 console.log(`تحذيرات: ${warn.length}`); warn.forEach(w => console.log('  ! ' + w));
 console.log(`أخطاء: ${errors.length}`); errors.forEach(e => console.log('  ✗ ' + e));
+// بوابة الموبايل: تفتح الصفحة على 390 وتفشل لو فيه فيض أفقي أو عنصر بره الشاشة
+import { spawnSync } from 'node:child_process';
+const mob = spawnSync(process.execPath, ['scripts/check-mobile.mjs'], { encoding: 'utf8' });
+process.stdout.write(mob.stdout || '');
+if (mob.status !== 0) { console.log('  ✗ بوابة الموبايل فشلت (فيه فيض أفقي على 390)'); errors.push('mobile'); }
 if (errors.length) process.exit(1);
 console.log('البوابة نجحت');

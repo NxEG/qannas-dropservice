@@ -47,7 +47,9 @@ export async function buildSeo({ today } = {}) {
     // بصمة المحتوى مع تجاهل الطوابع المتغيرة كل بناء (تاريخ آخر تحديث في الفوتر)
     const stable = html
       .replace(/آخر تحديث:\s*[^<·|]*/g, 'آخر تحديث: ')
-      .replace(/\b\d{4}-\d{2}-\d{2}\b/g, 'DATE');
+      .replace(/\b\d{4}-\d{2}-\d{2}\b/g, 'DATE')
+      // بصمة نسخة ملفات الستايل (?v=) بتتغيّر مع أي تعديل CSS — مش محتوى الصفحة، فما تحسبش تغيير
+      .replace(/\?v=[0-9a-f]{6,}/g, '?v=');
     // صفحتا التجميع (الرئيسية وفهرس العروض): البصمة = قائمة العروض نفسها،
     // مش الأسعار ولا النصوص — عشان ما ياخدوش lastmod كل بناء.
     const isHome = dir === '';
@@ -70,8 +72,14 @@ export async function buildSeo({ today } = {}) {
   // lastmod يتكتب بس لو الصفحة اتغيّرت فعلًا (بصمة مختلفة عن آخر بناء)
   const next = {};
   let changedToday = 0, withLastmod = 0;
+  const REHASH = process.env.REHASH === '1'; // ترحيل: يعيد حساب البصمات ويحفظ تواريخ lastmod زي ما هي
   for (const p of pages) {
     const prev = state.pages[p.loc];
+    if (REHASH) {
+      next[p.loc] = prev && prev.lastmod ? { hash: p.hash, lastmod: prev.lastmod } : { hash: p.hash };
+      if (next[p.loc].lastmod) { p.lastmod = next[p.loc].lastmod; withLastmod++; }
+      continue;
+    }
     if (!prev) { next[p.loc] = { hash: p.hash }; continue; }          // أول مرة نشوفها: مفيش تاريخ ندّعيه
     if (prev.hash !== p.hash) { next[p.loc] = { hash: p.hash, lastmod: day }; changedToday++; }
     else next[p.loc] = prev;
