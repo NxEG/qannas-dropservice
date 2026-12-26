@@ -48,7 +48,17 @@ try {
   await rpc(ws, 1, 'Page.enable', {});
   await rpc(ws, 2, 'Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceScaleFactor: 2, mobile: true });
   await rpc(ws, 3, 'Page.navigate', { url: URL_ARG });
-  await sleep(1800); // JS الصفحة (ترقيم الكروت) لازم يكون اشتغل
+  // استنى لحد ما الصفحة تخلص تحميل وترقيم الكروت يشتغل (مش مدة ثابتة)
+  let ready = false;
+  for (let i = 0; i < 80; i++) {
+    await sleep(200);
+    try {
+      const r = await rpc(ws, 100 + i, 'Runtime.evaluate', { expression: "document.readyState==='complete' && !!document.getElementById('grid') && document.getElementById('grid').children.length>0", returnByValue: true });
+      if (r.result && r.result.value === true) { ready = true; break; }
+    } catch { /* لسه */ }
+  }
+  if (!ready) throw new Error('الصفحة ما خلصتش تحميل في 16 ثانية');
+  await sleep(400);
 
   const expr = `(() => {
     const iw = innerWidth, sw = document.documentElement.scrollWidth;
@@ -62,19 +72,24 @@ try {
       if (r.width === 0 && r.height === 0) continue;
       if (r.right > iw + 1 || r.left < -1) out.push({ id: el.id || '', tag: el.tagName.toLowerCase(), cls: (el.className||'').toString().slice(0,30), left: Math.round(r.left), right: Math.round(r.right), text: (el.textContent||'').trim().slice(0,24) });
     }
+    // تسريب ماركب: نص ظاهر فيه وسوم HTML خام (حصل مع أزرار المزيد)
+    const leaked = (document.body.innerText.match(/<\\/?(span|div|a|b|i|p|br)\\b[^>]*>/gi) || []).slice(0, 5);
     const more = document.getElementById('more');
-    return { iw, sw, cw: document.documentElement.clientWidth, bodyLeft: Math.round(document.body.getBoundingClientRect().left), outCount: out.length, out: out.slice(0, 8), moreW: more ? Math.round(more.getBoundingClientRect().width) : null, moreSW: more ? more.scrollWidth : null };
+    return { iw, sw, leaked, cw: document.documentElement.clientWidth, bodyLeft: Math.round(document.body.getBoundingClientRect().left), outCount: out.length, out: out.slice(0, 8), moreW: more ? Math.round(more.getBoundingClientRect().width) : null, moreSW: more ? more.scrollWidth : null };
   })()`;
   const res = await rpc(ws, 4, 'Runtime.evaluate', { expression: expr, returnByValue: true });
-  const m = res.result.value;
+  const m = res.result && res.result.value;
+  if (!m) throw new Error('القياس رجع فاضي: ' + JSON.stringify(res).slice(0, 300));
   ws.close();
 
   const errs = [];
   if (m.iw !== W) errs.push(`innerWidth = ${m.iw} (المفروض ${W})`);
   if (m.sw !== W) errs.push(`scrollWidth = ${m.sw} (المفروض ${W}) — فيه فيض أفقي`);
   if (m.outCount > 0) errs.push(`${m.outCount} عنصر تفاعلي بره الشاشة`);
+  if (m.leaked && m.leaked.length) errs.push(`نص ظاهر فيه وسوم HTML خام: ${m.leaked.join(' | ')}`);
 
   console.log(`موبايل ${W}px · innerWidth ${m.iw} · scrollWidth ${m.sw} · clientWidth ${m.cw} · bodyLeft ${m.bodyLeft} · عناصر بره الشاشة ${m.outCount}` + (m.moreW != null ? ` · #more عرض ${m.moreW} ومحتواه ${m.moreSW}` : ''));
+  if (m.leaked && m.leaked.length) m.leaked.forEach(l => console.log('  ✗ ماركب ظاهر: ' + l));
   for (const o of m.out) console.log(`  ✗ بره الشاشة: ${o.tag}${o.id ? '#' + o.id : ''} [${o.left}..${o.right}] «${o.text}»`);
   if (errs.length) { errs.forEach(e => console.log('  ✗ ' + e)); console.log('بوابة الموبايل فشلت'); code = 1; }
   else console.log('بوابة الموبايل نجحت');

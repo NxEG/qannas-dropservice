@@ -174,11 +174,11 @@
     const rest = cards.length - state.visible;
     if (more) {
       more.hidden = rest <= 0;
-      more.textContent = `حمّل المزيد (${num(Math.min(PAGE, Math.max(0, rest)))} من ${num(rest)})`;
+      more.innerHTML = `حمّل المزيد (${num(Math.min(PAGE, Math.max(0, rest)))} من ${num(rest)})`;
     }
     if (all) {
       all.hidden = rest <= 0;
-      all.textContent = `عرض الكل (${num(cards.length)})`;
+      all.innerHTML = `عرض الكل (${num(cards.length)})`;
     }
   }
 
