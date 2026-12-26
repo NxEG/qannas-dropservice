@@ -530,7 +530,7 @@ const html = `<!DOCTYPE html>
 </div></footer>
 
 <div class="scrim" id="scrim"></div>
-<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="تفاصيل الفرصة">
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="تفاصيل الفرصة" inert aria-hidden="true">
   <div class="dhead"><span class="t" id="dtitle">تفاصيل الفرصة</span><button class="dclose" id="dclose" aria-label="إغلاق">✕</button></div>
   <div class="dbody" id="dbody"></div>
 </aside>

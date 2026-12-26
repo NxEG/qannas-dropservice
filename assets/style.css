@@ -253,3 +253,8 @@ footer .wrap{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-con
 /* أزرار «حمّل المزيد / عرض الكل»: تلف على الموبايل بدل ما تمدّ الصفحة */
 #more{flex-wrap:wrap}
 #more .btn{max-width:100%;white-space:normal}
+
+/* الدرج المقفول: مش بيتاخد عليه فوكس ولا بيتقرأ (inert من الـJS + visibility احتياطي) */
+.drawer{transition:transform .26s cubic-bezier(.4,0,.2,1),visibility 0s linear 0s}
+.drawer[aria-hidden="true"]{visibility:hidden;transition:transform .26s cubic-bezier(.4,0,.2,1),visibility 0s linear .26s}
+.drawer.open{visibility:visible}

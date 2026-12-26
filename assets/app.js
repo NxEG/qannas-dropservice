@@ -320,12 +320,18 @@
     $$('#dbody [data-open]').forEach(b => b.onclick = () => openDrawer(b.dataset.open));
     $$('#dbody [data-fav]').forEach(b => b.onclick = () => { toggleFav(b.dataset.fav); b.textContent = favs.has(b.dataset.fav) ? 'في المفضلة' : 'أضف للمفضلة'; b.setAttribute('aria-pressed', favs.has(b.dataset.fav)); });
     $('#drawer').classList.add('open'); $('#scrim').classList.add('open');
+    $('#drawer').inert = false; $('#drawer').removeAttribute('aria-hidden');
+    lastTrigger = document.activeElement; // نرجّع الفوكس لمكانه عند القفل
+    const dc = $('#dclose'); if (dc) dc.focus({ preventScroll: true });
     document.body.style.overflow = 'hidden';
     if (push && location.hash !== '#/s/' + id) history.pushState({ id }, '', '#/s/' + id);
     $('#drawer').scrollTop = 0;
   }
+  let lastTrigger = null;
   function closeDrawer() {
     $('#drawer').classList.remove('open'); $('#scrim').classList.remove('open');
+    $('#drawer').inert = true; $('#drawer').setAttribute('aria-hidden', 'true');
+    if (lastTrigger && document.contains(lastTrigger)) lastTrigger.focus({ preventScroll: true });
     document.body.style.overflow = '';
     if (location.hash.startsWith('#/s/')) history.pushState({}, '', location.pathname + location.search);
   }
