@@ -2,6 +2,7 @@
 // القاعدة: العدد في السايتماب هو عدد الصفحات الحقيقية المقروءة من الملفات،
 // لا رقم مكتوب باليد. أي صفحة عليها <meta name="robots" content="noindex">
 // تُستثنى تلقائياً وتُطبع في السجل مع سببها.
+import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -27,6 +28,10 @@ async function walk(dir, out = [], depth = 0) {
 
 export async function buildSeo({ today } = {}) {
   const day = today || new Date().toISOString().slice(0, 10);
+  const STATE_PATH = path.join(ROOT, 'data', 'sitemap-state.json');
+  let state = { pages: {} };
+  try { state = JSON.parse(await fs.readFile(STATE_PATH, 'utf8')); } catch { /* أول بناء */ }
+  state.pages = state.pages || {};
   const files = await walk(ROOT);
   const pages = [];
   const skipped = [];
@@ -39,12 +44,34 @@ export async function buildSeo({ today } = {}) {
       continue;
     }
     const dir = rel.replace(/index\.html$/, '');
-    pages.push({ loc: SITE + dir, lastmod: day });
+    // بصمة المحتوى مع تجاهل الطوابع المتغيرة كل بناء (تاريخ آخر تحديث في الفوتر)
+    const stable = html
+      .replace(/آخر تحديث:\s*[^<·|]*/g, 'آخر تحديث: ')
+      .replace(/\b\d{4}-\d{2}-\d{2}\b/g, 'DATE');
+    const hash = crypto.createHash('sha1').update(stable).digest('hex');
+    pages.push({ loc: SITE + dir, hash });
   }
   if (!pages.length) throw new Error('sitemap: no real pages found, refusing to write an empty map');
+
+  // lastmod يتكتب بس لو الصفحة اتغيّرت فعلًا (بصمة مختلفة عن آخر بناء)
+  const next = {};
+  let changedToday = 0, withLastmod = 0;
+  for (const p of pages) {
+    const prev = state.pages[p.loc];
+    if (!prev) { next[p.loc] = { hash: p.hash }; continue; }          // أول مرة نشوفها: مفيش تاريخ ندّعيه
+    if (prev.hash !== p.hash) { next[p.loc] = { hash: p.hash, lastmod: day }; changedToday++; }
+    else next[p.loc] = prev;
+    if (next[p.loc].lastmod) { p.lastmod = next[p.loc].lastmod; withLastmod++; }
+  }
+  state.pages = next;
+  state.updatedAt = new Date().toISOString();
+  await fs.writeFile(STATE_PATH, JSON.stringify(state, null, 1));
+  console.log(`lastmod: ${withLastmod} صفحة بتاريخ حقيقي · ${changedToday} اتغيّرت في البناء ده · ${pages.length - withLastmod} بدون تاريخ`);
   const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n' +
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-    pages.map(p => `  <url><loc>${p.loc}</loc><lastmod>${p.lastmod}</lastmod></url>`).join('\n') +
+    pages.map(p => p.lastmod
+      ? `  <url><loc>${p.loc}</loc><lastmod>${p.lastmod}</lastmod></url>`
+      : `  <url><loc>${p.loc}</loc></url>`).join('\n') +
     '\n</urlset>\n';
   await fs.writeFile(path.join(ROOT, 'sitemap.xml'), sitemap);
   await fs.writeFile(path.join(ROOT, 'robots.txt'),
