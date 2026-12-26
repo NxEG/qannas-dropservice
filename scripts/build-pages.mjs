@@ -218,7 +218,8 @@ function offerPage(s, rec, live, related) {
     <span class="chipnote">التقييم: <b dir="ltr">${esc(String(s.rating))} (${esc(String(s.reviews))})</b></span>
     <span class="chipnote">آخر رصد: <b>${esc(arDate(rec.lastSeen))}</b></span>
   </div>
-  <p><img src="${rel}${esc(s.img)}" alt="${esc(s.titleAr)}" width="${s.imgW || 800}" height="${s.imgH || 500}" style="max-width:100%;height:auto;border-radius:14px"></p>
+  <p><img src="${rel}${esc(s.img)}" alt="${esc(s.titleAr)}" width="${s.imgW || 800}" height="${s.imgH || 500}" style="max-width:100%;height:auto;border-radius:14px"></p>${s.imgNote ? `
+  <p style="margin:-4px 0 14px;font-size:12.5px;color:#8fa6bd">صورة بديلة: الصورة الأصلية للإعلان استُبدلت بصورة من تصميمنا لاعتبارات المحتوى، والخدمة ومعلوماتها كما هي.</p>` : ''}
   <h2>وصف الخدمة كما كتبه المقدّم</h2>
   <p>${esc(String(s.desc || '').slice(0, 700))}</p>
   <h2>ليه الفرصة دي</h2>
