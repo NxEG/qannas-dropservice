@@ -202,7 +202,7 @@ function cardHTML(s, i) {
         ${demandRing(s.demand)}
       </div>
       <div class="body">
-        <h3>${esc(s.titleAr)}</h3>
+        <h3><a href="offer/${esc(s.id)}/">${esc(s.titleAr)}</a></h3>
         <div class="provider">
           <span class="avatar">${esc(String(s.seller).trim().charAt(0))}</span>
           <b>${esc(s.seller)}</b>
@@ -391,6 +391,11 @@ const html = `<!DOCTYPE html>
   </div>
 
   <div class="grid" id="grid" aria-live="polite">${services.slice().sort((a, b) => b.demand - a.demand).map(cardHTML).join('')}</div>
+
+  <div class="more" id="more" style="display:flex;gap:10px;justify-content:center;margin:22px 0 8px">
+    <button class="btn" id="loadMore" hidden>حمّل المزيد</button>
+    <button class="btn ghost" id="showAll" hidden>عرض الكل</button>
+  </div>
 
   <section class="block" id="method">
     <h2>كيف بنختار الفرصة</h2>

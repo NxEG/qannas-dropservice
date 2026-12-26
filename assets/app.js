@@ -10,7 +10,7 @@
   const state = {
     q: '', market: 'all', cat: 'all', type: 'all',
     priceMax: 400, minDemand: 0, minMargin: 0, maxDelivery: 99,
-    favOnly: false, sort: 'score', view: 'grid',
+    favOnly: false, sort: 'score', view: 'grid', visible: 20,
   };
 
   const favs = new Set(JSON.parse(localStorage.getItem(FAV_KEY) || '[]'));
@@ -133,7 +133,7 @@
         ${demandRing(s.demand)}
       </div>
       <div class="body">
-        <h3>${esc(s.titleAr)}</h3>
+        <h3><a href="offer/${esc(s.id)}/">${esc(s.titleAr)}</a></h3>
         <div class="provider">
           <span class="avatar">${esc(s.seller.trim().charAt(0))}</span>
           <b>${esc(s.seller)}</b>
@@ -162,6 +162,25 @@
     </article>`;
   }
 
+  let lastList = [];
+  const PAGE = 20;
+
+  function applyPaging() {
+    const grid = $('#grid');
+    const cards = [...grid.children];
+    cards.forEach((c, i) => { c.hidden = i >= state.visible; });
+    const more = $('#loadMore'), all = $('#showAll');
+    const rest = cards.length - state.visible;
+    if (more) {
+      more.hidden = rest <= 0;
+      more.textContent = `حمّل المزيد (${num(Math.min(PAGE, Math.max(0, rest)))} من ${num(rest)})`;
+    }
+    if (all) {
+      all.hidden = rest <= 0;
+      all.textContent = `عرض الكل (${num(cards.length)})`;
+    }
+  }
+
   function render() {
     const words = norm(state.q).split(' ').filter(Boolean);
     const base = SORTS[state.sort] || SORTS.score;
@@ -171,6 +190,9 @@
     grid.innerHTML = list.length
       ? list.map(cardHTML).join('')
       : `<div class="empty">مفيش فرصة مطابقة للفلاتر دي. جرّب توسيع نطاق السعر أو إلغاء بعض الشروط.</div>`;
+    lastList = list;
+    state.visible = PAGE;
+    applyPaging();
     $('#count').innerHTML = `<b>${num(list.length)}</b> فرصة من ${num(S.length)}`;
     const avgEl = $('#stat-avg-margin');
     if (avgEl) avgEl.textContent = pct(list.length ? list.reduce((a, s) => a + s.marginPct, 0) / list.length : 0);
@@ -337,6 +359,9 @@
     $('#minMargin').onchange = e => { state.minMargin = Number(e.target.value); render(); };
     $('#maxDelivery').onchange = e => { state.maxDelivery = Number(e.target.value); render(); };
     $('#sort').onchange = e => { state.sort = e.target.value; render(); };
+    const moreBtn = $('#loadMore'), allBtn = $('#showAll');
+    if (moreBtn) moreBtn.onclick = () => { state.visible += PAGE; applyPaging(); };
+    if (allBtn) allBtn.onclick = () => { state.visible = lastList.length; applyPaging(); };
     $('#favOnly').onclick = () => { state.favOnly = !state.favOnly; $('#favOnly').setAttribute('aria-pressed', state.favOnly); render(); };
     $('#export').onclick = exportCSV;
     $$('#viewSeg button').forEach(b => b.onclick = () => { state.view = b.dataset.view; $$('#viewSeg button').forEach(x => x.setAttribute('aria-pressed', x.dataset.view === state.view)); render(); });
