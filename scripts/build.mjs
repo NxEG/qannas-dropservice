@@ -469,11 +469,12 @@ const html = `<!DOCTYPE html>
 
   <section class="block" id="excluded">
     <h2>استبعدناها وليه</h2>
-    <p class="sub">الاستبعاد جزء من الشغل مش فشل فيه. كل فئة أو نوع خدمة رصدناه وقررنا مننشرش منه مسجّل هنا بسببه، عشان تعرف ليه مش موجود وتقدر تقرر بنفسك.</p>
+    <p class="sub">الاستبعاد جزء من الشغل مش فشل فيه. كل فئة أو نوع خدمة رصدناه وقررنا مننشرش منه مسجّل هنا بسببه وبالأساس اللي بنى عليه القرار. السجل ده مش توثيق للزائر — ده اللي بيخلّي اللي بيقرا يعرف إن الـ${num(EXCLUSIONS.length)} فئة اللي فوق مش كل السوق. الخدمات المستبعدة مش متلينكة هنا عن قصد: بنشرح السبب من غير ما نبعت لها زيارة.</p>
+    <p class="sub" style="font-size:13px">السجل: <b>${num(EXCLUSIONS.filter(e => e.status !== 'deferred').length)}</b> مستبعدة · <b>${num(EXCLUSIONS.filter(e => e.status === 'deferred').length)}</b> مؤجّلة (لسه تحت المراجعة، مش حكم نهائي).</p>
     <table class="log">
-      <thead><tr><th>التاريخ</th><th>النطاق</th><th>سبب الاستبعاد</th></tr></thead>
+      <thead><tr><th>التاريخ</th><th>النطاق</th><th>سبب الاستبعاد</th><th>الأساس اللي بنى عليه القرار</th><th>الحالة</th></tr></thead>
       <tbody>
-        ${EXCLUSIONS.map(e => `<tr><td>${e.date}</td><td>${e.scope}</td><td>${e.reason}</td></tr>`).join('\n        ')}
+        ${EXCLUSIONS.slice().reverse().map(e => `<tr><td>${e.date}</td><td>${e.scope}</td><td>${e.reason}</td><td>${e.source || ''}</td><td>${e.status === 'deferred' ? 'مؤجّلة' : 'مستبعدة'}</td></tr>`).join('\n        ')}
       </tbody>
     </table>
   </section>
