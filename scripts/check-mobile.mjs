@@ -96,6 +96,22 @@ try {
     const m = res.result && res.result.value;
     if (!m) throw new Error('القياس رجع فاضي: ' + JSON.stringify(res).slice(0, 300));
 
+    // (ب) فحص التاب الحقيقي: Shift+Tab من أول الصفحة بيكشف آخر عنصر في الدورة من أول ضغطة.
+    // مسح Tab للأمام لعدد وقفات قليل بيقول «نضيف» غلط — الدرج كان آخر عنصر في الدورة.
+    await call('Runtime.evaluate', { expression: "document.body.setAttribute('tabindex','-1'); document.body.focus();", returnByValue: true });
+    for (const type of ['rawKeyDown', 'keyUp']) {
+      await call('Input.dispatchKeyEvent', { type, modifiers: 8, key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9, nativeVirtualKeyCode: 9 });
+    }
+    await sleep(250);
+    const st = await call('Runtime.evaluate', {
+      expression: `(() => { const a = document.activeElement, d = document.getElementById('drawer');
+        if (!a || a === document.body) return { none: true };
+        const r = a.getBoundingClientRect();
+        return { id: a.id || a.tagName.toLowerCase(), inDrawer: !!d && d.contains(a), left: Math.round(r.left), right: Math.round(r.right) }; })()`,
+      returnByValue: true
+    });
+    const t = st.result && st.result.value;
+
     const errs = [];
     if (m.iw !== W) errs.push(`innerWidth = ${m.iw} (المفروض ${W})`);
     if (m.sw !== W) errs.push(`scrollWidth = ${m.sw} (المفروض ${W}) — فيه فيض أفقي`);
@@ -103,8 +119,12 @@ try {
     if (m.drawerClosed && !m.drawerProtected) errs.push('الدرج مقفول بس مش محمي (لازم inert أو visibility:hidden)');
     if (m.focusLeak) errs.push(`الدرج المقفول بياخد فوكس (${m.focusTarget})`);
     if (m.leaked && m.leaked.length) errs.push(`نص ظاهر فيه وسوم HTML خام: ${m.leaked.join(' | ')}`);
+    if (t && !t.none) {
+      if (t.inDrawer) errs.push(`Shift+Tab من أول الصفحة وقع على ${t.id} جوه الدرج المقفول`);
+      else if (t.right > W + 1 || t.left < -1) errs.push(`Shift+Tab من أول الصفحة وقع على ${t.id} بره الشاشة [${t.left}..${t.right}]`);
+    }
 
-    console.log(`موبايل ${W}px · innerWidth ${m.iw} · scrollWidth ${m.sw} · عناصر بره الشاشة ${m.outCount} · عناصر مسموحة جوه درج محمي ${m.allowedCount} · درج مقفول ${m.drawerClosed ? (m.drawerProtected ? 'ومحمي' : 'وغير محمي') : 'مفتوح'} · فوكس مسرّب ${m.focusLeak ? 'نعم' : 'لا'} · ماركب ${m.leaked.length}` + (m.moreW != null ? ` · #more ${m.moreW}/${m.moreSW}` : ''));
+    console.log(`موبايل ${W}px · innerWidth ${m.iw} · scrollWidth ${m.sw} · عناصر بره الشاشة ${m.outCount} · عناصر مسموحة جوه درج محمي ${m.allowedCount} · درج مقفول ${m.drawerClosed ? (m.drawerProtected ? 'ومحمي' : 'وغير محمي') : 'مفتوح'} · فوكس مسرّب ${m.focusLeak ? 'نعم' : 'لا'} · ماركب ${m.leaked.length} · Shift+Tab → ${t ? (t.none ? 'مفيش فوكس' : t.id) : '؟'}` + (m.moreW != null ? ` · #more ${m.moreW}/${m.moreSW}` : ''));
     for (const o of m.out) console.log(`  ✗ بره الشاشة: ${o.tag}${o.id ? '#' + o.id : ''} [${o.left}..${o.right}] «${o.text}»`);
     if (m.leaked && m.leaked.length) m.leaked.forEach(l => console.log('  ✗ ماركب ظاهر: ' + l));
     if (errs.length) { errs.forEach(e => console.log('  ✗ ' + e)); code = 1; }
