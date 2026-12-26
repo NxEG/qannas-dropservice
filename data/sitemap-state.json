@@ -43,7 +43,8 @@
    "hash": "e23417cb4b72b2293ff979054ff7aac716009278"
   },
   "https://nxeg.github.io/qannas-dropservice/cat/health/": {
-   "hash": "1bc80ee377eb9101c9c22c44f69a18778aac2761"
+   "hash": "66d8e285cc157bb4a55d0009f5747b6a12a9634a",
+   "lastmod": "2026-12-26"
   },
   "https://nxeg.github.io/qannas-dropservice/cat/hr/": {
    "hash": "daee79efe2b3cb6615f53204b2fc1fdf9113aa5a"
@@ -285,7 +286,8 @@
    "hash": "d05dd36ab048c1c52aa195a95e7878594cc5450e"
   },
   "https://nxeg.github.io/qannas-dropservice/offer/d6-fit1/": {
-   "hash": "e2170942fedc5075c94b2d79c226191b83275eb4"
+   "hash": "a3cc6691666cbcc73bdc46ccd4ff76db8c56c77a",
+   "lastmod": "2026-12-26"
   },
   "https://nxeg.github.io/qannas-dropservice/offer/d6-jd1/": {
    "hash": "7f894fbf45ba43a7f1d2a87c33778dcc452d9beb"
@@ -541,5 +543,5 @@
    "hash": "3d651527a863d0d849ac35a62bd9b622980ec147"
   }
  },
- "updatedAt": "2026-12-26T13:46:39.690Z"
+ "updatedAt": "2026-12-26T13:50:26.727Z"
 }
