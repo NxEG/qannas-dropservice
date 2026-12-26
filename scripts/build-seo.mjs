@@ -48,7 +48,21 @@ export async function buildSeo({ today } = {}) {
     const stable = html
       .replace(/آخر تحديث:\s*[^<·|]*/g, 'آخر تحديث: ')
       .replace(/\b\d{4}-\d{2}-\d{2}\b/g, 'DATE');
-    const hash = crypto.createHash('sha1').update(stable).digest('hex');
+    // صفحتا التجميع (الرئيسية وفهرس العروض): البصمة = قائمة العروض نفسها،
+    // مش الأسعار ولا النصوص — عشان ما ياخدوش lastmod كل بناء.
+    const isHome = dir === '';
+    const isIndex = dir === 'offer/';
+    let sig = stable;
+    if (isHome) {
+      const m2 = html.match(/<script id="data" type="application\/json">([\s\S]*?)<\/script>/);
+      let ids = [];
+      try { ids = JSON.parse(m2[1]).services.map(x => x.id); } catch { /* ignore */ }
+      sig = 'HOME:' + ids.join(',');
+    } else if (isIndex) {
+      const ids = [...html.matchAll(/href="([a-z0-9-]+)\//g)].map(m3 => m3[1]).sort();
+      sig = 'IDX:' + [...new Set(ids)].join(',');
+    }
+    const hash = crypto.createHash('sha1').update(sig).digest('hex');
     pages.push({ loc: SITE + dir, hash });
   }
   if (!pages.length) throw new Error('sitemap: no real pages found, refusing to write an empty map');

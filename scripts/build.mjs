@@ -538,4 +538,4 @@ await fs.writeFile('index.html', html);
 console.log('built index.html', kpi, 'services', services.length);
 // sitemap.xml + robots.txt from the pages that actually exist, every build
 await buildPages();
-await buildSeo();
+await buildSeo({ today: process.env.BUILD_DAY || undefined });

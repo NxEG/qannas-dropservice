@@ -127,7 +127,7 @@
    "hash": "f60126d983433a76d32aaf63d8e93c2041f507f2"
   },
   "https://nxeg.github.io/qannas-dropservice/": {
-   "hash": "974eca562fee59f251b7f0f88c1c10c9a5915d7a"
+   "hash": "ab3f0690ee2947a7a0f64e15ff52e75cb296d5a8"
   },
   "https://nxeg.github.io/qannas-dropservice/offer/d10-aiimage/": {
    "hash": "ed06ee18d3ba5d8e8ee7462da6d55c0f2bf2e295"
@@ -427,7 +427,7 @@
    "hash": "bf11201f13b1a391502b0d280a0c4e7bc0c304b7"
   },
   "https://nxeg.github.io/qannas-dropservice/offer/": {
-   "hash": "6bb3c40b63d1f0d7c44c5229cc142bb5f5e6e7a6"
+   "hash": "a650d68d4a712a90f4d57d49a88d61f845de7a4c"
   },
   "https://nxeg.github.io/qannas-dropservice/offer/k-ads1/": {
    "hash": "e327f76c2c1a43a0faa496d2afcdbae5fd216c88"
@@ -532,5 +532,5 @@
    "hash": "d2f83b8f9dd5ccbf58b279614d185ea86ca86cad"
   }
  },
- "updatedAt": "2026-12-26T12:53:48.783Z"
+ "updatedAt": "2026-12-26T12:56:14.414Z"
 }
