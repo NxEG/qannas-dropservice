@@ -238,7 +238,7 @@ function offerPage(s, rec, live, related) {
   <ul>${risks.map(r => `<li>${esc(r)}</li>`).join('')}</ul>
   <h2>المصدر</h2>
   <p>صفحة الخدمة على ${esc(plat(s.market))}: <a href="${esc(s.url)}" target="_blank" rel="noopener nofollow">افتح الصفحة الأصلية</a><br>
-  <span class="muted">تاريخ الرصد: ${esc(arDate(rec.firstSeen))} · آخر رصد: ${esc(arDate(rec.lastSeen))} · آخر تحقق سعر: ${esc(arDate((s.lastCheck || '').slice(0, 10) || rec.lastSeen))} · مقدم الخدمة: ${esc(s.seller || '—')}</span></p>
+  <span class="muted">تاريخ الرصد: ${esc(arDate(rec.firstSeen))} · آخر رصد (شفناها في السوق): ${esc(arDate(rec.lastSeen))} · آخر تحقق من السعر: ${esc(arDate((s.lastCheck || '').slice(0, 10) || rec.lastSeen))} · مقدم الخدمة: ${esc(s.seller || '—')}</span></p>
   <h2>فرص قريبة في نفس الفئة</h2>
   <ul>${relatedHTML || `<li><a href="${rel}cat/${esc(s.cat)}/">كل فرص ${esc(s.catLabel)}</a></li>`}</ul>
   <p><a href="${rel}cat/${esc(s.cat)}/">كل فرص ${esc(s.catLabel)}</a></p>

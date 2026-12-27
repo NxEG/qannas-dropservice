@@ -45,7 +45,7 @@ button{font-family:inherit;cursor:pointer}
 @keyframes pulse{70%{box-shadow:0 0 0 9px rgba(47,227,164,0)}100%{box-shadow:0 0 0 0 rgba(47,227,164,0)}}
 .navlink{font-size:13px;color:var(--ink2);padding:7px 11px;border-radius:8px;border:1px solid transparent}
 .navlink:hover{border-color:var(--line2);color:var(--ink)}
-@media(max-width:720px){.topbar .stamp{display:none}}
+@media(max-width:720px){.topbar .stamp{display:flex;order:10;width:100%;font-size:11px;padding-bottom:2px}}
 
 /* ---------- الواجهة ---------- */
 .hero{padding:44px 0 10px;display:grid;grid-template-columns:1.35fr .9fr;gap:28px;align-items:center}

@@ -58,8 +58,12 @@ const EXPR = `(() => {
     const b = drawer.querySelector('button, a[href], input, [tabindex]');
     if (b) { try { b.focus(); } catch {} focusLeak = (document.activeElement === b); focusTarget = b.id || b.tagName.toLowerCase(); }
   }
+  const stamp = document.querySelector('.topbar .stamp');
+  let stampInfo = null;
+  if (stamp) { const r = stamp.getBoundingClientRect(); const cs = getComputedStyle(stamp);
+    stampInfo = { text: (stamp.textContent || '').trim(), w: Math.round(r.width), h: Math.round(r.height), top: Math.round(r.top), vis: cs.visibility, disp: cs.display, opacity: cs.opacity }; }
   const leaked = (document.body.innerText.match(/<\\/?(span|div|a|b|i|p|br)\\b[^>]*>/gi) || []).slice(0, 5);
-  return { iw, sw, outCount: out.length, out: out.slice(0, 6), allowedCount: allowed.length,
+  return { iw, sw, stampInfo, outCount: out.length, out: out.slice(0, 6), allowedCount: allowed.length,
     drawerClosed, drawerProtected, focusLeak, focusTarget, leaked,
     moreW: document.getElementById('more') ? Math.round(document.getElementById('more').getBoundingClientRect().width) : null,
     moreSW: document.getElementById('more') ? document.getElementById('more').scrollWidth : null };
@@ -168,6 +172,13 @@ try {
     if (m.drawerClosed && !m.drawerProtected) errs.push('الدرج مقفول بس مش محمي (لازم inert أو visibility:hidden)');
     if (m.focusLeak) errs.push(`الدرج المقفول بياخد فوكس (${m.focusTarget})`);
     if (m.leaked && m.leaked.length) errs.push(`نص ظاهر فيه وسوم HTML خام: ${m.leaked.join(' | ')}`);
+    if (!m.stampInfo) errs.push('مفيش سطر «آخر رصد» في الهيدر');
+    else {
+      const sp = m.stampInfo;
+      if (!/آخر رصد/.test(sp.text)) errs.push('سطر الهيدر مش بيقول «آخر رصد»');
+      if (sp.h === 0 || sp.w === 0 || sp.vis === 'hidden' || sp.disp === 'none' || sp.opacity === '0') errs.push(`سطر «آخر رصد» مخفي على ${W}px (display=${sp.disp}, ${sp.w}x${sp.h})`);
+      else if (sp.top < 0 || sp.top > 220) errs.push(`سطر «آخر رصد» بره مكانه (top=${sp.top})`);
+    }
     if (t && !t.none) {
       if (t.inDrawer) errs.push(`Shift+Tab من أول الصفحة وقع على ${t.id} جوه الدرج المقفول`);
       else if (t.right > W + 1 || t.left < -1) errs.push(`Shift+Tab من أول الصفحة وقع على ${t.id} بره الشاشة [${t.left}..${t.right}]`);
@@ -203,7 +214,7 @@ try {
     }
     if (tabOut > 0) errs.push(`Tab خرج بره الدرج ${tabOut} مرة من 20 (مفيش focus trap)`);
     if (d2 && (d2.open || !d2.back)) errs.push(`Esc ما قفلش الدرج أو ما رجّعش الفوكس للزرار اللي فتحه (open=${d2.open}, back=${d2.back})`);
-    console.log(`موبايل ${W}px · innerWidth ${m.iw} · scrollWidth ${m.sw} · عناصر بره الشاشة ${m.outCount} · عناصر مسموحة جوه درج محمي ${m.allowedCount} · درج مقفول ${m.drawerClosed ? (m.drawerProtected ? 'ومحمي' : 'وغير محمي') : 'مفتوح'} · فوكس مسرّب ${m.focusLeak ? 'نعم' : 'لا'} · ماركب ${m.leaked.length} · Shift+Tab → ${t ? (t.none ? 'مفيش فوكس' : t.id) : '؟'}` +
+    console.log(`موبايل ${W}px · innerWidth ${m.iw} · scrollWidth ${m.sw} · عناصر بره الشاشة ${m.outCount} · عناصر مسموحة جوه درج محمي ${m.allowedCount} · درج مقفول ${m.drawerClosed ? (m.drawerProtected ? 'ومحمي' : 'وغير محمي') : 'مفتوح'} · فوكس مسرّب ${m.focusLeak ? 'نعم' : 'لا'} · ماركب ${m.leaked.length} · Shift+Tab → ${t ? (t.none ? 'مفيش فوكس' : t.id) : '؟'} · سطر الرصد ${m.stampInfo ? (m.stampInfo.h > 0 ? 'ظاهر' : 'مخفي') : 'مفقود'}` +
       ` · درج مفتوح: #dbody ${d1 ? d1.cw + '/' + d1.sw : '?'} · Tab بره ${tabOut}/20 · Esc رجّع الفوكس ${d2 && d2.back ? 'أيوه' : 'لأ'}` + (m.moreW != null ? ` · #more ${m.moreW}/${m.moreSW}` : ''));
     for (const o of m.out) console.log(`  ✗ بره الشاشة: ${o.tag}${o.id ? '#' + o.id : ''} [${o.left}..${o.right}] «${o.text}»`);
     if (m.leaked && m.leaked.length) m.leaked.forEach(l => console.log('  ✗ ماركب ظاهر: ' + l));
