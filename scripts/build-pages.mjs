@@ -238,7 +238,7 @@ function offerPage(s, rec, live, related) {
   <ul>${risks.map(r => `<li>${esc(r)}</li>`).join('')}</ul>
   <h2>المصدر</h2>
   <p>صفحة الخدمة على ${esc(plat(s.market))}: <a href="${esc(s.url)}" target="_blank" rel="noopener nofollow">افتح الصفحة الأصلية</a><br>
-  <span class="muted">تاريخ الرصد: ${esc(arDate(rec.firstSeen))} · آخر تحقق: ${esc(arDate(rec.lastSeen))} · مقدم الخدمة: ${esc(s.seller || '—')}</span></p>
+  <span class="muted">تاريخ الرصد: ${esc(arDate(rec.firstSeen))} · آخر رصد: ${esc(arDate(rec.lastSeen))} · آخر تحقق سعر: ${esc(arDate((s.lastCheck || '').slice(0, 10) || rec.lastSeen))} · مقدم الخدمة: ${esc(s.seller || '—')}</span></p>
   <h2>فرص قريبة في نفس الفئة</h2>
   <ul>${relatedHTML || `<li><a href="${rel}cat/${esc(s.cat)}/">كل فرص ${esc(s.catLabel)}</a></li>`}</ul>
   <p><a href="${rel}cat/${esc(s.cat)}/">كل فرص ${esc(s.catLabel)}</a></p>
@@ -421,13 +421,26 @@ export async function buildPages() {
   reg.offers = reg.offers || {};
   reg.cats = reg.cats || {};
 
+  // اللي اتشاف فعلًا في رصد النهاردة: من ملفات الحصاد الخام بتاعة نفس اليوم
+  // (بطاقات الفئات + أحدث الخدمات). اللي مش موجود فيها مايتكتبش عليه «آخر رصد: النهاردة».
+  const seenToday = new Set();
+  try {
+    const raws = (await fs.readdir('data/raw')).filter(n => n.startsWith(today) && n.endsWith('.json'));
+    for (const f of raws) {
+      const j = JSON.parse(await fs.readFile(`data/raw/${f}`, 'utf8'));
+      for (const x of (j.cards || j.services || [])) {
+        if (x && x.url) seenToday.add(String(x.url).split('?')[0]);
+      }
+    }
+  } catch { /* مفيش حصاد لليوم */ }
+
   const liveIds = new Set(data.services.map(s => s.id));
   for (const s of data.services) {
     const prev = reg.offers[s.id] || {};
     reg.offers[s.id] = {
       id: s.id,
       firstSeen: prev.firstSeen || today,
-      lastSeen: today,
+      lastSeen: seenToday.has(String(s.url).split('?')[0]) ? today : (prev.lastSeen || (s.lastCheck || s.capturedAt || today).slice(0, 10)),
       status: 'live',
       snapshot: s,
     };
