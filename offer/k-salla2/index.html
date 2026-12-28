@@ -20,11 +20,11 @@
 {"@context":"https://schema.org","@graph":[{"@type":"Service","name":"تنسيق متجر سلة بأكواد CSS","description":"لديك متجر على منصة سلة (salla.sa) وتريد تعديل تنسيقات العناصر بصفحات متجرك ؟ هل تريد إضافة لمستك الخاصة وعمل تعديلات جذابة ومميزه ومختلفة عن المتاجر الأخرى بإستخدام Custom CSS ؟ @ تعديل ألوان وتنسيق الهيدر والفوتر . @ تعديل ألوان وحجم الخط وحجم الشعار. @ تعديل تنسيق قالب المنتجات والأزرار والأيقونات. @ تركيب Splash Screen تحتوي على شعار المتجر. @ إضافة تأثيرات وأنيميشن عند الإشارة أو الضغط على منت","serviceType":"متاجر إلكترونية","url":"https://nxeg.github.io/qannas-dropservice/offer/k-salla2/","offers":{"@type":"Offer","price":350,"priceCurrency":"SAR","availability":"https://schema.org/InStock","url":"https://nxeg.github.io/qannas-dropservice/offer/k-salla2/"},"provider":{"@type":"Organization","name":"مقدّم الخدمة على خمسات"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://nxeg.github.io/qannas-dropservice/"},{"@type":"ListItem","position":2,"name":"متاجر إلكترونية","item":"https://nxeg.github.io/qannas-dropservice/cat/store/"},{"@type":"ListItem","position":3,"name":"تنسيق متجر سلة بأكواد CSS","item":"https://nxeg.github.io/qannas-dropservice/offer/k-salla2/"}]}]}
 </script>
 </head>
-<body>
+<body data-observed="2026-12-27">
 <header class="topbar"><div class="wrap">
   <a class="brand" href="../../">
     <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12.5" fill="none" stroke="#2FE3A4" stroke-width="1.6" opacity=".55"/><circle cx="16" cy="16" r="6.5" fill="none" stroke="#2FE3A4" stroke-width="1.2" opacity=".35"/><circle cx="16" cy="16" r="2.6" fill="#2FE3A4"/><path d="M16 0v8M16 24v8M0 16h8M24 16h8" stroke="#2FE3A4" stroke-width="1.6"/></svg>
-    <span>قناص الدروب سيرفيس<small>رادار الفرص — تحديث يومي</small></span>
+    <span>قناص الدروب سيرفيس<small data-stale="رادار الفرص">رادار الفرص — تحديث يومي</small></span>
   </a>
   <span class="spacer"></span>
   <a class="navlink" href="../../">الرئيسية</a>
@@ -39,7 +39,7 @@
     <span class="chipnote">السعر على المنصة: <b dir="ltr">10$</b></span>
     <span class="chipnote">التسليم: <b>ثلاثة أيام</b></span>
     <span class="chipnote">التقييم: <b dir="ltr">5 (166)</b></span>
-    <span class="chipnote">آخر رصد: <b>27 ديسمبر 2026</b></span>
+    <span class="chipnote" data-observed="2026-12-27">آخر رصد: <b>27 ديسمبر 2026</b></span>
   </div>
   <p><img src="../../assets/img/k-salla2.webp" alt="تنسيق متجر سلة بأكواد CSS" width="660" height="412" style="max-width:100%;height:auto;border-radius:14px"></p>
   <h2>وصف الخدمة كما كتبه المقدّم</h2>
@@ -69,6 +69,20 @@
 <footer><div class="wrap">
   <span>قناص الدروب سيرفيس — رادار فرص الخدمات المصغرة. البيانات والأسعار من صفحات المنصات وقت الرصد وتتغير.<br>
   الصور والمعلومات مأخوذة من صفحات مقدمي الخدمة على خمسات وفيفرر، والعلامات التجارية والصور ملك أصحابها وتُعرض هنا للتعريف بالخدمة وربطها بصفحتها الأصلية فقط.</span>
+  <script>
+(function () {
+  var seen = document.body.getAttribute('data-observed');
+  if (!seen) return;
+  var t = Date.parse(seen.length === 10 ? seen + 'T12:00:00Z' : seen);
+  if (!isFinite(t) || Date.now() - t <= 48 * 60 * 60 * 1000) return;
+  var nodes = document.querySelectorAll('[data-stale]');
+  for (var i = 0; i < nodes.length; i++) {
+    var el = nodes[i], text = el.getAttribute('data-stale');
+    if (el.tagName === 'META') el.setAttribute('content', text);
+    else el.textContent = text;
+  }
+})();
+</script>
   <span>آخر تحديث: 2026-12-27 · <a href="../../" style="color:var(--radar)">الرئيسية</a> · <a href="../../offer/" style="color:var(--radar)">كل الفرص</a> · <a href="../../#pages">كل الفئات</a> · <a href="../../excluded/" style="color:var(--radar)">المستبعدات وأسبابها</a></span>
 </div></footer>
 </body>

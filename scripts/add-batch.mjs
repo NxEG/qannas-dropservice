@@ -1,7 +1,11 @@
 // إضافة دفعة جديدة إلى الكتالوج التراكمي (data/catalog.json)
 import fs from 'node:fs/promises';
 
-const DAY = process.argv[2] || '2026-12-17pm';
+const DAY = process.argv[2];
+if (!DAY) {
+  console.error('اكتب اليوم: node scripts/add-batch.mjs YYYY-MM-DD   (مفيش يوم افتراضى — التاريخ المكتوب فى السكربت بيتقادم ويسكت)');
+  process.exit(1);
+}
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 
 // قائمة الدفعة: data/batch-<DAY>.json  [{id, file?, index?, num?, cat?}]

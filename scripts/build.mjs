@@ -1,9 +1,18 @@
 // بناء index.html من المصادر + النصوص اليدوية
 import fs from 'node:fs/promises';
+import { spawnSync } from 'node:child_process';
 import { buildSeo } from './build-seo.mjs';
 import { buildPages } from './build-pages.mjs';
 
-const DAY = process.argv[2] || '2026-12-17';
+// No default day. A day written into the script is a date that ages on its own, and a
+// build run without an argument silently published every page with a ten-day-old date:
+// 183 pages rolled their "last seen" back from 27 December to 17 December and nothing
+// complained. The day is now required, so the only way to build is to say which day.
+const DAY = process.argv[2];
+if (!DAY || !/^\d{4}-\d{2}-\d{2}/.test(DAY)) {
+  console.error('اكتب اليوم: node scripts/build.mjs YYYY-MM-DD   (مفيش يوم افتراضى — التاريخ المكتوب فى السكربت بيتقادم ويسكت)');
+  process.exit(1);
+}
 const USD_SAR = 3.75;
 const FEE = 6;
 
@@ -582,6 +591,11 @@ const html = `<!DOCTYPE html>
 
 await fs.writeFile('index.html', html);
 console.log('built index.html', kpi, 'services', services.length);
+
+// Every build ends by asking whether the site on disk agrees with the day it was built
+// for. A guard that only runs when someone remembers is not a guard.
+const guard = spawnSync(process.execPath, ['scripts/check-observed.mjs', DAY], { stdio: 'inherit' });
+if (guard.status !== 0) process.exit(guard.status || 1);
 // sitemap.xml + robots.txt from the pages that actually exist, every build
 await buildPages();
 await buildSeo({ today: process.env.BUILD_DAY || undefined });
