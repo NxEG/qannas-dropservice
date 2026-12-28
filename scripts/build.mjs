@@ -78,6 +78,29 @@ const STAMP = fmtStamp(LATEST);
 const CHECKED = src.checkedAt || LATEST;
 const CHECKED_STAMP = fmtStamp(CHECKED);
 const CHECKED_COUNT = src.services.filter(s => s.market === 'khamsat').length;
+// The page promised "daily" unconditionally: a hard-coded claim with nothing behind it,
+// since this repo has no schedule workflow and every update is a person pushing. The claim
+// is now conditional on the one fact that can be checked, the last observation: within 48
+// hours the page says it updates daily, older than that it says only when it was last
+// observed. Build time decides the static text; a small inline check corrects it at view
+// time, because a page that stops being rebuilt would otherwise keep claiming daily.
+const FRESH_MS = 48 * 60 * 60 * 1000;
+const OBSERVED_MS = new Date(LATEST).getTime();
+const IS_FRESH = Number.isFinite(OBSERVED_MS) && (Date.now() - OBSERVED_MS) <= FRESH_MS;
+const CHIP_TEXT = IS_FRESH ? 'رادار الفرص — تحديث يومي' : 'رادار الفرص';
+const SUB_TEXT = 'كل دفعة بتتسجل بتاريخها وعدد المرشحين اللي اترصدوا. ' + (IS_FRESH
+  ? 'الصفحة بتتحدث يوميًا، والخدمات القديمة بتفضل ظاهرة بتاريخ رصدها.'
+  : `آخر رصد ${STAMP}، والخدمات القديمة بتفضل ظاهرة بتاريخ رصدها.`);
+const SUB_STALE = 'كل دفعة بتتسجل بتاريخها وعدد المرشحين اللي اترصدوا. آخر رصد ' + STAMP + '، والخدمات القديمة بتفضل ظاهرة بتاريخ رصدها.';
+const LEDE_HEAD = IS_FRESH ? 'رادار يومي يمر' : 'رادار يمر';
+const LEDE_TAIL = ' على خمسات وفيفرر ويختار الخدمات اللي تصلح فعلًا كدروب سيرفس: طلب حقيقي، مقدم موثوق، وسعر يترك لك هامشًا بعد كل التكاليف. كل رقم هنا من صفحة الخدمة نفسها، وكل سعر بيع مقترح مبني على أساس مكتوب.';
+const LEDE_TEXT = LEDE_HEAD + LEDE_TAIL;
+const LEDE_STALE = 'رادار يمر' + LEDE_TAIL;
+const DESC_HEAD = IS_FRESH ? 'رادار يومي يقتنص' : 'رادار يقتنص';
+const DESC_TAIL = ' أفضل الخدمات القابلة لإعادة البيع كدروب سيرفس من خمسات وفيفرر: السعر، المقدم، درجة الطلب، الهامش المتوقع، وأساس التسعير — مع فلاتر ومحرك بحث عربي.';
+const DESC_TEXT = DESC_HEAD + DESC_TAIL;
+const DESC_STALE = 'رادار يقتنص' + DESC_TAIL;
+
 const SKIPPED_NOTE = src.services.some(s => s.market !== 'khamsat') ? ' · فيفرر مستثنى من التحقق الآلي (حماية بوت على صفحاته)' : '';
 
 const num = n => Number(n || 0).toLocaleString('en-US');
@@ -247,7 +270,7 @@ const html = `<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>قناص الدروب سيرفيس — رادار فرص الخدمات المصغرة على فيفرر وخمسات</title>
-<meta name="description" content="رادار يومي يقتنص أفضل الخدمات القابلة لإعادة البيع كدروب سيرفس من خمسات وفيفرر: السعر، المقدم، درجة الطلب، الهامش المتوقع، وأساس التسعير — مع فلاتر ومحرك بحث عربي.">
+<meta name="description" content="${esc(DESC_TEXT)}" data-stale="${esc(DESC_STALE)}">
 <meta name="theme-color" content="#070A0F">
 <link rel="canonical" href="https://nxeg.github.io/qannas-dropservice/">
 <meta property="og:type" content="website">
@@ -273,10 +296,10 @@ const html = `<!DOCTYPE html>
       <circle cx="16" cy="16" r="2.6" fill="#2FE3A4"/>
       <path d="M16 0v8M16 24v8M0 16h8M24 16h8" stroke="#2FE3A4" stroke-width="1.6"/>
     </svg>
-    <span>قناص الدروب سيرفيس<small>رادار الفرص — تحديث يومي</small></span>
+    <span>قناص الدروب سيرفيس<small data-stale="رادار الفرص">${esc(CHIP_TEXT)}</small></span>
   </a>
   <span class="spacer"></span>
-  <span class="stamp"><span class="pulse"></span>آخر رصد ${STAMP}</span>
+  <span class="stamp" data-observed="${esc(LATEST)}" data-observed-label="${esc(STAMP)}"><span class="pulse"></span>آخر رصد ${STAMP}</span>
   <a class="navlink" href="#filters">الفلاتر</a>
   <a class="navlink" href="#method">المنهجية</a>
   <a class="navlink" href="#rules">القواعد</a>
@@ -287,7 +310,7 @@ const html = `<!DOCTYPE html>
     <div>
       <span class="eyebrow">${kpi.count} فرصة مرصودة من خمسات وفيفرر، في ${kpi.cats} فئة</span>
       <h1>اقتنص الخدمة قبل غيرك، <em>وبِعها باسمك</em></h1>
-      <p class="lede">رادار يومي يمر على خمسات وفيفرر ويختار الخدمات اللي تصلح فعلًا كدروب سيرفس: طلب حقيقي، مقدم موثوق، وسعر يترك لك هامشًا بعد كل التكاليف. كل رقم هنا من صفحة الخدمة نفسها، وكل سعر بيع مقترح مبني على أساس مكتوب.</p>
+      <p class="lede" data-stale="${esc(LEDE_STALE)}">${esc(LEDE_TEXT)}</p>
       <div class="hero-notes">
         <span class="chipnote">المعيار الأساسي: <b>هامش بعد التكلفة</b></span>
         <span class="chipnote">لا سكرابينج ولا إعادة بيع بدون اتفاق</span>
@@ -505,7 +528,7 @@ const html = `<!DOCTYPE html>
 
   <section class="block" id="log">
     <h2>سجل الرصد</h2>
-    <p class="sub">كل دفعة بتتسجل بتاريخها وعدد المرشحين اللي اترصدوا. الصفحة بتتحدث يوميًا، والخدمات القديمة بتفضل ظاهرة بتاريخ رصدها.</p>
+    <p class="sub" data-stale="${esc(SUB_STALE)}">${esc(SUB_TEXT)}</p>
     <table class="log">
       <thead><tr><th>التاريخ</th><th>المنصات</th><th>مرشحون مرصودون</th><th>فرص معتمدة</th><th>ملاحظة</th></tr></thead>
       <tbody>
@@ -536,6 +559,23 @@ const html = `<!DOCTYPE html>
 </aside>
 
 <script id="data" type="application/json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
+<script>
+// Keeps the "daily" claim honest without a cron: when the last observation is more than 48
+// hours old at the moment a reader opens the page, the daily wording goes and the date
+// stays. The static text is the build's answer; this is the one that can age.
+(function () {
+  var stamp = document.querySelector('.stamp[data-observed]');
+  if (!stamp) return;
+  var seen = Date.parse(stamp.getAttribute('data-observed'));
+  if (!isFinite(seen) || Date.now() - seen <= 48 * 60 * 60 * 1000) return;
+  var nodes = document.querySelectorAll('[data-stale]');
+  for (var i = 0; i < nodes.length; i++) {
+    var el = nodes[i], text = el.getAttribute('data-stale');
+    if (el.tagName === 'META') el.setAttribute('content', text);
+    else el.textContent = text;
+  }
+})();
+</script>
 <script src="assets/app.js?v=${ver['assets/app.js']}" defer></script>
 </body>
 </html>`;
