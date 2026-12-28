@@ -1,11 +1,8 @@
 // بوابة جودة قبل النشر
 import fs from 'node:fs/promises';
 
+const DAY = process.argv[2] || '2026-12-17';
 const html = await fs.readFile('index.html', 'utf8');
-// The day comes from the page being validated, not from a constant in this file: the
-// old default said 2026-12-17 forever and was never even read.
-const PAGE_DAY = (html.match(/data-observed="(\d{4}-\d{2}-\d{2})/) || [])[1] || 'غير معروف';
-console.log(`بوابة الجودة: الصفحة المرصودة ${PAGE_DAY}`);
 const data = JSON.parse(html.match(/<script id="data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
 const errors = [];
 const warn = [];

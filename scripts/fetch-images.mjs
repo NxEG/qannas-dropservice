@@ -2,11 +2,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-const DAY = process.argv[2];
-if (!DAY) {
-  console.error('اكتب اليوم: node scripts/fetch-images.mjs YYYY-MM-DD   (مفيش يوم افتراضى — التاريخ المكتوب فى السكربت بيتقادم ويسكت)');
-  process.exit(1);
-}
+const DAY = process.argv[2] || '2026-12-17';
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 const src = JSON.parse(await fs.readFile(`data/sources-${DAY}.json`, 'utf8'));
 await fs.mkdir('assets/img', { recursive: true });

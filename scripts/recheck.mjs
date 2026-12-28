@@ -13,7 +13,11 @@ const now = new Date().toISOString();
 const changes = [];
 let checked = 0, skipped = 0, failed = 0, unavailable = 0;
 
-for (const s of catalog.services) {
+// شريحة اختيارية: SLICE=0:70 عشان الدورة تخلص في وقت معقول بمعدل طلبات بطيء
+const [slFrom, slTo] = (process.env.SLICE || '').split(':').map(x => Number(x));
+const slice = Number.isFinite(slFrom) ? catalog.services.slice(slFrom, slTo || undefined) : catalog.services;
+console.log('slice', slice.length, 'of', catalog.services.length);
+for (const s of slice) {
   if (s.market !== 'khamsat') { skipped++; continue; }
   try {
     const res = await fetch(s.url, { headers: { 'user-agent': UA, 'accept-language': 'ar' } });

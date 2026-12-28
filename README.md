@@ -21,11 +21,11 @@
 ## خط الأنابيب
 
 ```bash
-node scripts/harvest.mjs <day>     # رصد خمسات (18 فئة، معدل بطيء 0.9–1.2 ثانية بين الطلبات)
-node scripts/pick.mjs <day>        # اختيار المرشحين + دمج فيفرر
-node scripts/fetch-images.mjs <day> # تنزيل الصور والتحقق من 200 + content-type
-node scripts/build.mjs <day>        # بناء index.html
-node scripts/validate.mjs            # بوابة الجودة (تمنع النشر لو فيه خطأ؛ بتقرا يوم الصفحه نفسها)
+node scripts/harvest.mjs 2026-12-17     # رصد خمسات (18 فئة، معدل بطيء 0.9–1.2 ثانية بين الطلبات)
+node scripts/pick.mjs 2026-12-17        # اختيار المرشحين + دمج فيفرر
+node scripts/fetch-images.mjs 2026-12-17 # تنزيل الصور والتحقق من 200 + content-type
+node scripts/build.mjs 2026-12-17        # بناء index.html
+node scripts/validate.mjs 2026-12-17     # بوابة الجودة (تمنع النشر لو فيه خطأ)
 ```
 
 ## القواعد الملزمة

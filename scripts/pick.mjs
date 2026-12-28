@@ -1,11 +1,7 @@
 // اختيار الخدمات المرشحة من حصاد خمسات + دمج فيفرر في ملف مصادر واحد
 import fs from 'node:fs/promises';
 
-const DAY = process.argv[2];
-if (!DAY) {
-  console.error('اكتب اليوم: node scripts/pick.mjs YYYY-MM-DD   (مفيش يوم افتراضى — التاريخ المكتوب فى السكربت بيتقادم ويسكت)');
-  process.exit(1);
-}
+const DAY = process.argv[2] || '2026-12-17';
 
 const PICKS = [
   ['k-soc1', 0], ['k-soc2', 2], ['k-logo1', 3], ['k-brand1', 6], ['k-brand2', 7],

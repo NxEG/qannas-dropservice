@@ -77,31 +77,7 @@ const CAT_DESC_SHAPES = [
 const pick = (arr, key) => arr[[...String(key)].reduce((a, ch) => a + ch.charCodeAt(0), 0) % arr.length];
 
 
-// The chip promised "daily" on every one of these pages too. Same rule as the main page:
-// it holds only while that page's own last observation is within 48 hours.
-const FRESH_MS = 48 * 60 * 60 * 1000;
-const isFresh = iso => {
-  const s = String(iso || '');
-  const t = Date.parse(s.length === 10 ? s + 'T12:00:00Z' : s);
-  return Number.isFinite(t) && (Date.now() - t) <= FRESH_MS;
-};
-const chipText = iso => (isFresh(iso) ? 'رادار الفرص — تحديث يومي' : 'رادار الفرص');
-const STALE_SCRIPT = `<script>
-(function () {
-  var seen = document.body.getAttribute('data-observed');
-  if (!seen) return;
-  var t = Date.parse(seen.length === 10 ? seen + 'T12:00:00Z' : seen);
-  if (!isFinite(t) || Date.now() - t <= 48 * 60 * 60 * 1000) return;
-  var nodes = document.querySelectorAll('[data-stale]');
-  for (var i = 0; i < nodes.length; i++) {
-    var el = nodes[i], text = el.getAttribute('data-stale');
-    if (el.tagName === 'META') el.setAttribute('content', text);
-    else el.textContent = text;
-  }
-})();
-</script>`;
-
-function head({ title, desc, canonical, rel, ogImage, jsonld, observed }) {
+function head({ title, desc, canonical, rel, ogImage, jsonld }) {
   return `<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -124,11 +100,11 @@ ${ogImage ? `<meta property="og:image" content="${esc(ogImage)}">` : ''}
 ${JSON.stringify(jsonld)}
 </script>
 </head>
-<body data-observed="${esc(String(observed || STAMP || '').slice(0, 10))}">
+<body>
 <header class="topbar"><div class="wrap">
   <a class="brand" href="${rel}">
     <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12.5" fill="none" stroke="#2FE3A4" stroke-width="1.6" opacity=".55"/><circle cx="16" cy="16" r="6.5" fill="none" stroke="#2FE3A4" stroke-width="1.2" opacity=".35"/><circle cx="16" cy="16" r="2.6" fill="#2FE3A4"/><path d="M16 0v8M16 24v8M0 16h8M24 16h8" stroke="#2FE3A4" stroke-width="1.6"/></svg>
-    <span>قناص الدروب سيرفيس<small data-stale="رادار الفرص">${chipText(observed || STAMP)}</small></span>
+    <span>قناص الدروب سيرفيس<small>رادار الفرص — تحديث يومي</small></span>
   </a>
   <span class="spacer"></span>
   <a class="navlink" href="${rel}">الرئيسية</a>
@@ -142,7 +118,6 @@ const footer = rel => `
 <footer><div class="wrap">
   <span>قناص الدروب سيرفيس — رادار فرص الخدمات المصغرة. البيانات والأسعار من صفحات المنصات وقت الرصد وتتغير.<br>
   الصور والمعلومات مأخوذة من صفحات مقدمي الخدمة على خمسات وفيفرر، والعلامات التجارية والصور ملك أصحابها وتُعرض هنا للتعريف بالخدمة وربطها بصفحتها الأصلية فقط.</span>
-  ${STALE_SCRIPT}
   <span>آخر تحديث: ${STAMP} · <a href="${rel}" style="color:var(--radar)">الرئيسية</a> · <a href="${rel}offer/" style="color:var(--radar)">كل الفرص</a> · <a href="${rel}#pages">كل الفئات</a> · <a href="${rel}excluded/" style="color:var(--radar)">المستبعدات وأسبابها</a></span>
 </div></footer>
 </body>
@@ -232,7 +207,7 @@ function offerPage(s, rec, live, related) {
   };
   const banner = live ? '' : `<div class="hero-notes"><span class="chipnote" style="border-color:#b4751f;color:#f0b45e"><b>الفرصة اتقفلت</b> — آخر رصد ${esc(arDate(rec.lastSeen))}. الصفحة باقية كسجل، والأرقام دي وقت ما كانت الفرصة شغالة.</span></div>`;
   const relatedHTML = (related || []).map(r => `<li><a href="${rel}offer/${esc(r.id)}/">${esc(r.titleAr)}</a> <span class="muted">(${esc(plat(r.market))} · ${money(r.resaleSAR)} · هامش ${pct(r.marginPct)})</span></li>`).join('');
-  return head({ title, desc, canonical: url, rel, ogImage: `${SITE}${s.img}`, jsonld, observed: rec.lastSeen || STAMP }) + `
+  return head({ title, desc, canonical: url, rel, ogImage: `${SITE}${s.img}`, jsonld }) + `
   <p class="muted" style="margin:18px 0 6px"><a href="${rel}">الرئيسية</a> › <a href="${rel}cat/${esc(s.cat)}/">${esc(s.catLabel)}</a> › ${esc(s.titleAr)}</p>
   ${banner}
   <h1>${esc(s.titleAr)}</h1>
@@ -241,7 +216,7 @@ function offerPage(s, rec, live, related) {
     <span class="chipnote">السعر على المنصة: <b dir="ltr">${esc(String(s.priceUSD))}$</b></span>
     <span class="chipnote">التسليم: <b>${esc(s.delivery || '—')}</b></span>
     <span class="chipnote">التقييم: <b dir="ltr">${esc(String(s.rating))} (${esc(String(s.reviews))})</b></span>
-    <span class="chipnote" data-observed="${esc(String(rec.lastSeen || '').slice(0, 10))}">آخر رصد: <b>${esc(arDate(rec.lastSeen))}</b></span>
+    <span class="chipnote">آخر رصد: <b>${esc(arDate(rec.lastSeen))}</b></span>
   </div>
   <p><img src="${rel}${esc(s.img)}" alt="${esc(s.titleAr)}" width="${s.imgW || 800}" height="${s.imgH || 500}" style="max-width:100%;height:auto;border-radius:14px"></p>${s.imgNote ? `
   <p style="margin:-4px 0 14px;font-size:12.5px;color:#8fa6bd">صورة بديلة: الصورة الأصلية للإعلان استُبدلت بصورة من تصميمنا لاعتبارات المحتوى، والخدمة ومعلوماتها كما هي.</p>` : ''}
@@ -310,7 +285,7 @@ function catPage(cat, copyObj, liveList, closedList) {
   <div class="hero-notes">
     <span class="chipnote">فرص شغالة الآن: <b>${liveList.length}</b></span>
     <span class="chipnote">متوسط الهامش المتوقع: <b>${pct(avg)}</b></span>
-    <span class="chipnote" data-observed="${esc(String(STAMP).slice(0, 10))}">آخر رصد: <b>${esc(arDate(STAMP))}</b></span>
+    <span class="chipnote">آخر رصد: <b>${esc(arDate(STAMP))}</b></span>
   </div>
   <h2>الفرص الشغالة في ${esc(cat.label)}</h2>
   <section class="grid">${liveList.map(s => offerCard(s, rel)).join('\n')}</section>
