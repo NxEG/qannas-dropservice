@@ -11,6 +11,10 @@ const unesc = s => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#3
 const res = await fetch('https://khamsat.com/services/latest', { headers: { 'user-agent': UA, 'accept-language': 'ar' } });
 const html = await res.text();
 console.log('latest', res.status, html.length);
+if (res.status === 202 && !html.trim()) {
+  console.error('⛔ أحدث الخدمات: تحدي WAF (202 وجسم فاضي) — مانحاولش نتجاوزه. نوقف.');
+  process.exit(2);
+}
 const cards = [];
 for (const b of html.split('<li class="service-card"').slice(1)) {
   const href = (b.match(/class="service-card-media" href="([^"]+)"/) || [])[1];

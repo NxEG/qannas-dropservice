@@ -150,6 +150,11 @@ async function main() {
     const good = list.filter(c => c.reviews >= 5 && c.rating >= 4.5).sort((a, b) => score(b) - score(a));
     picks.push(...good.slice(0, 3));
   }
+  // حماية: لو المنصة بترد بتحدي WAF (202 وجسم فاضي) أو مفيش ولا كارت، البناء ما يكملش
+  if (pool.length === 0) {
+    console.error('⛔ الرصد فشل: المنصة ما رجّعتش ولا كارت. لو الرد 202 وx-amzn-waf-action: challenge ⇒ ده تحدي حماية من AWS WAF، ومانحاولش نتجاوزه — نوقف ونبلّغ.');
+    process.exit(2);
+  }
   console.log('pool', pool.length, 'picks', picks.length);
   const services = [];
   for (const p of picks) {
