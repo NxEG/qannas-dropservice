@@ -73,7 +73,14 @@ let PRICE_HISTORY = [];
 try { PRICE_HISTORY = JSON.parse(await fs.readFile('data/price-history.json', 'utf8')); } catch {}
 const EXCLUSIONS = JSON.parse(await fs.readFile('data/exclusions.json', 'utf8'));
 const fmtStamp = iso => new Intl.DateTimeFormat('ar-EG-u-nu-latn', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Africa/Cairo' }).format(new Date(iso));
-const LATEST = src.services.map(s => s.capturedAt).sort().pop();
+// آخر رصد = آخر مرة الرادار بصّ فعلًا: أقصى (تاريخ إضافة خدمة، تاريخ آخر حصاد خام)
+let sweepAt = '';
+try {
+  for (const f of (await fs.readdir('data/raw')).filter(n2 => n2.endsWith('.json'))) {
+    try { const j = JSON.parse(await fs.readFile('data/raw/' + f, 'utf8')); if (j.capturedAt && j.capturedAt > sweepAt) sweepAt = j.capturedAt; } catch { /* ملف قديم */ }
+  }
+} catch { /* مفيش مجلد */ }
+const LATEST = [src.services.map(s => s.capturedAt).sort().pop(), sweepAt].filter(Boolean).sort().pop();
 const STAMP = fmtStamp(LATEST);
 const CHECKED = src.checkedAt || LATEST;
 const CHECKED_STAMP = fmtStamp(CHECKED);

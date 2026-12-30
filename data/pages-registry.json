@@ -3,7 +3,7 @@
   "k-soc1": {
    "id": "k-soc1",
    "firstSeen": "2026-12-24",
-   "lastSeen": "2026-12-28",
+   "lastSeen": "2026-12-30",
    "status": "live",
    "snapshot": {
     "id": "k-soc1",
@@ -126,7 +126,7 @@
   "k-soc2": {
    "id": "k-soc2",
    "firstSeen": "2026-12-24",
-   "lastSeen": "2026-12-28",
+   "lastSeen": "2026-12-30",
    "status": "live",
    "snapshot": {
     "id": "k-soc2",
@@ -246,7 +246,7 @@
   "k-logo1": {
    "id": "k-logo1",
    "firstSeen": "2026-12-24",
-   "lastSeen": "2026-12-28",
+   "lastSeen": "2026-12-30",
    "status": "live",
    "snapshot": {
     "id": "k-logo1",
@@ -933,7 +933,7 @@
   "k-short1": {
    "id": "k-short1",
    "firstSeen": "2026-12-24",
-   "lastSeen": "2026-12-28",
+   "lastSeen": "2026-12-30",
    "status": "live",
    "snapshot": {
     "id": "k-short1",
@@ -1170,7 +1170,7 @@
   "k-aivid1": {
    "id": "k-aivid1",
    "firstSeen": "2026-12-24",
-   "lastSeen": "2026-12-28",
+   "lastSeen": "2026-12-30",
    "status": "live",
    "snapshot": {
     "id": "k-aivid1",
@@ -1511,7 +1511,7 @@
   "k-shop1": {
    "id": "k-shop1",
    "firstSeen": "2026-12-24",
-   "lastSeen": "2026-12-28",
+   "lastSeen": "2026-12-30",
    "status": "live",
    "snapshot": {
     "id": "k-shop1",
@@ -2098,7 +2098,7 @@
   "k-voice1": {
    "id": "k-voice1",
    "firstSeen": "2026-12-24",
-   "lastSeen": "2026-12-28",
+   "lastSeen": "2026-12-30",
    "status": "live",
    "snapshot": {
     "id": "k-voice1",
@@ -2217,7 +2217,7 @@
   "k-voice2": {
    "id": "k-voice2",
    "firstSeen": "2026-12-24",
-   "lastSeen": "2026-12-28",
+   "lastSeen": "2026-12-30",
    "status": "live",
    "snapshot": {
     "id": "k-voice2",
@@ -3490,7 +3490,7 @@
   "k2-logo1": {
    "id": "k2-logo1",
    "firstSeen": "2026-12-24",
-   "lastSeen": "2026-12-28",
+   "lastSeen": "2026-12-30",
    "status": "live",
    "snapshot": {
     "id": "k2-logo1",
@@ -4074,7 +4074,7 @@
   "k2-shop1": {
    "id": "k2-shop1",
    "firstSeen": "2026-12-24",
-   "lastSeen": "2026-12-28",
+   "lastSeen": "2026-12-30",
    "status": "live",
    "snapshot": {
     "id": "k2-shop1",
@@ -4299,7 +4299,7 @@
   "k2-ads1": {
    "id": "k2-ads1",
    "firstSeen": "2026-12-24",
-   "lastSeen": "2026-12-28",
+   "lastSeen": "2026-12-30",
    "status": "live",
    "snapshot": {
     "id": "k2-ads1",
@@ -7372,7 +7372,7 @@
   "d5-gtm1": {
    "id": "d5-gtm1",
    "firstSeen": "2026-12-24",
-   "lastSeen": "2026-12-28",
+   "lastSeen": "2026-12-30",
    "status": "live",
    "snapshot": {
     "id": "d5-gtm1",
@@ -14170,7 +14170,7 @@
   "d10-voicefem": {
    "id": "d10-voicefem",
    "firstSeen": "2026-12-26",
-   "lastSeen": "2026-12-28",
+   "lastSeen": "2026-12-30",
    "status": "live",
    "snapshot": {
     "id": "d10-voicefem",
@@ -14290,7 +14290,7 @@
   "d10-brandkit": {
    "id": "d10-brandkit",
    "firstSeen": "2026-12-26",
-   "lastSeen": "2026-12-28",
+   "lastSeen": "2026-12-30",
    "status": "live",
    "snapshot": {
     "id": "d10-brandkit",
@@ -14757,7 +14757,7 @@
   "d11-fbads": {
    "id": "d11-fbads",
    "firstSeen": "2026-12-26",
-   "lastSeen": "2026-12-28",
+   "lastSeen": "2026-12-30",
    "status": "live",
    "snapshot": {
     "id": "d11-fbads",
@@ -14876,7 +14876,7 @@
   "d11-dropship": {
    "id": "d11-dropship",
    "firstSeen": "2026-12-26",
-   "lastSeen": "2026-12-28",
+   "lastSeen": "2026-12-30",
    "status": "live",
    "snapshot": {
     "id": "d11-dropship",
@@ -15561,7 +15561,7 @@
   "d11-goldbrand": {
    "id": "d11-goldbrand",
    "firstSeen": "2026-12-26",
-   "lastSeen": "2026-12-28",
+   "lastSeen": "2026-12-30",
    "status": "live",
    "snapshot": {
     "id": "d11-goldbrand",
@@ -16217,6 +16217,6 @@
   }
  },
  "cats": {},
- "updatedAt": "2026-12-28T10:24:36.527Z",
- "day": "2026-12-28"
+ "updatedAt": "2026-12-30T11:25:54.613Z",
+ "day": "2026-12-30"
 }
