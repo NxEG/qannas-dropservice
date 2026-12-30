@@ -14,9 +14,9 @@ const changes = [];
 let checked = 0, skipped = 0, failed = 0, unavailable = 0;
 
 // شريحة اختيارية: SLICE=0:70 عشان الدورة تخلص في وقت معقول بمعدل طلبات بطيء
-// مؤشر داير: كل دورة 18 خدمة بس (بعد حجب 29 ديسمبر) — بدل 135 طلب ورا بعض
+// مؤشر داير: كل دورة 24 خدمة بس (بعد حجب 29 ديسمبر) — بدل 135 طلب ورا بعض
 const CURSOR_FILE = 'data/recheck-cursor.json';
-const SIZE = Number(process.env.SIZE || 18);
+const SIZE = Number(process.env.SIZE || 24); // 24 في الدورة ⇒ لفّة كاملة كل ~6 دورات (12 يوم)
 let slFrom, slTo;
 if (process.env.SLICE) {
   [slFrom, slTo] = process.env.SLICE.split(':').map(x => Number(x));
