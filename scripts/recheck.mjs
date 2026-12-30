@@ -14,7 +14,21 @@ const changes = [];
 let checked = 0, skipped = 0, failed = 0, unavailable = 0;
 
 // شريحة اختيارية: SLICE=0:70 عشان الدورة تخلص في وقت معقول بمعدل طلبات بطيء
-const [slFrom, slTo] = (process.env.SLICE || '').split(':').map(x => Number(x));
+// مؤشر داير: كل دورة 18 خدمة بس (بعد حجب 29 ديسمبر) — بدل 135 طلب ورا بعض
+const CURSOR_FILE = 'data/recheck-cursor.json';
+const SIZE = Number(process.env.SIZE || 18);
+let slFrom, slTo;
+if (process.env.SLICE) {
+  [slFrom, slTo] = process.env.SLICE.split(':').map(x => Number(x));
+} else {
+  let start = 0;
+  try { start = JSON.parse(await fs.readFile(CURSOR_FILE, 'utf8')).start || 0; } catch { /* أول مرة */ }
+  const total = catalog.services.length;
+  start = total ? start % total : 0;
+  slFrom = start; slTo = start + SIZE;
+  await fs.writeFile(CURSOR_FILE, JSON.stringify({ start: slTo % (total || 1), size: SIZE, total, at: new Date().toISOString() }, null, 1));
+  console.log(`cursor: ${slFrom}..${slTo} من ${total}`);
+}
 const slice = Number.isFinite(slFrom) ? catalog.services.slice(slFrom, slTo || undefined) : catalog.services;
 console.log('slice', slice.length, 'of', catalog.services.length);
 for (const s of slice) {
