@@ -1,0 +1,192 @@
+{
+ "_note": "فئات الرصد بمعيار سعر وسكوب. كل فئة بتتدور بالدور (الأقل استخدامًا الأول)، وأي فئة تطلع صفر جديد 3 دورات ورا بعض بتتشال.",
+ "cats": [
+  {
+   "key": "social-design",
+   "label": "تصميم سوشيال ميديا",
+   "url": "/designing/social-media-design",
+   "minPrice": 5,
+   "minReviews": 20,
+   "scope": "بوستات وحملات سوشيال جاهزة للنشر",
+   "lastRun": "2026-12-31T12:40:00Z",
+   "runs": 2,
+   "zeroStreak": 0
+  },
+  {
+   "key": "logo",
+   "label": "شعارات وهوية",
+   "url": "/designing/logo-design",
+   "minPrice": 10,
+   "minReviews": 30,
+   "scope": "شعار + هوية مبسطة قابلة للتسليم باسم العميل",
+   "lastRun": "2026-12-31T12:40:00Z",
+   "runs": 2,
+   "zeroStreak": 0
+  },
+  {
+   "key": "short-video",
+   "label": "فيديوهات قصيرة",
+   "url": "/video-design/short-videos",
+   "minPrice": 10,
+   "minReviews": 15,
+   "scope": "ريلز/شورتس بمونتاج احترافي",
+   "lastRun": "2026-12-31T12:40:00Z",
+   "runs": 2,
+   "zeroStreak": 0
+  },
+  {
+   "key": "ai-video",
+   "label": "فيديو AI",
+   "url": "/video-design/ai-video-animation",
+   "minPrice": 5,
+   "minReviews": 8,
+   "scope": "فيديو تسويقي بأدوات AI",
+   "lastRun": "2026-12-31T12:40:00Z",
+   "runs": 2,
+   "zeroStreak": 0
+  },
+  {
+   "key": "agents",
+   "label": "أتمتة ووكلاء AI",
+   "url": "/ai-machine-learning/ai-agent-automation",
+   "minPrice": 10,
+   "minReviews": 5,
+   "scope": "أتمتة عمليات للأعمال (n8n/بوتات)",
+   "lastRun": "2026-12-31T12:40:00Z",
+   "runs": 2,
+   "zeroStreak": 0
+  },
+  {
+   "key": "shopify",
+   "label": "متاجر شوبيفاي",
+   "url": "/programming/shopify-development",
+   "minPrice": 25,
+   "minReviews": 10,
+   "scope": "تجهيز متجر كامل جاهز للبيع",
+   "lastRun": "2026-12-31T12:40:00Z",
+   "runs": 2,
+   "zeroStreak": 0
+  },
+  {
+   "key": "ads",
+   "label": "إعلانات وتتبع",
+   "url": "/marketing/social-media-ads",
+   "minPrice": 10,
+   "minReviews": 20,
+   "scope": "حملات وتتبع وقياس",
+   "lastRun": "2026-12-31T12:40:00Z",
+   "runs": 2,
+   "zeroStreak": 0
+  },
+  {
+   "key": "voice",
+   "label": "تعليق صوتي",
+   "url": "/audio/voice-over",
+   "minPrice": 5,
+   "minReviews": 30,
+   "scope": "فويس أوفر عربي/خليجي",
+   "lastRun": "2026-12-31T12:40:00Z",
+   "runs": 2,
+   "zeroStreak": 0
+  },
+  {
+   "key": "landing",
+   "label": "صفحات هبوط",
+   "url": "/designing/landing-page-design",
+   "minPrice": 10,
+   "minReviews": 10,
+   "scope": "صفحة هبوط جاهزة للحملات",
+   "lastRun": "2026-12-31T12:40:00Z",
+   "runs": 2,
+   "zeroStreak": 0
+  },
+  {
+   "key": "motion",
+   "label": "موشن جرافيك",
+   "url": "/video-design/motion-graphics",
+   "minPrice": 15,
+   "minReviews": 10,
+   "scope": "موشن إعلاني قصير",
+   "lastRun": "2026-12-31T12:40:00Z",
+   "runs": 2,
+   "zeroStreak": 0
+  },
+  {
+   "key": "ugc",
+   "label": "فيديو UGC",
+   "url": "/video-design/ugc-videos",
+   "minPrice": 20,
+   "minReviews": 5,
+   "scope": "فيديو بمقدّم حقيقي أو AI",
+   "lastRun": "2026-12-31T12:40:00Z",
+   "runs": 2,
+   "zeroStreak": 0
+  },
+  {
+   "key": "content",
+   "label": "محتوى مواقع",
+   "url": "/writing/website-content",
+   "minPrice": 5,
+   "minReviews": 20,
+   "scope": "مقالات ونصوص SEO",
+   "lastRun": "2026-12-31T12:40:00Z",
+   "runs": 2,
+   "zeroStreak": 0
+  },
+  {
+   "key": "struct",
+   "label": "هندسة إنشائية",
+   "url": "/engineering/structural-design",
+   "minPrice": 15,
+   "minReviews": 10,
+   "scope": "مخططات إنشائية وتفاصيل تسليح لمقاول أو مكتب هندسي — تُسلَّم باسم المكتب، مش للطالب",
+   "lastRun": null,
+   "runs": 0,
+   "zeroStreak": 0
+  },
+  {
+   "key": "arch",
+   "label": "مخططات معمارية",
+   "url": "/engineering/architectural-plans",
+   "minPrice": 15,
+   "minReviews": 10,
+   "scope": "مخططات معمارية وإخراج خارجي لمشروع سكني/تجاري",
+   "lastRun": null,
+   "runs": 0,
+   "zeroStreak": 0
+  },
+  {
+   "key": "print",
+   "label": "تغليف ومطبوعات",
+   "url": "/designing/packaging",
+   "minPrice": 10,
+   "minReviews": 15,
+   "scope": "تغليف ولافتات ومطبوعات جاهزة للمطبعة",
+   "lastRun": null,
+   "runs": 0,
+   "zeroStreak": 0
+  },
+  {
+   "key": "translation",
+   "label": "ترجمة",
+   "url": "/writing/translation",
+   "minPrice": 5,
+   "minReviews": 25,
+   "scope": "ترجمة مستندات وتسويق — مش ترجمة قانونية معتمدة إلا باتفاق صريح",
+   "lastRun": null,
+   "runs": 0,
+   "zeroStreak": 0
+  },
+  {
+   "key": "hr",
+   "label": "موارد بشرية",
+   "url": "/business/human-resources-consulting",
+   "minPrice": 15,
+   "minReviews": 5,
+   "scope": "سياسات وتوصيف وظيفي وأنظمة HR للشركات الصغيرة",
+   "lastRun": null,
+   "runs": 0,
+   "zeroStreak": 0
+  }
+ ]
+}
