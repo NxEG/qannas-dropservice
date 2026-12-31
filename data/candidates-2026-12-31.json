@@ -1,0 +1,63 @@
+{
+ "day": "2026-12-31",
+ "files": [
+  "2026-12-31-d15.json"
+ ],
+ "picks": 12,
+ "newToUs": 3,
+ "already": 9,
+ "byCat": {
+  "landing": {
+   "picks": 3,
+   "newToUs": 1,
+   "already": 2
+  },
+  "motion": {
+   "picks": 3,
+   "newToUs": 0,
+   "already": 3
+  },
+  "ugc": {
+   "picks": 3,
+   "newToUs": 0,
+   "already": 3
+  },
+  "content": {
+   "picks": 3,
+   "newToUs": 2,
+   "already": 1
+  }
+ },
+ "newOnes": [
+  {
+   "cat": "landing",
+   "title": "انشاء صفحة هبوط باستخدام ووردبريس",
+   "price": 15,
+   "reviews": 11,
+   "rating": 5,
+   "delivery": "يومين",
+   "url": "https://khamsat.com/designing/landing-page-design/4104432-%D8%A7%D9%86%D8%B4%D8%A7%D8%A1-%D8%B5%D9%81%D8%AD%D8%A9-%D9%87%D8%A8%D9%88%D8%B7-%D8%A8%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-%D9%88%D9%88%D8%B1%D8%AF%D8%A8%D8%B1%D9%8A%D8%B3",
+   "id": "4104432"
+  },
+  {
+   "cat": "content",
+   "title": "كاتبة مقالات خبرة أكتب لك",
+   "price": 5,
+   "reviews": 73,
+   "rating": 4.8,
+   "delivery": "يوم واحد",
+   "url": "https://khamsat.com/writing/articles-blogposts/1020461-%D9%83%D8%A7%D8%AA%D8%A8%D8%A9-%D9%85%D9%82%D8%A7%D9%84%D8%A7%D8%AA-%D8%AE%D8%A8%D8%B1%D8%A9-%D8%A3%D9%83%D8%AA%D8%A8-%D9%84%D9%83",
+   "id": "1020461"
+  },
+  {
+   "cat": "content",
+   "title": "مقالات و تدوينات حصريه لموقعك او مدونتك",
+   "price": 5,
+   "reviews": 27,
+   "rating": 4.6,
+   "delivery": "يوم واحد",
+   "url": "https://khamsat.com/writing/articles-blogposts/3149499-%D9%85%D9%82%D8%A7%D9%84%D8%A7%D8%AA-%D9%88-%D8%AA%D8%AF%D9%88%D9%8A%D9%86%D8%A7%D8%AA-%D8%AD%D8%B5%D8%B1%D9%8A%D9%87-%D9%84%D9%85%D9%88%D9%82%D8%B9%D9%83-%D8%A7%D9%88-%D9%85%D8%AF%D9%88%D9%86%D8%AA%D9%83",
+   "id": "3149499"
+  }
+ ]
+}
