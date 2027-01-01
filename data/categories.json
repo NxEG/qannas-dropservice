@@ -8,7 +8,7 @@
    "minPrice": 5,
    "minReviews": 20,
    "scope": "بوستات وحملات سوشيال جاهزة للنشر",
-   "lastRun": "2026-12-31T12:40:00Z",
+   "lastRun": "2027-01-01T10:05:45.317Z",
    "runs": 2,
    "zeroStreak": 0
   },
@@ -19,7 +19,7 @@
    "minPrice": 10,
    "minReviews": 30,
    "scope": "شعار + هوية مبسطة قابلة للتسليم باسم العميل",
-   "lastRun": "2026-12-31T12:40:00Z",
+   "lastRun": "2027-01-01T10:05:45.317Z",
    "runs": 2,
    "zeroStreak": 0
   },
@@ -30,7 +30,7 @@
    "minPrice": 10,
    "minReviews": 15,
    "scope": "ريلز/شورتس بمونتاج احترافي",
-   "lastRun": "2026-12-31T12:40:00Z",
+   "lastRun": "2027-01-01T10:05:45.317Z",
    "runs": 2,
    "zeroStreak": 0
   },
@@ -140,7 +140,7 @@
    "minPrice": 15,
    "minReviews": 10,
    "scope": "مخططات إنشائية وتفاصيل تسليح لمقاول أو مكتب هندسي — تُسلَّم باسم المكتب، مش للطالب",
-   "lastRun": null,
+   "lastRun": "2027-01-01T10:04:29.740Z",
    "runs": 0,
    "zeroStreak": 0
   },
@@ -151,7 +151,7 @@
    "minPrice": 15,
    "minReviews": 10,
    "scope": "مخططات معمارية وإخراج خارجي لمشروع سكني/تجاري",
-   "lastRun": null,
+   "lastRun": "2027-01-01T10:04:29.740Z",
    "runs": 0,
    "zeroStreak": 0
   },
@@ -162,7 +162,7 @@
    "minPrice": 10,
    "minReviews": 15,
    "scope": "تغليف ولافتات ومطبوعات جاهزة للمطبعة",
-   "lastRun": null,
+   "lastRun": "2027-01-01T10:04:29.740Z",
    "runs": 0,
    "zeroStreak": 0
   },
@@ -173,7 +173,7 @@
    "minPrice": 5,
    "minReviews": 25,
    "scope": "ترجمة مستندات وتسويق — مش ترجمة قانونية معتمدة إلا باتفاق صريح",
-   "lastRun": null,
+   "lastRun": "2027-01-01T10:04:29.740Z",
    "runs": 0,
    "zeroStreak": 0
   },
@@ -184,7 +184,7 @@
    "minPrice": 15,
    "minReviews": 5,
    "scope": "سياسات وتوصيف وظيفي وأنظمة HR للشركات الصغيرة",
-   "lastRun": null,
+   "lastRun": "2027-01-01T10:05:45.317Z",
    "runs": 0,
    "zeroStreak": 0
   }

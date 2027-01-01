@@ -1,0 +1,83 @@
+{
+ "day": "2027-01-01",
+ "files": [
+  "2027-01-01-d16.json"
+ ],
+ "picks": 12,
+ "newToUs": 5,
+ "already": 7,
+ "byCat": {
+  "struct": {
+   "picks": 3,
+   "newToUs": 0,
+   "already": 3
+  },
+  "arch": {
+   "picks": 3,
+   "newToUs": 1,
+   "already": 2
+  },
+  "print": {
+   "picks": 3,
+   "newToUs": 2,
+   "already": 1
+  },
+  "translation": {
+   "picks": 3,
+   "newToUs": 2,
+   "already": 1
+  }
+ },
+ "newOnes": [
+  {
+   "cat": "arch",
+   "title": "صمم مشروعك معماريا وانشائيا وفق احدث البرامج الهندسية",
+   "price": 5,
+   "reviews": 58,
+   "rating": 5,
+   "delivery": "أسبوع",
+   "url": "https://khamsat.com/engineering/architectural-plans/863935-%D8%B5%D9%85%D9%85-%D9%85%D8%B4%D8%B1%D9%88%D8%B9%D9%83-%D9%85%D8%B9%D9%85%D8%A7%D8%B1%D9%8A%D8%A7-%D9%88%D8%A7%D9%86%D8%B4%D8%A7%D8%A6%D9%8A%D8%A7-%D9%88%D9%81%D9%82-%D8%A7%D8%AD%D8%AF%D8%AB-%D8%A7%D9%84%D8%A8%D8%B1%D8%A7%D9%85%D8%AC-%D8%A7%D9%84%D9%87%D9%86%D8%AF%D8%B3%D9%8A%D8%A9",
+   "id": "863935"
+  },
+  {
+   "cat": "print",
+   "title": "تصميم معلبات كرتون ستيكرات مغلفات اكياس",
+   "price": 20,
+   "reviews": 45,
+   "rating": 4.9,
+   "delivery": "يومين",
+   "url": "https://khamsat.com/designing/packaging/1502241-%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D9%85%D8%B9%D9%84%D8%A8%D8%A7%D8%AA-%D9%83%D8%B1%D8%AA%D9%88%D9%86-%D8%B3%D8%AA%D9%8A%D9%83%D8%B1%D8%A7%D8%AA-%D9%85%D8%BA%D9%84%D9%81%D8%A7%D8%AA-%D8%A7%D9%83%D9%8A%D8%A7%D8%B3",
+   "id": "1502241"
+  },
+  {
+   "cat": "print",
+   "title": "تصميم علب و عبوات بشكل احترافي جدا",
+   "price": 5,
+   "reviews": 25,
+   "rating": 5,
+   "delivery": "يومين",
+   "url": "https://khamsat.com/designing/packaging/2929539-%D8%AA%D8%B5%D9%85%D9%8A%D9%85-%D8%B9%D9%84%D8%A8-%D9%88-%D8%B9%D8%A8%D9%88%D8%A7%D8%AA-%D8%A8%D8%B4%D9%83%D9%84-%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A-%D8%AC%D8%AF%D8%A7",
+   "id": "2929539"
+  },
+  {
+   "cat": "translation",
+   "title": "ترجمة احترافية من اللغة الإنكليزية الى العربية وبالعكس",
+   "price": 5,
+   "reviews": 93,
+   "rating": 4.9,
+   "delivery": "يوم واحد",
+   "url": "https://khamsat.com/writing/translation/2069713-%D8%AA%D8%B1%D8%AC%D9%85%D8%A9-%D8%A7%D8%AD%D8%AA%D8%B1%D8%A7%D9%81%D9%8A%D8%A9-%D9%85%D9%86-%D8%A7%D9%84%D9%84%D8%BA%D8%A9-%D8%A7%D9%84%D8%A5%D9%86%D9%83%D9%84%D9%8A%D8%B2%D9%8A%D8%A9-%D8%A7%D9%84%D9%89-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-%D9%88%D8%A8%D8%A7%D9%84%D8%B9%D9%83%D8%B3",
+   "id": "2069713"
+  },
+  {
+   "cat": "translation",
+   "title": "ترجمة نصوص بين العربية والانجليزية",
+   "price": 5,
+   "reviews": 65,
+   "rating": 4.9,
+   "delivery": "يوم واحد",
+   "url": "https://khamsat.com/writing/translation/621265-%D8%AA%D8%B1%D8%AC%D9%85%D8%A9-%D9%86%D8%B5%D9%88%D8%B5-%D8%A8%D9%8A%D9%86-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%A7%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A%D8%A9",
+   "id": "621265"
+  }
+ ]
+}

@@ -25,7 +25,7 @@
   <url><loc>https://nxeg.github.io/qannas-dropservice/cat/packaging/</loc></url>
   <url><loc>https://nxeg.github.io/qannas-dropservice/cat/platform/</loc></url>
   <url><loc>https://nxeg.github.io/qannas-dropservice/cat/pm/</loc></url>
-  <url><loc>https://nxeg.github.io/qannas-dropservice/cat/print/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://nxeg.github.io/qannas-dropservice/cat/print/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://nxeg.github.io/qannas-dropservice/cat/qs/</loc></url>
   <url><loc>https://nxeg.github.io/qannas-dropservice/cat/quran/</loc></url>
   <url><loc>https://nxeg.github.io/qannas-dropservice/cat/resume/</loc></url>
@@ -42,8 +42,8 @@
   <url><loc>https://nxeg.github.io/qannas-dropservice/cat/voice/</loc></url>
   <url><loc>https://nxeg.github.io/qannas-dropservice/cat/web/</loc></url>
   <url><loc>https://nxeg.github.io/qannas-dropservice/cat/youtube/</loc></url>
-  <url><loc>https://nxeg.github.io/qannas-dropservice/excluded/</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://nxeg.github.io/qannas-dropservice/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://nxeg.github.io/qannas-dropservice/excluded/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://nxeg.github.io/qannas-dropservice/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://nxeg.github.io/qannas-dropservice/offer/d10-aiimage/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://nxeg.github.io/qannas-dropservice/offer/d10-brandkit/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://nxeg.github.io/qannas-dropservice/offer/d10-debug/</loc><lastmod>2026-12-27</lastmod></url>
@@ -65,6 +65,7 @@
   <url><loc>https://nxeg.github.io/qannas-dropservice/offer/d12-spss/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://nxeg.github.io/qannas-dropservice/offer/d13-rollup/</loc></url>
   <url><loc>https://nxeg.github.io/qannas-dropservice/offer/d13-ugcperson/</loc></url>
+  <url><loc>https://nxeg.github.io/qannas-dropservice/offer/d16-pack/</loc></url>
   <url><loc>https://nxeg.github.io/qannas-dropservice/offer/d3-arch1/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://nxeg.github.io/qannas-dropservice/offer/d3-audio1/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://nxeg.github.io/qannas-dropservice/offer/d3-fin1/</loc><lastmod>2026-12-27</lastmod></url>
@@ -147,7 +148,7 @@
   <url><loc>https://nxeg.github.io/qannas-dropservice/offer/f-shop1/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://nxeg.github.io/qannas-dropservice/offer/f-short1/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://nxeg.github.io/qannas-dropservice/offer/f-voice1/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://nxeg.github.io/qannas-dropservice/offer/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://nxeg.github.io/qannas-dropservice/offer/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://nxeg.github.io/qannas-dropservice/offer/k-ads1/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://nxeg.github.io/qannas-dropservice/offer/k-aivid1/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://nxeg.github.io/qannas-dropservice/offer/k-biz1/</loc><lastmod>2026-12-27</lastmod></url>
@@ -170,11 +171,11 @@
   <url><loc>https://nxeg.github.io/qannas-dropservice/offer/k-voice1/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://nxeg.github.io/qannas-dropservice/offer/k-voice2/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://nxeg.github.io/qannas-dropservice/offer/k-web1/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://nxeg.github.io/qannas-dropservice/offer/k2-ads1/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://nxeg.github.io/qannas-dropservice/offer/k2-ads1/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://nxeg.github.io/qannas-dropservice/offer/k2-auto1/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://nxeg.github.io/qannas-dropservice/offer/k2-biz1/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://nxeg.github.io/qannas-dropservice/offer/k2-content1/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://nxeg.github.io/qannas-dropservice/offer/k2-logo1/</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://nxeg.github.io/qannas-dropservice/offer/k2-logo1/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://nxeg.github.io/qannas-dropservice/offer/k2-motion1/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://nxeg.github.io/qannas-dropservice/offer/k2-prof1/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://nxeg.github.io/qannas-dropservice/offer/k2-salla1/</loc><lastmod>2026-12-27</lastmod></url>
