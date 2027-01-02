@@ -346,7 +346,7 @@ function offerIndexPage(services, cats) {
 }
 
 
-function excludedPage(rows) {
+function excludedPage(rows, dups = [], services = []) {
   const rel = '../';
   const url = `${SITE}excluded/`;
   const exc = rows.filter(r => r.status !== 'deferred');
@@ -369,6 +369,20 @@ function excludedPage(rows) {
       ],
     }],
   };
+  const byId = new Map(services.map(s => [s.id, s]));
+  const cover = id => {
+    const s = byId.get(id);
+    return s ? `<b dir="ltr">${esc(id)}</b> · ${num(s.priceFrom)}$ · ${s.rating}★ (${num(s.reviews)})` : `<b dir="ltr">${esc(id)}</b>`;
+  };
+  const dupTable = list => `
+    <input class="inp" id="dupq" placeholder="فلتر المكرر…" style="max-width:340px;margin:6px 0 12px">
+    <table class="log" id="duptb">
+      <thead><tr><th>التاريخ</th><th>اللي رصدناه</th><th>اللي عندنا بدالها</th><th>ليه اتعدّت مكررة</th></tr></thead>
+      <tbody>
+        ${list.slice().reverse().map(r => `<tr><td>${esc(r.date)}</td><td>${esc(r.scope)}<br><span class="muted">${esc(r.market || '')} · ${num(r.priceUSD)}$ · ${r.rating}★ (${num(r.reviews)})</span></td><td>${(r.covered || []).map(cover).join('<br>')}</td><td>${esc(r.why || '')}</td></tr>`).join('\n        ')}
+      </tbody>
+    </table>
+    <script>(function(){var q=document.getElementById('dupq');if(!q)return;q.addEventListener('input',function(){var v=q.value.trim();document.querySelectorAll('#duptb tbody tr').forEach(function(tr){tr.hidden=!!v&&tr.textContent.indexOf(v)<0;});});})();</script>`;
   const table = list => `
     <table class="log">
       <thead><tr><th>التاريخ</th><th>النطاق</th><th>السبب</th><th>الأساس اللي بنى عليه القرار</th></tr></thead>
@@ -381,13 +395,19 @@ function excludedPage(rows) {
   <h1>إيه اللي استبعدناه وليه</h1>
   <p class="lede">الفئات اللي فوق في الصفحة مش كل السوق. دي كل الخدمات والفئات اللي رصدناها وقررنا مننشرش منها، ومعاها السبب والأساس اللي بنى عليه القرار — عشان أي حد يقرا يعرف إن القرار واعي مش سهو. الخدمات دي مش متلينكة هنا عن قصد: بنشرح السبب من غير ما نبعت لها زيارة.</p>
   <div class="hero-notes">
-    <span class="chipnote">مستبعدة نهائيًا: <b>${num(exc.length)}</b></span>
+    <span class="chipnote">مرفوضة نهائيًا: <b>${num(exc.length)}</b></span>
+    <span class="chipnote">مكررة (عندنا أحسن منها): <b>${num(dups.length)}</b></span>
     <span class="chipnote">مؤجّلة (تحت المراجعة): <b>${num(def.length)}</b></span>
     <span class="chipnote">آخر تحديث للسجل: <b>${esc(rows.length ? rows[rows.length - 1].date : '')}</b></span>
   </div>
 
-  <h2>مستبعدة</h2>
+  <h2>مرفوضة</h2>
+  <p class="sub">خدمات شوفناها وقررنا منبيعةهاش — السبب في العمود الأخير. دي اللي مجموعها ${num(exc.length)} (حلال + تجاري + جودة).</p>
   ${table(exc)}
+
+  <h2>مكررة — عندنا أحسن منها</h2>
+  <p class="sub">دي مش مرفوضة ودي مغطّاة: عندنا نفس الخدمة بالفعل في الصفحة. العمود التالت بيقول مين بيغطيها بكوده وسعره وتقييمه.</p>
+  ${dups.length ? dupTable(dups) : '<p class="muted">مفيش مكرر مسجل لحد الآن.</p>'}
 
   <h2>مؤجّلة — مش حكم نهائي</h2>
   <p class="sub">خدمات الخدمة نفسها مش محل شك، لكن ظروف استخدامها مش واضحة كفاية. بنسيبها برة لحد ما يبان دليل واضح على إن الاستخدام التجاري هو الأغلب.</p>
@@ -505,9 +525,11 @@ export async function buildPages() {
   // سجل الاستبعاد كصفحة مستقلة
   let EXCLUSIONS = [];
   try { EXCLUSIONS = JSON.parse(await fs.readFile(path.join(ROOT, 'data', 'exclusions.json'), 'utf8')); } catch { /* لا يوجد سجل */ }
+  let DUPS = { rows: [] };
+  try { DUPS = JSON.parse(await fs.readFile(path.join(ROOT, 'data', 'duplicates.json'), 'utf8')); } catch { /* مفيش سجل مكرر */ }
   const exDir = path.join(ROOT, 'excluded');
   await fs.mkdir(exDir, { recursive: true });
-  await fs.writeFile(path.join(exDir, 'index.html'), excludedPage(EXCLUSIONS));
+  await fs.writeFile(path.join(exDir, 'index.html'), excludedPage(EXCLUSIONS, DUPS.rows || [], data.services));
 
   const idxDir = path.join(ROOT, 'offer');
   await fs.mkdir(idxDir, { recursive: true });

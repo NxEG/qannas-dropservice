@@ -191,6 +191,18 @@ const kpi = {
 };
 
 
+// سطر «رصد النهاردة» — من ملف المرشحين بتاع نفس اليوم. صفحة بتقول «138 فرصة» من غير ما تقول
+// إن مفيش جديد النهاردة بتوهم القارئ إنها بتتحدّث. لو مفيش ملف مرشحين لليوم، السطر مبيظهرش.
+let TODAY_CANDS = null;
+try { TODAY_CANDS = JSON.parse(await fs.readFile(`data/candidates-${DAY}.json`, 'utf8')); } catch { /* مفيش رصد باليوم ده */ }
+let TODAY_DUPS = [];
+try { const dd = JSON.parse(await fs.readFile('data/duplicates.json', 'utf8')); TODAY_DUPS = (dd.rows || []).filter(r => r.day === DAY); } catch { /* مفيش سجل مكرر */ }
+let TODAY_CUR = null;
+try { TODAY_CUR = JSON.parse(await fs.readFile(`data/curation-${DAY}.json`, 'utf8')); } catch { /* مفيش دفعة باليوم ده */ }
+const TODAY_ADDED = TODAY_CUR ? Object.keys(TODAY_CUR.services || {}).length : 0;
+const TODAY_LINE = TODAY_CANDS
+  ? `<span class="chipnote">رصد النهاردة: <b>${num(TODAY_CANDS.newToUs)}</b> مرشح جداد · <b>${num(TODAY_ADDED)}</b> دخلوا · <b>${num(TODAY_DUPS.length)}</b> مكرر</span>`
+  : '';
 const money = n => num(Math.round(n)) + ' ريال';
 const pct = n => Math.round(n) + '%';
 function demandRing(score) {
@@ -288,6 +300,7 @@ const html = `<!DOCTYPE html>
   </a>
   <span class="spacer"></span>
   <span class="stamp"><span class="pulse"></span>آخر رصد ${STAMP}</span>
+  ${TODAY_LINE}
   <a class="navlink" href="#filters">الفلاتر</a>
   <a class="navlink" href="#method">المنهجية</a>
   <a class="navlink" href="#rules">القواعد</a>

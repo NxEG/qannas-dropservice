@@ -169,8 +169,8 @@
    "lastmod": "2026-12-18"
   },
   "https://nxeg.github.io/qannas-dropservice/excluded/": {
-   "hash": "b79b33c402eac58da2da9fd0c0000a98f7edea5e",
-   "lastmod": "2027-01-01"
+   "hash": "b2cb53a646c63e024f812982899ac042a25f8f88",
+   "lastmod": "2027-01-02"
   },
   "https://nxeg.github.io/qannas-dropservice/": {
    "hash": "9b2be5f3e0a297aa8eeb360c9048ee5213b6011e",
@@ -733,5 +733,5 @@
    "lastmod": "2026-12-27"
   }
  },
- "updatedAt": "2027-01-02T11:31:57.710Z"
+ "updatedAt": "2027-01-02T11:35:32.620Z"
 }
