@@ -5186,7 +5186,7 @@
     "priceChangedAt": "2026-12-25T11:06:23.291Z",
     "pricePrev": 80,
     "lastCheck": "2027-01-01T10:04:48.277Z",
-    "priceIsNew": true,
+    "priceIsNew": false,
     "capturedLabel": "18 ديسمبر 2026 في 13:04",
     "lastCheckLabel": "1 يناير 2027 في 12:04",
     "priceChangedLabel": "25 ديسمبر 2026 في 13:06",
@@ -7550,7 +7550,7 @@
     "priceChangedAt": "2026-12-25T11:06:23.291Z",
     "pricePrev": 25,
     "lastCheck": "2026-12-28T10:20:56.180Z",
-    "priceIsNew": true,
+    "priceIsNew": false,
     "capturedLabel": "20 ديسمبر 2026 في 13:07",
     "lastCheckLabel": "28 ديسمبر 2026 في 12:20",
     "priceChangedLabel": "25 ديسمبر 2026 في 13:06",
@@ -16336,6 +16336,6 @@
   }
  },
  "cats": {},
- "updatedAt": "2027-01-01T10:05:48.130Z",
+ "updatedAt": "2027-01-02T01:39:46.065Z",
  "day": "2027-01-01"
 }
