@@ -1,102 +1,128 @@
 {
  "pages": {
   "https://nxeg.github.io/qannas-dropservice/cat/3d/": {
-   "hash": "62d4d9ae203374e11b1d0903af97a93a0efd3802"
+   "hash": "62d4d9ae203374e11b1d0903af97a93a0efd3802",
+   "lastmod": "2026-12-21"
   },
   "https://nxeg.github.io/qannas-dropservice/cat/ads/": {
    "hash": "bbf1b1003a70b69b9112c259980aae1e3198ad8b",
    "lastmod": "2027-01-02"
   },
   "https://nxeg.github.io/qannas-dropservice/cat/app/": {
-   "hash": "edb3b4ef1b74c311a9c2765994147a783c3dc740"
+   "hash": "edb3b4ef1b74c311a9c2765994147a783c3dc740",
+   "lastmod": "2026-12-26"
   },
   "https://nxeg.github.io/qannas-dropservice/cat/arch/": {
    "hash": "f526f2f9444166131288793d841e2e2897e73c6f",
    "lastmod": "2027-01-02"
   },
   "https://nxeg.github.io/qannas-dropservice/cat/audio/": {
-   "hash": "63814f2789faeb210e13a88592d7398089cc69a7"
+   "hash": "63814f2789faeb210e13a88592d7398089cc69a7",
+   "lastmod": "2026-12-22"
   },
   "https://nxeg.github.io/qannas-dropservice/cat/auto/": {
-   "hash": "9b98309b952cc5f1dcc7a7ad53b3a0cb49ebf86e"
+   "hash": "9b98309b952cc5f1dcc7a7ad53b3a0cb49ebf86e",
+   "lastmod": "2026-12-21"
   },
   "https://nxeg.github.io/qannas-dropservice/cat/biz/": {
-   "hash": "913971d574c1c721119b59caea08d05e33381997"
+   "hash": "913971d574c1c721119b59caea08d05e33381997",
+   "lastmod": "2026-12-23"
   },
   "https://nxeg.github.io/qannas-dropservice/cat/brand/": {
-   "hash": "93f4a9a2202fe9dbe39911b5a0d0239ecb918498"
+   "hash": "93f4a9a2202fe9dbe39911b5a0d0239ecb918498",
+   "lastmod": "2026-12-26"
   },
   "https://nxeg.github.io/qannas-dropservice/cat/career/": {
-   "hash": "c34f740d9e06d3bed77c296b6d8aefcffe92b2cf"
+   "hash": "c34f740d9e06d3bed77c296b6d8aefcffe92b2cf",
+   "lastmod": "2026-12-21"
   },
   "https://nxeg.github.io/qannas-dropservice/cat/content/": {
-   "hash": "5193bbc19996ebf8e8aa8c8d679d3ae2955efa1e"
+   "hash": "5193bbc19996ebf8e8aa8c8d679d3ae2955efa1e",
+   "lastmod": "2026-12-26"
   },
   "https://nxeg.github.io/qannas-dropservice/cat/data/": {
-   "hash": "9e1fff039ccc5a20bab357982f566b96fde8dfc8"
+   "hash": "9e1fff039ccc5a20bab357982f566b96fde8dfc8",
+   "lastmod": "2026-12-27"
   },
   "https://nxeg.github.io/qannas-dropservice/cat/design/": {
-   "hash": "dd9603b5ef582f1db4c424f7d52358573cef8853"
+   "hash": "dd9603b5ef582f1db4c424f7d52358573cef8853",
+   "lastmod": "2026-12-17"
   },
   "https://nxeg.github.io/qannas-dropservice/cat/erp/": {
-   "hash": "56f1e3606c163d49186907cfd8040c7fd5aa5263"
+   "hash": "56f1e3606c163d49186907cfd8040c7fd5aa5263",
+   "lastmod": "2026-12-20"
   },
   "https://nxeg.github.io/qannas-dropservice/cat/finance/": {
-   "hash": "a754e8bde5cddfd73ae23a7f8f2ba0fa1f023e51"
+   "hash": "a754e8bde5cddfd73ae23a7f8f2ba0fa1f023e51",
+   "lastmod": "2026-12-22"
   },
   "https://nxeg.github.io/qannas-dropservice/cat/health/": {
    "hash": "0708bb8ce7725d6f0ab5f58491b2f2bee598c747",
    "lastmod": "2026-12-26"
   },
   "https://nxeg.github.io/qannas-dropservice/cat/hr/": {
-   "hash": "2fa9df74de010a40671c8de00d4bedb59c7f0f59"
+   "hash": "2fa9df74de010a40671c8de00d4bedb59c7f0f59",
+   "lastmod": "2026-12-21"
   },
   "https://nxeg.github.io/qannas-dropservice/cat/image/": {
    "hash": "c90f55a9658c8e0ff5089ef721a963aa5e3d655c",
    "lastmod": "2026-12-26"
   },
   "https://nxeg.github.io/qannas-dropservice/cat/interior/": {
-   "hash": "96d37905b5dd069578fe2601ca617adef69cdbdb"
+   "hash": "96d37905b5dd069578fe2601ca617adef69cdbdb",
+   "lastmod": "2026-12-24"
   },
   "https://nxeg.github.io/qannas-dropservice/cat/lang/": {
-   "hash": "ee7dc8b498ad7ac1e7549fe179f975a8e36bca47"
+   "hash": "ee7dc8b498ad7ac1e7549fe179f975a8e36bca47",
+   "lastmod": "2026-12-23"
   },
   "https://nxeg.github.io/qannas-dropservice/cat/legal/": {
-   "hash": "15fa4f6bd5789df76c4f6e8cff024a38e6f17827"
+   "hash": "15fa4f6bd5789df76c4f6e8cff024a38e6f17827",
+   "lastmod": "2026-12-23"
   },
   "https://nxeg.github.io/qannas-dropservice/cat/motion/": {
-   "hash": "490d0ccbce8d689c5ec89a8fac48db4ad1403c31"
+   "hash": "490d0ccbce8d689c5ec89a8fac48db4ad1403c31",
+   "lastmod": "2026-12-23"
   },
   "https://nxeg.github.io/qannas-dropservice/cat/ops/": {
-   "hash": "79aa615d5de96146d5d25ad0e12b663ba29a2985"
+   "hash": "79aa615d5de96146d5d25ad0e12b663ba29a2985",
+   "lastmod": "2026-12-26"
   },
   "https://nxeg.github.io/qannas-dropservice/cat/packaging/": {
-   "hash": "64c7ee874ec4786321238c548b1624518fdbf7d1"
+   "hash": "64c7ee874ec4786321238c548b1624518fdbf7d1",
+   "lastmod": "2026-12-24"
   },
   "https://nxeg.github.io/qannas-dropservice/cat/platform/": {
-   "hash": "885e31c90849c447582aa8b4987776f9f39fdb30"
+   "hash": "885e31c90849c447582aa8b4987776f9f39fdb30",
+   "lastmod": "2026-12-25"
   },
   "https://nxeg.github.io/qannas-dropservice/cat/pm/": {
-   "hash": "af344d97785c78c079ae9c101ec0756b47707730"
+   "hash": "af344d97785c78c079ae9c101ec0756b47707730",
+   "lastmod": "2026-12-21"
   },
   "https://nxeg.github.io/qannas-dropservice/cat/print/": {
    "hash": "37128486a14a5b95861327ecf153ca104e92b0fa",
    "lastmod": "2027-01-01"
   },
   "https://nxeg.github.io/qannas-dropservice/cat/qs/": {
-   "hash": "d01dd1d838324a291489a8e08bfeaead3d3452a6"
+   "hash": "d01dd1d838324a291489a8e08bfeaead3d3452a6",
+   "lastmod": "2026-12-22"
   },
   "https://nxeg.github.io/qannas-dropservice/cat/quran/": {
-   "hash": "710a6e142d8dc2ac2579bbe82656381839b3b3b6"
+   "hash": "710a6e142d8dc2ac2579bbe82656381839b3b3b6",
+   "lastmod": "2026-12-22"
   },
   "https://nxeg.github.io/qannas-dropservice/cat/resume/": {
-   "hash": "f0df71547f118fe1e09356fcd04ab278cd2b065c"
+   "hash": "f0df71547f118fe1e09356fcd04ab278cd2b065c",
+   "lastmod": "2026-12-20"
   },
   "https://nxeg.github.io/qannas-dropservice/cat/seo/": {
-   "hash": "305df6399d56e02ba83cb4398b9eccefe6f6af1a"
+   "hash": "305df6399d56e02ba83cb4398b9eccefe6f6af1a",
+   "lastmod": "2026-12-18"
   },
   "https://nxeg.github.io/qannas-dropservice/cat/slides/": {
-   "hash": "46b0131b55fdb3ff1960184ee76b796e90360c54"
+   "hash": "46b0131b55fdb3ff1960184ee76b796e90360c54",
+   "lastmod": "2026-12-26"
   },
   "https://nxeg.github.io/qannas-dropservice/cat/smm/": {
    "hash": "26504b3f95a159e8ec78208af93c83c022b64817",
@@ -107,32 +133,40 @@
    "lastmod": "2026-12-26"
   },
   "https://nxeg.github.io/qannas-dropservice/cat/struct/": {
-   "hash": "e454475b5bf51e91afbdfd782308d6ab93dd0113"
+   "hash": "e454475b5bf51e91afbdfd782308d6ab93dd0113",
+   "lastmod": "2026-12-24"
   },
   "https://nxeg.github.io/qannas-dropservice/cat/translation/": {
-   "hash": "7c5a0d8a52e2c6df7e658f0d24a5612f143bee12"
+   "hash": "7c5a0d8a52e2c6df7e658f0d24a5612f143bee12",
+   "lastmod": "2026-12-18"
   },
   "https://nxeg.github.io/qannas-dropservice/cat/ugc/": {
    "hash": "4c1a09d081100520125dbb3939987eb4e9819931",
    "lastmod": "2026-12-28"
   },
   "https://nxeg.github.io/qannas-dropservice/cat/va/": {
-   "hash": "e43a08ec1b99da92b36d40d9791481ae57c41a72"
+   "hash": "e43a08ec1b99da92b36d40d9791481ae57c41a72",
+   "lastmod": "2026-12-22"
   },
   "https://nxeg.github.io/qannas-dropservice/cat/video/": {
-   "hash": "b236101e263631b2264d20fa069ed115464a4205"
+   "hash": "b236101e263631b2264d20fa069ed115464a4205",
+   "lastmod": "2026-12-25"
   },
   "https://nxeg.github.io/qannas-dropservice/cat/viz/": {
-   "hash": "ad0bc2c7edba9c9097235b078679c30dd8201a94"
+   "hash": "ad0bc2c7edba9c9097235b078679c30dd8201a94",
+   "lastmod": "2026-12-22"
   },
   "https://nxeg.github.io/qannas-dropservice/cat/voice/": {
-   "hash": "884ab0e802066dbd6e1a8fa7f055a71351cfa68f"
+   "hash": "884ab0e802066dbd6e1a8fa7f055a71351cfa68f",
+   "lastmod": "2026-12-25"
   },
   "https://nxeg.github.io/qannas-dropservice/cat/web/": {
-   "hash": "02716d970fadbbd26feef424ec29710df1a609a5"
+   "hash": "02716d970fadbbd26feef424ec29710df1a609a5",
+   "lastmod": "2026-12-27"
   },
   "https://nxeg.github.io/qannas-dropservice/cat/youtube/": {
-   "hash": "7e9363119f6b6df9f92a6c540aad456277aebe2b"
+   "hash": "7e9363119f6b6df9f92a6c540aad456277aebe2b",
+   "lastmod": "2026-12-18"
   },
   "https://nxeg.github.io/qannas-dropservice/excluded/": {
    "hash": "b79b33c402eac58da2da9fd0c0000a98f7edea5e",
@@ -219,13 +253,16 @@
    "lastmod": "2026-12-27"
   },
   "https://nxeg.github.io/qannas-dropservice/offer/d13-rollup/": {
-   "hash": "615b2da3b42325ff83d420f84c93a366bd5ac47e"
+   "hash": "615b2da3b42325ff83d420f84c93a366bd5ac47e",
+   "lastmod": "2026-12-28"
   },
   "https://nxeg.github.io/qannas-dropservice/offer/d13-ugcperson/": {
-   "hash": "a7d83ff4cc50206a721514e558994cdf0408b7e9"
+   "hash": "a7d83ff4cc50206a721514e558994cdf0408b7e9",
+   "lastmod": "2026-12-28"
   },
   "https://nxeg.github.io/qannas-dropservice/offer/d16-pack/": {
-   "hash": "c3ca5dab9764a81330705cb0bd78690006dd4993"
+   "hash": "c3ca5dab9764a81330705cb0bd78690006dd4993",
+   "lastmod": "2027-01-01"
   },
   "https://nxeg.github.io/qannas-dropservice/offer/d3-arch1/": {
    "hash": "8a61f124187ec2cd8c0da95701cab713ab1c347c",
@@ -696,5 +733,5 @@
    "lastmod": "2026-12-27"
   }
  },
- "updatedAt": "2027-01-02T11:23:08.560Z"
+ "updatedAt": "2027-01-02T11:31:57.710Z"
 }
