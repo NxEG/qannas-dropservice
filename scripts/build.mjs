@@ -83,6 +83,8 @@ try {
 const LATEST = [src.services.map(s => s.capturedAt).sort().pop(), sweepAt].filter(Boolean).sort().pop();
 const STAMP = fmtStamp(LATEST);
 const CHECKED = src.checkedAt || LATEST;
+// مرجع الشارة = آخر لحظة رصد حقيقية (آخر كارت اترصد أو آخر تحقق سعر) — كله من البيانات، مش من ساعة الجهاز.
+const REF_TS = Math.max(new Date(LATEST).getTime(), new Date(CHECKED).getTime());
 const CHECKED_STAMP = fmtStamp(CHECKED);
 const CHECKED_COUNT = src.services.filter(s => s.market === 'khamsat').length;
 const SKIPPED_NOTE = src.services.some(s => s.market !== 'khamsat') ? ' · فيفرر مستثنى من التحقق الآلي (حماية بوت على صفحاته)' : '';
@@ -162,7 +164,9 @@ for (const s of src.services) {
     priceChangedAt: s.priceChangedAt || null,
     pricePrev: s.pricePrev || null,
     lastCheck: s.lastCheck || null,
-    priceIsNew: s.priceChangedAt ? (Date.now() - new Date(s.priceChangedAt).getTime()) < 7 * 864e5 : false,
+    // الشارة بتتحسب من وقت آخر رصد حقيقي (LATEST) — نفس اللي الهيدر بيعرضه — مش من ساعة الجهاز.
+    // كده بناءين في يومين مختلفين بنفس البيانات بيدّوا نفس الشارات بالحرف.
+    priceIsNew: s.priceChangedAt ? (REF_TS - new Date(s.priceChangedAt).getTime() <= 7 * 864e5 && new Date(s.priceChangedAt).getTime() <= REF_TS) : false,
     capturedLabel: fmtStamp(s.capturedAt),
     lastCheckLabel: s.lastCheck ? fmtStamp(s.lastCheck) : '',
     priceChangedLabel: s.priceChangedAt ? fmtStamp(s.priceChangedAt) : '',

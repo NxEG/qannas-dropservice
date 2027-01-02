@@ -1,0 +1,83 @@
+{
+ "day": "2027-01-02",
+ "files": [
+  "2027-01-02-d15.json"
+ ],
+ "picks": 11,
+ "newToUs": 5,
+ "already": 6,
+ "byCat": {
+  "ai-video": {
+   "picks": 3,
+   "newToUs": 2,
+   "already": 1
+  },
+  "agents": {
+   "picks": 2,
+   "newToUs": 2,
+   "already": 0
+  },
+  "shopify": {
+   "picks": 3,
+   "newToUs": 0,
+   "already": 3
+  },
+  "ads": {
+   "picks": 3,
+   "newToUs": 1,
+   "already": 2
+  }
+ },
+ "newOnes": [
+  {
+   "cat": "ai-video",
+   "title": "إنتاج فيديو تسويقي قصير بالذكاء الاصطناعي لمشروعك",
+   "price": 5,
+   "reviews": 21,
+   "rating": 5,
+   "delivery": "يوم واحد",
+   "url": "https://khamsat.com/video-design/ai-video-animation/3926134-%D8%A5%D9%86%D8%AA%D8%A7%D8%AC-%D9%81%D9%8A%D8%AF%D9%8A%D9%88-%D8%AA%D8%B3%D9%88%D9%8A%D9%82%D9%8A-%D9%82%D8%B5%D9%8A%D8%B1-%D8%A8%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%B9%D9%83",
+   "id": "3926134"
+  },
+  {
+   "cat": "ai-video",
+   "title": "إنشاء فيديوهات ذكاء اصطناعي باستخدام Google Flow",
+   "price": 5,
+   "reviews": 11,
+   "rating": 5,
+   "delivery": "يوم واحد",
+   "url": "https://khamsat.com/video-design/ai-video-animation/4493185-%D8%A5%D9%86%D8%B4%D8%A7%D8%A1-%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D9%87%D8%A7%D8%AA-%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D8%A8%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-google-flow",
+   "id": "4493185"
+  },
+  {
+   "cat": "agents",
+   "title": "صمم نظامك الآلي AI Automation n8n",
+   "price": 10,
+   "reviews": 7,
+   "rating": 5,
+   "delivery": "يوم واحد",
+   "url": "https://khamsat.com/ai-machine-learning/ai-agent-automation/4222088-%D8%B5%D9%85%D9%85-%D9%86%D8%B8%D8%A7%D9%85%D9%83-%D8%A7%D9%84%D8%A2%D9%84%D9%8A-ai-automation-n8n",
+   "id": "4222088"
+  },
+  {
+   "cat": "agents",
+   "title": "أتمتة أعمالك عبر n8n لربط التطبيقات وتوفير الوقت والمال",
+   "price": 10,
+   "reviews": 5,
+   "rating": 5,
+   "delivery": "يوم واحد",
+   "url": "https://khamsat.com/ai-machine-learning/ai-agent-automation/4054397-%D8%A3%D8%AA%D9%85%D8%AA%D8%A9-%D8%A3%D8%B9%D9%85%D8%A7%D9%84%D9%83-%D8%B9%D8%A8%D8%B1-n8n-%D9%84%D8%B1%D8%A8%D8%B7-%D8%A7%D9%84%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%D8%A7%D8%AA-%D9%88%D8%AA%D9%88%D9%81%D9%8A%D8%B1-%D8%A7%D9%84%D9%88%D9%82%D8%AA-%D9%88%D8%A7%D9%84%D9%85%D8%A7%D9%84",
+   "id": "4054397"
+  },
+  {
+   "cat": "ads",
+   "title": "تفعيل وربط جوجل تاج مانجر Google Tag Manager بمتجرك",
+   "price": 10,
+   "reviews": 55,
+   "rating": 4.9,
+   "delivery": "يوم واحد",
+   "url": "https://khamsat.com/marketing/analytics-tracking-setup/2726157-%D8%AA%D9%81%D8%B9%D9%8A%D9%84-%D9%88%D8%B1%D8%A8%D8%B7-%D8%AC%D9%88%D8%AC%D9%84-%D8%AA%D8%A7%D8%AC-%D9%85%D8%A7%D9%86%D8%AC%D8%B1-google-tag-manager-%D8%A8%D9%85%D8%AA%D8%AC%D8%B1%D9%83",
+   "id": "2726157"
+  }
+ ]
+}
