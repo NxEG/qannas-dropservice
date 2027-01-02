@@ -42,8 +42,10 @@
    "minReviews": 8,
    "scope": "فيديو تسويقي بأدوات AI",
    "lastRun": "2027-01-02T11:19:36.283Z",
-   "runs": 2,
-   "zeroStreak": 0
+   "runs": 3,
+   "zeroStreak": 1,
+   "lastCandidates": 2,
+   "lastAdded": 0
   },
   {
    "key": "agents",
@@ -53,8 +55,10 @@
    "minReviews": 5,
    "scope": "أتمتة عمليات للأعمال (n8n/بوتات)",
    "lastRun": "2027-01-02T11:19:36.283Z",
-   "runs": 2,
-   "zeroStreak": 0
+   "runs": 3,
+   "zeroStreak": 1,
+   "lastCandidates": 2,
+   "lastAdded": 0
   },
   {
    "key": "shopify",
@@ -64,8 +68,10 @@
    "minReviews": 10,
    "scope": "تجهيز متجر كامل جاهز للبيع",
    "lastRun": "2027-01-02T11:19:36.283Z",
-   "runs": 2,
-   "zeroStreak": 0
+   "runs": 3,
+   "zeroStreak": 1,
+   "lastCandidates": 0,
+   "lastAdded": 0
   },
   {
    "key": "ads",
@@ -75,8 +81,10 @@
    "minReviews": 20,
    "scope": "حملات وتتبع وقياس",
    "lastRun": "2027-01-02T11:19:36.283Z",
-   "runs": 2,
-   "zeroStreak": 0
+   "runs": 3,
+   "zeroStreak": 1,
+   "lastCandidates": 1,
+   "lastAdded": 0
   },
   {
    "key": "voice",
@@ -85,7 +93,7 @@
    "minPrice": 5,
    "minReviews": 30,
    "scope": "فويس أوفر عربي/خليجي",
-   "lastRun": "2026-12-31T12:40:00Z",
+   "lastRun": "2027-01-02T11:28:18.221Z",
    "runs": 2,
    "zeroStreak": 0
   },
@@ -96,7 +104,7 @@
    "minPrice": 10,
    "minReviews": 10,
    "scope": "صفحة هبوط جاهزة للحملات",
-   "lastRun": "2026-12-31T12:40:00Z",
+   "lastRun": "2027-01-02T11:28:18.221Z",
    "runs": 2,
    "zeroStreak": 0
   },
@@ -107,7 +115,7 @@
    "minPrice": 15,
    "minReviews": 10,
    "scope": "موشن إعلاني قصير",
-   "lastRun": "2026-12-31T12:40:00Z",
+   "lastRun": "2027-01-02T11:28:18.221Z",
    "runs": 2,
    "zeroStreak": 0
   },
@@ -118,7 +126,7 @@
    "minPrice": 20,
    "minReviews": 5,
    "scope": "فيديو بمقدّم حقيقي أو AI",
-   "lastRun": "2026-12-31T12:40:00Z",
+   "lastRun": "2027-01-02T11:28:18.221Z",
    "runs": 2,
    "zeroStreak": 0
   },
@@ -129,7 +137,7 @@
    "minPrice": 5,
    "minReviews": 20,
    "scope": "مقالات ونصوص SEO",
-   "lastRun": "2026-12-31T12:40:00Z",
+   "lastRun": "2027-01-02T11:29:00.739Z",
    "runs": 2,
    "zeroStreak": 0
   },
@@ -140,7 +148,7 @@
    "minPrice": 15,
    "minReviews": 10,
    "scope": "مخططات إنشائية وتفاصيل تسليح لمقاول أو مكتب هندسي — تُسلَّم باسم المكتب، مش للطالب",
-   "lastRun": "2027-01-01T10:04:29.740Z",
+   "lastRun": "2027-01-02T11:29:00.739Z",
    "runs": 0,
    "zeroStreak": 0
   },
@@ -151,7 +159,7 @@
    "minPrice": 15,
    "minReviews": 10,
    "scope": "مخططات معمارية وإخراج خارجي لمشروع سكني/تجاري",
-   "lastRun": "2027-01-01T10:04:29.740Z",
+   "lastRun": "2027-01-02T11:29:00.739Z",
    "runs": 0,
    "zeroStreak": 0
   },
@@ -162,7 +170,7 @@
    "minPrice": 10,
    "minReviews": 15,
    "scope": "تغليف ولافتات ومطبوعات جاهزة للمطبعة",
-   "lastRun": "2027-01-01T10:04:29.740Z",
+   "lastRun": "2027-01-02T11:29:00.739Z",
    "runs": 0,
    "zeroStreak": 0
   },

@@ -6,7 +6,14 @@ const data = JSON.parse(await fs.readFile(FILE, 'utf8'));
 const args = process.argv.slice(2);
 const N = Number(args[0] || 4);
 const OUT = args[1] || '/tmp/cats-next.json';
-const recs = args.filter(a => a.startsWith('--record'));
+// لازم نجمع اللي بعد --record كله — args مفصولة بالمسافات، فالفلتر القديم كان بيلقط كلمة --record بس
+// ويسجّل صفر فئات وهو بيطبع «نجحت». (عيب اتلقى ٢ يناير ٢٠٢٧.)
+const recs = [];
+for (let i = 0; i < args.length; i++) {
+  if (args[i] === '--record') {
+    for (let k = i + 1; k < args.length && !args[k].startsWith('--'); k++) recs.push(args[k]);
+  } else if (args[i].startsWith('--record=')) recs.push(args[i].slice('--record='.length));
+}
 
 const cats = data.cats;
 // تسجيل نتائج دورة سابقة: --record key=candidates:added
@@ -15,13 +22,15 @@ for (const a of recs) {
   const [key, rest] = spec.split('=');
   const [cand, added] = (rest || '0:0').split(':').map(Number);
   const c = cats.find(x => x.key === key);
-  if (!c) continue;
+  if (!c) { console.log('  ! مفيش فئة بالاسم ده:', key); continue; }
   c.runs = (c.runs || 0) + 1;
   c.lastCandidates = cand;
   c.lastAdded = added;
   c.zeroStreak = added > 0 ? 0 : (c.zeroStreak || 0) + 1;
   if (c.zeroStreak >= 3) c.retired = true;
+  console.log(`  سجلت ${key}: مرشحين ${cand} · دخلوا ${added} · صفر ورا بعض ${c.zeroStreak}${c.retired ? ' · اتعلم عليها retired' : ''}`);
 }
+if (!recs.length) console.log('  (مفيش --record في الاستدعاء ده — مفيش نتيجة اتسجلت)');
 
 const live = cats.filter(c => !c.retired);
 live.sort((a, b) => {
