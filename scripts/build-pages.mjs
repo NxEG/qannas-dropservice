@@ -372,7 +372,8 @@ function excludedPage(rows, dups = [], services = []) {
   const byId = new Map(services.map(s => [s.id, s]));
   const cover = id => {
     const s = byId.get(id);
-    return s ? `<b dir="ltr">${esc(id)}</b> · ${num(s.priceFrom)}$ · ${s.rating}★ (${num(s.reviews)})` : `<b dir="ltr">${esc(id)}</b>`;
+    const p = s ? (s.priceUSD ?? s.priceFrom) : null;
+    return s ? `<b dir="ltr">${esc(id)}</b> · ${num(p)}$ · ${s.rating}★ (${num(s.reviews)})` : `<b dir="ltr">${esc(id)}</b>`;
   };
   const dupTable = list => `
     <input class="inp" id="dupq" placeholder="فلتر المكرر…" style="max-width:340px;margin:6px 0 12px">
